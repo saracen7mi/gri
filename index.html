@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>GRI 2021 Platforma — Enterprise Radna Stanica v3.0</title>
+  <title>GRI 2021 Platforma — Enterprise Radna Stanica v3.1</title>
   <style>
     :root {
       --bg: #0b1120; --panel: #111827; --panel2: #1e293b; --text: #f8fafc;
@@ -58,6 +58,10 @@
     .toast { position: fixed; right: 18px; bottom: 18px; background: var(--panel2); border: 1px solid var(--accent);
       color: var(--text); padding: 10px 14px; border-radius: 10px; font-size: 13px; z-index: 60; display: none; max-width: 420px; }
     .hidden { display: none !important; }
+    .topic-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .chip-lbl { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; padding: 6px 10px;
+      border-radius: 8px; background: var(--panel2); border: 1px solid var(--border); color: var(--text); cursor: pointer; }
+    .chip-lbl input { width: auto; margin: 0; }
     @media print {
       header, nav, .no-print, #consoleCard, .toast { display: none !important; }
       body { background: #fff; color: #000; }
@@ -69,7 +73,7 @@
 </head>
 <body>
 <header>
-  <div class="brand">GRI 2021 Platforma <span style="color:var(--muted);font-weight:400;">| v3.0</span></div>
+  <div class="brand">GRI 2021 Platforma <span style="color:var(--muted);font-weight:400;">| v3.1</span></div>
   <div class="session-bar">
     <span class="pill" id="sessionInfo">Nije prijavljen</span>
     <span class="pill" id="ttlInfo">Token: --:--</span>
@@ -94,6 +98,7 @@
     <button data-tab="imports" onclick="openTab('imports')">8. CSV / v5.8 JSON Uvoz</button>
     <button data-tab="evidence" onclick="openTab('evidence')">9. Dokazi & Audit Diff</button>
     <button data-tab="index" onclick="openTab('index')">10. Content Index & Tok</button>
+    <button data-tab="survey" onclick="openTab('survey')">11. Anketa dionika</button>
   </nav>
 
   <main>
@@ -102,7 +107,7 @@
       <h2>OTP Prijava (15-minutni token) & Apps Script Endpoint</h2>
       <div class="grid">
         <label>Apps Script Web App URL
-          <input id="apiUrl" value="https://script.google.com/macros/s/AKfycbyRw96QH40BwJ7Q52HMyX7Jlb-ebtKPT57astM-Drr0t5tM6yh_DyMCtUgp9AUAW0805g/exec" />
+          <input id="apiUrl" value="https://script.google.com/macros/s/AKfycbwizCNLQq6iqsAVNi_Dp_cc6k7XPjHecrz0mgs8LbilRnx2XBGsaocfecFsphFsJvHsOg/exec" />
         </label>
         <label>E-mail korisnika (iz users_rbac)
           <input id="authEmail" type="email" autocomplete="username" placeholder="korisnik@firma.ba" />
@@ -386,6 +391,40 @@ PER-2026,Pogon A,FIN,dizel,"500,0",L,Scope 1,,RAC-01,,</textarea></label>
       <table id="tblPeriods"><thead><tr><th>Period</th><th>Godina</th><th>Pristup</th><th>Status</th><th>Odobrio</th><th>Prepravka 2-4</th></tr></thead><tbody></tbody></table>
     </section>
 
+    <!-- 11. ANKETA DIONIKA -->
+    <section id="tab-survey" class="tab-pane card">
+      <h2>11. Anketa dionika — Konfiguracija & Rezultati</h2>
+      <div class="hint">Javni obrazac: <code>https://saracen7mi.github.io/anketa/</code>. Odaberi pitanja koja ulaze u anketu i sačuvaj konfiguraciju u <code>survey_config</code>.</div>
+
+      <div class="grid">
+        <label>Ključ ankete (survey_key)<input id="srvKey" placeholder="ostavi prazno za auto-generisanje" /></label>
+        <label>Naziv firme u anketi<input id="srvCompany" placeholder="automatski iz GRI 2-1 ako prazno" /></label>
+        <label>Aktivan link ankete<input id="srvUrl" readonly placeholder="Generiše se nakon čuvanja..." /></label>
+      </div>
+
+      <h3>Sužavanje pitanja (teme koje dionici ocjenjuju 1–5)</h3>
+      <div id="srvTopicChecks" class="topic-chips"></div>
+
+      <div class="row">
+        <button class="btn ok" data-write onclick="saveSurveyConfig()">Sačuvaj konfiguraciju & generiši link</button>
+        <button class="btn secondary" onclick="copySurveyLink()">Kopiraj link ankete</button>
+        <button class="btn secondary" onclick="copySurveyMail()">Kopiraj pozivni e-mail</button>
+        <button class="btn" onclick="loadSurveyResults()">Učitaj rezultate</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><div class="hint">Ukupno odgovora</div><div class="v" id="srvTotal">0</div></div>
+        <div class="kpi"><div class="hint">Kategorije dionika</div><div class="v" id="srvCats">0</div></div>
+        <div class="kpi"><div class="hint">Ocijenjene teme</div><div class="v" id="srvTopicsCount">0</div></div>
+      </div>
+
+      <h3>Sabrani prosjeci po temama</h3>
+      <table id="tblSrvTopics"><thead><tr><th>Tema</th><th>Broj ocjena</th><th>Prosjek (1–5)</th></tr></thead><tbody></tbody></table>
+
+      <h3>Otvoreni odgovori dionika</h3>
+      <table id="tblSrvOpen"><thead><tr><th>Vrijeme</th><th>Kategorija</th><th>Kontakt</th><th>Nedostajuće teme</th><th>Top 3 teme</th><th>Komentari</th></tr></thead><tbody></tbody></table>
+    </section>
+
     <section id="consoleCard" class="card hidden">
       <div class="row" style="justify-content:space-between;margin-top:0;">
         <h3 style="margin:0;">Konzola</h3>
@@ -402,7 +441,8 @@ PER-2026,Pogon A,FIN,dizel,"500,0",L,Scope 1,,RAC-01,,</textarea></label>
 <div id="toast" class="toast"></div>
 
 <script>
-const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbyRw96QH40BwJ7Q52HMyX7Jlb-ebtKPT57astM-Drr0t5tM6yh_DyMCtUgp9AUAW0805g/exec';
+const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbwizCNLQq6iqsAVNi_Dp_cc6k7XPjHecrz0mgs8LbilRnx2XBGsaocfecFsphFsJvHsOg/exec';
+const SURVEY_BASE_URL = 'https://saracen7mi.github.io/anketa/';
 
 const PRINCIPLES_8 = [
   ['accuracy', 'Tačnost', true],
@@ -421,12 +461,24 @@ const SECTOR_TOPICS = {
   'GRI 13': ['13.2 Emisije i tlo', '13.3 Biodiverzitet', '13.7 Sigurnost hrane', '13.19 Radna prava']
 };
 
+const DEFAULT_SURVEY_TOPICS = [
+  'GRI 302 — Energija i efikasnost',
+  'GRI 305 — Emisije GHG',
+  'GRI 303 — Voda i efluenti',
+  'GRI 306 — Otpad i cirkularnost',
+  'GRI 403 — Zdravlje i sigurnost na radu',
+  'GRI 401/404/405 — Zapošljavanje, obuke i raznolikost',
+  'GRI 205 — Antikorupcija i etika',
+  'GRI 413 — Lokalna zajednica'
+];
+
 const state = {
   email: '', org_id: '', token: '', role: '', dept: '', expiresAt: 0,
   periodStatus: 'draft', org: null, periods: [], catalog: [],
   chain: [], stakeholders: [], impacts: [], disclosures: [],
   targets: [], evidence: [], audits: [],
-  principles: {}, sectorTopics: {}
+  principles: {}, sectorTopics: {},
+  surveySelectedTopics: DEFAULT_SURVEY_TOPICS.slice()
 };
 
 const val = id => document.getElementById(id).value;
@@ -456,6 +508,10 @@ function openTab(name) {
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
   const t = document.getElementById('tab-' + name);
   if (t) t.classList.add('active');
+  if (name === 'survey') {
+    renderSurveyTopicChecks();
+    if (state.token) loadSurveyResults();
+  }
 }
 
 function renderPrinciples() {
@@ -467,8 +523,8 @@ function renderPrinciples() {
     return `<tr>
       <td>${esc(label)}</td>
       <td>${req ? 'DA' : 'Ne (uz pozivanje)'}</td>
-      <td><input type="checkbox" data-p-key="${key}" class="p-chk" ${rec.confirmed ? 'checked' : ''} /></td>
-      <td><input type="text" data-p-key="${key}" class="p-note" value="${esc(rec.note || '')}" placeholder="Napomena..." /></td>
+      <td><input type="checkbox" data-p-key="${esc(key)}" class="p-chk" ${rec.confirmed ? 'checked' : ''} /></td>
+      <td><input type="text" data-p-key="${esc(key)}" class="p-note" value="${esc(rec.note || '')}" placeholder="Napomena..." /></td>
     </tr>`;
   }).join('');
   tb.querySelectorAll('.p-chk').forEach(el => el.addEventListener('change', () => {
@@ -514,7 +570,7 @@ function updateUsageStatement() {
   document.getElementById('usageStatement').textContent =
     `Izjava o upotrebi: ${name} je pripremila ovaj izvještaj za period ${pid} (${yr}) ${appr}.`;
   document.getElementById('griNotifyMail').value =
-    `Za: info@globalreporting.org\nPredmet: Obavještenje o upotrebi GRI standarda — ${name} (${pid})\n\nPoštovani,\nObavještavamo vas da ${name} koristi GRI standarde (${appr}) za izvještajni period ${pid} (${yr}).`;
+    `Za: info@globalreporting.org\nPredmet: Obavještenje o upotrebi GRI standarda — ${name} (${pid})\n\nPoštovani,\nObavještavamo vas da ${name} koristi GRI standarde ${appr} za izvještajni period ${pid} (${yr}).`;
   renderPrinciples();
 }
 
@@ -598,6 +654,7 @@ async function verifyOtp() {
     document.getElementById('sessionInfo').textContent = `${r.email} (${r.org_id}/${r.dept}/${r.role})`;
     document.getElementById('dDept').value = r.dept;
     await loadState();
+    await loadSurveyResults();
   }
 }
 
@@ -649,6 +706,7 @@ function hydrateOrg(curP) {
   }
   updateUsageStatement();
   renderSectorTopics();
+  renderSurveyTopicChecks();
 }
 
 async function saveOrgPeriod() {
@@ -814,6 +872,108 @@ async function lockPeriod() {
   if (r.ok) await loadState();
 }
 
+function getAvailableSurveyTopics() {
+  const fromImpacts = state.impacts
+    .map(m => String(m.topic_group || '').trim())
+    .filter(Boolean);
+  return Array.from(new Set([...DEFAULT_SURVEY_TOPICS, ...fromImpacts]));
+}
+
+function renderSurveyTopicChecks() {
+  const box = document.getElementById('srvTopicChecks');
+  if (!box) return;
+  const topics = getAvailableSurveyTopics();
+  box.innerHTML = topics.map(t => {
+    const checked = state.surveySelectedTopics.includes(t) ? 'checked' : '';
+    return `<label class="chip-lbl">
+      <input type="checkbox" class="srv-topic-chk" value="${esc(t)}" ${checked} />
+      <span>${esc(t)}</span>
+    </label>`;
+  }).join('');
+  box.querySelectorAll('.srv-topic-chk').forEach(el => el.addEventListener('change', () => {
+    state.surveySelectedTopics = Array.from(box.querySelectorAll('.srv-topic-chk:checked')).map(c => c.value);
+  }));
+}
+
+async function saveSurveyConfig() {
+  if (!state.token) { toast('Prvo se prijavi putem OTP-a.', true); return; }
+  const topics = Array.from(document.querySelectorAll('.srv-topic-chk:checked')).map(c => c.value);
+  if (!topics.length) { toast('Odaberi barem jednu temu za anketu.', true); return; }
+
+  const pid = val('periodId').trim() || 'PER-2026';
+  const company = val('srvCompany').trim() || val('orgName').trim() || 'Organizacija';
+  const year = Number(val('periodYear') || 2026);
+  const sections = [{ title: 'Materijalne teme (ocjena 1–5)', questions: topics }];
+
+  const r = await postApi('save_survey_config', {
+    payload: {
+      survey_key: val('srvKey').trim(),
+      period_id: pid,
+      company_name: company,
+      year,
+      sections,
+      active: true
+    }
+  });
+  if (r.ok) {
+    document.getElementById('srvKey').value = r.survey_key || '';
+    const link = r.survey_url || `${SURVEY_BASE_URL}?org=${encodeURIComponent(state.org_id || 'ORG-1')}&period=${encodeURIComponent(pid)}&key=${encodeURIComponent(r.survey_key || '')}`;
+    document.getElementById('srvUrl').value = link;
+    await loadSurveyResults();
+  }
+}
+
+async function copySurveyLink() {
+  const link = val('srvUrl').trim();
+  if (!link) { toast('Nema generisanog linka ankete.', true); return; }
+  await navigator.clipboard.writeText(link);
+  toast('Link ankete kopiran.');
+}
+
+async function copySurveyMail() {
+  const link = val('srvUrl').trim() || SURVEY_BASE_URL;
+  const company = val('srvCompany').trim() || val('orgName').trim() || 'naše organizacije';
+  const mail = `Poštovani,\n\nPozivamo vas da u okviru pripreme izvještaja o održivosti (GRI) za ${company} popunite kratku anketu dionika:\n${link}\n\nHvala na saradnji.`;
+  await navigator.clipboard.writeText(mail);
+  toast('Pozivni e-mail kopiran.');
+}
+
+async function loadSurveyResults() {
+  if (!state.token) return;
+  const r = await postApi('get_survey_results', {
+    periodId: val('periodId').trim(),
+    surveyKey: val('srvKey').trim()
+  });
+  if (!r.ok) return;
+
+  if (r.configs && r.configs.length && !val('srvKey').trim()) {
+    const first = r.configs[0];
+    document.getElementById('srvKey').value = first.survey_key;
+    document.getElementById('srvUrl').value = `${SURVEY_BASE_URL}?org=${encodeURIComponent(state.org_id || 'ORG-1')}&period=${encodeURIComponent(first.period_id)}&key=${encodeURIComponent(first.survey_key)}`;
+  }
+
+  document.getElementById('srvTotal').textContent = r.total_responses ?? 0;
+  document.getElementById('srvCats').textContent = Object.keys(r.by_category || {}).length;
+  const topics = r.topics || [];
+  document.getElementById('srvTopicsCount').textContent = topics.length;
+
+  document.querySelector('#tblSrvTopics tbody').innerHTML = topics.map(t => `
+    <tr><td>${esc(t.topic)}</td><td>${esc(t.count)}</td><td>${esc(t.avg)}</td></tr>
+  `).join('');
+
+  const openList = r.open_answers || [];
+  document.querySelector('#tblSrvOpen tbody').innerHTML = openList.map(o => `
+    <tr>
+      <td>${esc(o.submitted_at)}</td>
+      <td>${esc(o.category)}</td>
+      <td>${esc(o.contact)}</td>
+      <td>${esc(o.missing_topics)}</td>
+      <td>${esc(o.top_3_topics)}</td>
+      <td>${esc(o.comments)}</td>
+    </tr>
+  `).join('');
+}
+
 function loadCsvFile(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { document.getElementById('csvText').value = r.result; }; r.readAsText(f); }
 function loadJsonFile(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { document.getElementById('v58Json').value = r.result; }; r.readAsText(f); }
 
@@ -889,7 +1049,7 @@ function renderIndex() {
     const valTxt = d ? (hasOmit ? esc(d.omission_note || '') : `${esc(d.value_text!==''?d.value_text:d.value_num)} ${esc(d.unit||'')}`) : '—';
     return `<tr class="${filled ? '' : 'missing-row'}">
       <td>${esc(c.gri_code)}</td><td>${esc(c.title)}</td><td>${esc(c.standard)}</td>
-      <td>${c.allow_omission ? 'Da' : 'Ne'}</td><td>${statusHtml}</td><td>${valTxt}</td><td>${esc(d ? d.evidence_id : '')}</td>
+      <td>${c.allow_omission?'Da':'Ne'}</td><td>${statusHtml}</td><td>${valTxt}</td><td>${esc(d ? d.evidence_id : '')}</td>
     </tr>`;
   }).join('');
 }
@@ -940,6 +1100,7 @@ function exportAuditCsv() {
 
 updateUsageStatement();
 renderSectorTopics();
+renderSurveyTopicChecks();
 previewScore();
 applyLockUi();
 </script>
