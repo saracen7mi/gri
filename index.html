@@ -113,7 +113,6 @@
   </nav>
 
   <main>
-    <!-- 1. SAŽETAK & KONSOLIDACIJA -->
     <section id="tab-overview" class="tab-panel">
       <div class="card">
         <h2>Revizijski pregled i konsolidacija grupe (2026)</h2>
@@ -168,7 +167,6 @@
       </div>
     </section>
 
-    <!-- 2. GRI 1 & 2 -->
     <section id="tab-gov" class="tab-panel hidden">
       <details class="acc" open>
         <summary>GRI 1 &amp; 2-1..2-5 — Profil organizacije, pristup emisijama i period</summary>
@@ -290,7 +288,6 @@
       </div>
     </section>
 
-    <!-- 3. GRI 3 & ANKETA -->
     <section id="tab-mat" class="tab-panel hidden">
       <div class="card">
         <h2>GRI 3 — Anketa dionika (checkbox biblioteka tema)</h2>
@@ -347,7 +344,6 @@
       </div>
     </section>
 
-    <!-- 4. RAČUNI, BROJILA & DOKAZI -->
     <section id="tab-tasks" class="tab-panel hidden">
       <div class="card">
         <h2>Dinamički unos računa (struja, gorivo, plin, voda, otpad)</h2>
@@ -444,7 +440,6 @@
       </div>
     </section>
 
-    <!-- 5. CONTENT INDEX & IZVOZ -->
     <section id="tab-index" class="tab-panel hidden">
       <div class="card">
         <h2>GRI Content Index, Statement of use &amp; Audit</h2>
@@ -465,7 +460,6 @@
   </main>
 </div>
 
-<!-- OTP MODAL -->
 <div id="authModal" class="modal-backdrop hidden">
   <div class="modal">
     <h3>OTP Prijava</h3>
@@ -478,7 +472,6 @@
   </div>
 </div>
 
-<!-- DUPLICATE MODAL -->
 <div id="dupModal" class="modal-backdrop hidden">
   <div class="modal">
     <h3>Pronađen postojeći unos za isti period/brojilo</h3>
@@ -490,7 +483,6 @@
   </div>
 </div>
 
-<!-- RESTATEMENT 2-4 MODAL -->
 <div id="restatModal" class="modal-backdrop hidden">
   <div class="modal">
     <h3>Ponovno iskazivanje (GRI 2-4)</h3>
@@ -500,7 +492,6 @@
   </div>
 </div>
 
-<!-- EVIDENCE MODAL -->
 <div id="evModal" class="modal-backdrop hidden">
   <div class="modal">
     <h3>Upload dokaza na Google Drive</h3>
@@ -515,7 +506,7 @@
 <div id="toast" class="toast hidden"></div>
 
 <script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbzBEj604Do6oqwKik6u4UQW1ks0FEAhg8zZ5sjQqFM5IIIolbK-VZXff6S6-D6KyvI9pQ/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycby2s7QX5qT5Cj82icWBxoW3zUEQopBgIwjKIqZWl2VCicelHSYKrXxzRuzcSqLh7-W6Sg/exec';
 const DRAFT_KEY = 'gri2026_draft_v33';
 const SES_KEY = 'gri2026_session_v33';
 const ENT_KEY = 'gri2026_entities_v33';
@@ -957,7 +948,7 @@ function renderAll() {
   document.querySelector('#tblChain tbody').innerHTML = (d.value_chain_nodes||[]).map(x=>`<tr><td>${x.stage}</td><td>${x.name}</td><td>${x.country}</td><td>${x.risk_level}</td></tr>`).join('');
   document.querySelector('#tblStakeholders tbody').innerHTML = (d.stakeholders||[]).map(x=>`<tr><td>${x.category}</td><td>${x.channel}</td><td>${x.frequency}</td><td>${x.linked_gri_codes}</td></tr>`).join('');
   document.querySelector('#tblImpacts tbody').innerHTML = imp.map(x=>`<tr><td>${x.title}</td><td>${x.impact_type}</td><td>${x.score}</td><td>${x.is_material_bool?'DA':'NE'}</td><td>${x.linked_gri_code}</td><td>${x.evidence_id}</td></tr>`).join('');
-  document.querySelector('#tblActivities tbody').innerHTML = act.map(x=>`<tr><td>${x.input_id}</td><td>${x.site} / ${x.meter_id||''}</td><td>${x.category}${x.is_estimate?' <span class="badge">EST</span>':''}</td><td>${String(x.period_from||'').slice(0,10)}–${String(x.period_to||'').slice(0,10)}</td><td>${x.qty} ${x.unit}${x.amount_km_no_vat!==''?` (${x.amount_km_no_vat} KM)`:''}</td><td>${Number(x.calc_kwh||0).toFixed(1)}</td><td>${Number(x.calc_tco2e_loc||0).toFixed(3)} / ${Number(x.calc_tco2e_mkt||0).toFixed(3)}</td><td>${x.factor_source||''} (${x.factor_year||''})</td></tr>`).join('');
+  document.querySelector('#tblActivities tbody').innerHTML = act.map(x=>`<tr><td>${x.input_id}</td><td>${x.site} / ${x.meter_id||''}</td><td>${x.category}${x.is_estimate?'<span class="badge">EST</span>':''}</td><td>${String(x.period_from||'').slice(0,10)}–${String(x.period_to||'').slice(0,10)}</td><td>${x.qty} ${x.unit}${x.amount_km_no_vat!==''?` (${x.amount_km_no_vat} KM)`:''}</td><td>${Number(x.calc_kwh||0).toFixed(1)}</td><td>${Number(x.calc_tco2e_loc||0).toFixed(3)} / ${Number(x.calc_tco2e_mkt||0).toFixed(3)}</td><td>${x.factor_source||''} (${x.factor_year||''})</td></tr>`).join('');
 
   const mm = buildMeterMatrix(act);
   document.querySelector('#tblMeterMatrix tbody').innerHTML = Object.entries(mm).map(([k,arr])=>`<tr><td>${k}</td>${arr.map(v=>`<td class="${v==='OK'?'cell-ok':(v==='EST'?'cell-est':'cell-empty')}">${v||'·'}</td>`).join('')}</tr>`).join('');
@@ -972,7 +963,7 @@ function renderAll() {
 function renderAudit() {
   const q = (document.getElementById('auditFilter').value||'').toLowerCase();
   const rows = (STATE.data.audit_diff||[]).filter(r=>!q||JSON.stringify(r).toLowerCase().includes(q));
-  document.querySelector('#tblAudit tbody').innerHTML = rows.slice().reverse().map(x=>`<tr><td>${String(x.ts||'').slice(0,19)}</td><td>${x.actor_email}</td><td>${x.gri_code}</td><td>${x.field_key}</td><td>${x.old_value} → ${x.new_value}</td><td>${x.is_restatement_2_4?'DA':''}</td><td>${x.reason}</td></tr>`).join('');
+  document.querySelector('#tblAudit tbody').innerHTML = rows.slice().reverse().map(x=>`<tr><td>${String(x.ts||'').slice(0,19)}</td><td>${x.actor_email}</td><td>${x.gricode||x.gri_code||''}</td><td>${x.field_key}</td><td>${x.old_value} → ${x.new_value}</td><td>${x.is_restatement_2_4?'DA':''}</td><td>${x.reason}</td></tr>`).join('');
 }
 function exportAuditCsv() {
   const rows = STATE.data.audit_diff||[]; if (!rows.length) return toast('Nema audit zapisa.');
