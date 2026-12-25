@@ -3,101 +3,180 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GRI 2026 Platforma — Revizijski radni sto v3.4</title>
+  <title>GRI 2026 Platforma — Revizijski radni sto v3.4 (Full)</title>
   <style>
     :root {
       --bg: #0f172a;
-      --panel: #1e293b;
+      --bg-2: #1e293b;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
       --border: #cbd5e1;
-      --accent: #0ea5e9;
-      --ok: #16a34a;
-      --err: #dc2626;
+      --accent: #0284c7;
+      --ok: #15803d;
+      --warn: #b45309;
+      --err: #b91c1c;
     }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f1f5f9; color: var(--text); }
-    header { background: var(--bg); color: #fff; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    header { background: var(--bg); color: #fff; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 20; }
     header h1 { margin: 0; font-size: 18px; }
-    .meta { font-size: 13px; color: #cbd5e1; }
-    main { max-width: 1280px; margin: 18px auto; padding: 0 16px 40px; display: grid; gap: 16px; }
+    .meta { font-size: 12px; color: #cbd5e1; }
+    main { max-width: 1400px; margin: 16px auto; padding: 0 16px 60px; display: grid; gap: 14px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
-    .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    .grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #334155; }
-    input, select, textarea { padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; background: #fff; }
-    button { padding: 8px 14px; border: 0; border-radius: 6px; background: var(--bg); color: #fff; font-weight: 600; cursor: pointer; }
+    input, select, textarea { padding: 7px 9px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; background: #fff; width: 100%; }
+    textarea { min-height: 70px; font-family: inherit; }
+    button { padding: 8px 13px; border: 0; border-radius: 6px; background: var(--bg); color: #fff; font-weight: 600; font-size: 13px; cursor: pointer; }
+    button:hover { opacity: 0.92; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
     button.primary { background: var(--accent); }
     button.ok { background: var(--ok); }
+    button.warn { background: var(--warn); }
+    button.err { background: var(--err); }
     button.secondary { background: #475569; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
     .tab-btn.active { background: var(--accent); }
     .panel { display: none; }
     .panel.active { display: block; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
-    th, td { border: 1px solid #e2e8f0; padding: 7px 8px; text-align: left; }
-    th { background: #f8fafc; }
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { border: 1px solid #e2e8f0; padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { background: #f8fafc; position: sticky; top: 0; }
     .kpis { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
-    .kpi { border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; background: #f8fafc; }
-    .kpi .val { font-size: 20px; font-weight: 700; margin-top: 4px; }
-    .status-bar { padding: 10px 14px; border-radius: 8px; font-size: 13px; background: #e2e8f0; }
-    .status-bar.ok { background: #dcfce7; color: #14532d; }
-    .status-bar.err { background: #fee2e2; color: #7f1d1d; }
-    @media print { header, .tabs, .no-print { display: none !important; } }
+    .kpi { border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; background: #fff; }
+    .kpi .val { font-size: 19px; font-weight: 700; margin-top: 4px; }
+    .banner { padding: 10px 14px; border-radius: 8px; font-size: 13px; border: 1px solid transparent; }
+    .banner.info { background: #e0f2fe; color: #0c4a6e; border-color: #7dd3fc; }
+    .banner.ok { background: #dcfce7; color: #14532d; border-color: #86efac; }
+    .banner.warn { background: #fef3c7; color: #78350f; border-color: #fcd34d; }
+    .banner.err { background: #fee2e2; color: #7f1d1d; border-color: #fca5a5; }
+    .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .badge.ok { background: #dcfce7; color: #166534; }
+    .badge.warn { background: #fef3c7; color: #92400e; }
+    .badge.err { background: #fee2e2; color: #991b1b; }
+    .checkbox-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 6px; margin: 8px 0; }
+    .checkbox-grid label { flex-direction: row; align-items: center; font-weight: 500; border: 1px solid #e2e8f0; padding: 6px 8px; border-radius: 6px; }
+    .checkbox-grid input { width: auto; }
+    pre.preview { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 8px; overflow: auto; font-size: 12px; white-space: pre-wrap; }
+    .loading-bar { height: 3px; background: var(--accent); width: 0%; transition: width 0.25s; }
+    .loading-bar.active { width: 100%; }
+    @media print {
+      header, .tabs, .no-print, #authCard, #banner { display: none !important; }
+      .panel { display: block !important; page-break-inside: avoid; }
+    }
   </style>
 </head>
 <body>
   <header>
     <div>
       <h1>GRI 2026 Platforma — Revizijski radni sto v3.4</h1>
-      <div class="meta" id="sessionInfo">Nije prijavljen</div>
+      <div class="meta" id="sessionInfo">Nije prijavljen | Draft: lokalno aktivan</div>
     </div>
     <div class="row no-print">
-      <input id="periodInput" value="PER-2026" style="width:120px" title="Period ID" />
+      <input id="periodInput" value="PER-2026" style="width:115px" title="Period ID" />
+      <select id="industrySelect" style="width:140px" title="Industrija">
+        <option value="general">Opšte</option>
+        <option value="food">Prehrambena</option>
+        <option value="manufacturing">Proizvodna</option>
+        <option value="services">Usluge</option>
+      </select>
       <button class="secondary" onclick="loadState()">Učitaj stanje</button>
+      <button class="warn" onclick="saveDraftLocal(true)">Sačuvaj draft</button>
+      <button class="secondary" onclick="logoutDraft()">Odjava (čuvaj draft)</button>
       <button class="secondary" onclick="window.print()">Štampaj / PDF</button>
     </div>
+    <div id="loadingBar" class="loading-bar" style="position:absolute;left:0;bottom:0;"></div>
   </header>
 
   <main>
-    <div id="statusBar" class="status-bar">Spreman.</div>
+    <div id="banner" class="banner info">Spreman. Prijavi se OTP kodom ili radi u lokalnom draft režimu.</div>
 
     <!-- Auth -->
-    <section class="card no-print">
+    <section id="authCard" class="card no-print">
       <div class="row">
-        <label style="min-width:260px">E-mail (RBAC)
-          <input id="authEmail" type="email" placeholder="korisnik@domen.ba" />
+        <label style="min-width:250px">E-mail (RBAC)
+          <input id="authEmail" type="email" placeholder="saracen7mi@gmail.com" />
         </label>
         <button class="primary" onclick="requestOtp()">Pošalji OTP</button>
-        <label style="width:140px">OTP kod
+        <label style="width:130px">OTP kod
           <input id="authOtp" placeholder="123456" />
         </label>
         <button class="ok" onclick="verifyOtp()">Potvrdi OTP</button>
+        <span class="meta" id="rbacHint" style="color:#334155"></span>
       </div>
     </section>
 
-    <!-- KPI -->
+    <!-- KPIs -->
     <section class="kpis">
       <div class="kpi"><div>Energija (GRI 302)</div><div class="val" id="kpiKwh">0 kWh</div></div>
-      <div class="kpi"><div>Scope 1</div><div class="val" id="kpiS1">0 tCO2e</div></div>
+      <div class="kpi"><div>Scope 1</div><div class="val" id="kpiS1">0 tCO₂e</div></div>
       <div class="kpi"><div>Scope 2 (Loc / Mkt)</div><div class="val" id="kpiS2">0 / 0</div></div>
-      <div class="kpi"><div>Scope 3 (GRI 305-3)</div><div class="val" id="kpiS3">0 tCO2e</div></div>
+      <div class="kpi"><div>Scope 3 (GRI 305-3)</div><div class="val" id="kpiS3">0 tCO₂e</div></div>
+      <div class="kpi"><div>Readiness</div><div class="val" id="kpiReady">0%</div></div>
     </section>
 
     <!-- Tabs -->
     <div class="tabs no-print">
-      <button class="tab-btn active" onclick="showTab('tab-scope12', this)">Scope 1 & 2 / Računi</button>
-      <button class="tab-btn" onclick="showTab('tab-scope3', this)">Scope 3 (S3_01–S3_15)</button>
-      <button class="tab-btn" onclick="showTab('tab-gri', this)">GRI objave</button>
-      <button class="tab-btn" onclick="showTab('tab-evidence', this)">Dokazi & Workflow</button>
+      <button class="tab-btn active" onclick="showTab('tab-entities', this)">1. Entiteti & Konsolidacija</button>
+      <button class="tab-btn" onclick="showTab('tab-scope12', this)">2. Scope 1/2 & Matrica brojila</button>
+      <button class="tab-btn" onclick="showTab('tab-scope3', this)">3. Scope 3 (S3_01–S3_15)</button>
+      <button class="tab-btn" onclick="showTab('tab-gri3', this)">4. GRI 3 Materijalnost</button>
+      <button class="tab-btn" onclick="showTab('tab-survey', this)">5. Anketa dionika</button>
+      <button class="tab-btn" onclick="showTab('tab-gri2', this)">6. GRI 2 Upravljanje & HR</button>
+      <button class="tab-btn" onclick="showTab('tab-readiness', this)">7. Readiness, 2-4 & Faktori</button>
+      <button class="tab-btn" onclick="showTab('tab-index', this)">8. Content Index & Izvještaj</button>
+      <button class="tab-btn" onclick="showTab('tab-evidence', this)">9. Dokazi & Workflow</button>
     </div>
 
-    <!-- Scope 1 & 2 -->
-    <section id="tab-scope12" class="card panel active">
-      <h3>Unos računa / aktivnosti (Scope 1 & 2 / Voda / Otpad)</h3>
+    <!-- 1. ENTITIES -->
+    <section id="tab-entities" class="card panel active">
+      <h3>Multi-entity registar i konsolidacija (GRI 2-2) <span class="badge warn" id="rbacEntities">ADMIN / APPROVER / UPRAVA</span></h3>
       <div class="grid">
-        <label>Entitet / Site <input id="aiSite" value="ENT-MAT" /></label>
+        <label>Šifra entiteta <input id="entId" value="ENT-MAT" /></label>
+        <label>Naziv <input id="entName" placeholder="Matično društvo" /></label>
+        <label>Lokacija <input id="entLoc" placeholder="Sarajevo" /></label>
+        <label>Udio (%) <input id="entShare" type="number" min="0" max="100" value="100" /></label>
+        <label>Metoda konsolidacije
+          <select id="entMethod">
+            <option value="Puna konsolidacija">Puna konsolidacija</option>
+            <option value="Proporcionalna">Proporcionalna</option>
+            <option value="Metoda udjela">Metoda udjela</option>
+          </select>
+        </label>
+        <label>Vidljivost
+          <select id="entPrivate">
+            <option value="false">Javni entitet</option>
+            <option value="true">Privatni (private_only)</option>
+          </select>
+        </label>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="primary" onclick="saveEntity()">Sačuvaj entitet</button>
+        <label style="flex-direction:row;align-items:center;gap:6px;width:auto">
+          Prikaz:
+          <select id="entFilter" onchange="renderEntities()" style="width:180px">
+            <option value="consolidated">Konsolidovano</option>
+            <option value="by_entity">Po entitetu</option>
+          </select>
+        </label>
+      </div>
+      <div id="entWarnings" style="margin-top:8px"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Naziv</th><th>Lokacija</th><th>Udio %</th><th>Metoda</th><th>kWh</th><th>tCO₂e Loc</th><th>tCO₂e Mkt</th><th>Status</th></tr></thead>
+          <tbody id="tblEntities"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. SCOPE 1 & 2 + MATRIX -->
+    <section id="tab-scope12" class="card panel">
+      <h3>Unos računa / aktivnosti (Scope 1 & 2 / Voda / Otpad) <span class="badge ok" id="rbacS12">EDITOR / FIN / BZR / ADMIN</span></h3>
+      <div class="grid">
+        <label>Entitet <input id="aiSite" value="ENT-MAT" /></label>
         <label>Brojilo (meter_id) <input id="aiMeter" value="MAIN" /></label>
         <label>Kategorija
           <select id="aiCategory">
@@ -123,108 +202,294 @@
         <label>NT količina <input id="aiNt" placeholder="0" /></label>
         <label>Količina (qty) <input id="aiQty" placeholder="0" /></label>
         <label>Jedinica <input id="aiUnit" placeholder="kWh / L / t" /></label>
-        <label>Iznos bez PDV (KM) <input id="aiKm" placeholder="" /></label>
+        <label>Iznos bez PDV (KM) <input id="aiKm" /></label>
         <label>Dokaz ID <input id="aiEv" placeholder="EV-..." /></label>
-        <label>Akontacija <select id="aiEst"><option value="false">Ne</option><option value="true">Da</option></select></label>
+        <label>Akontacija <select id="aiEst"><option value="false">Ne (OK)</option><option value="true">Da (EST)</option></select></label>
       </div>
-      <div class="row" style="margin-top:12px">
+      <div class="row" style="margin-top:10px">
         <button class="primary" onclick="saveActivityInput(false)">Sačuvaj račun</button>
-        <button class="secondary" onclick="saveActivityInput(true)">Zamijeni duplikat / Korekcija</button>
+        <button class="warn" onclick="saveActivityInput(true)">Zamijeni duplikat / Korekcija</button>
         <button class="ok" onclick="calcEmissions()">Obračunaj Scope 1 & 2</button>
       </div>
-      <table>
-        <thead><tr><th>ID</th><th>Entitet</th><th>Brojilo</th><th>Kategorija</th><th>Kol.</th><th>kWh</th><th>tCO2e Loc</th><th>tCO2e Mkt</th></tr></thead>
-        <tbody id="tblActivity"></tbody>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Entitet</th><th>Brojilo</th><th>Kategorija</th><th>Period</th><th>Kol.</th><th>Tag</th><th>kWh</th><th>Loc</th><th>Mkt</th></tr></thead>
+          <tbody id="tblActivity"></tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:20px">Mjesečna matrica brojila (Jan–Dec)</h3>
+      <div class="row">
+        <button class="secondary" onclick="exportMeterMatrixCsv()">Izvezi matricu CSV</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Brojilo / Entitet</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>Maj</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sep</th><th>Okt</th><th>Nov</th><th>Dec</th></tr></thead>
+          <tbody id="tblMatrix"></tbody>
+        </table>
+      </div>
     </section>
 
-    <!-- Scope 3 -->
+    <!-- 3. SCOPE 3 -->
     <section id="tab-scope3" class="card panel">
-      <h3>Scope 3 registar (GRI 305-3)</h3>
+      <h3>Scope 3 registar (GRI 305-3) — metode, faktori i izostavljanja</h3>
       <div class="grid">
         <label>Entitet <input id="s3Site" value="ENT-MAT" /></label>
         <label>Kategorija
           <select id="s3Cat">
-            <option value="S3_01">S3_01 — Kupljena dobra i usluge</option>
-            <option value="S3_02">S3_02 — Kapitalna dobra</option>
-            <option value="S3_03">S3_03 — Goriva i energija (WTT/T&D)</option>
-            <option value="S3_04">S3_04 — Uzvodni transport</option>
-            <option value="S3_05">S3_05 — Otpad u poslovanju</option>
-            <option value="S3_06">S3_06 — Službena putovanja</option>
-            <option value="S3_07">S3_07 — Dolazak zaposlenih</option>
-            <option value="S3_08">S3_08 — Iznajmljena imovina (uzvodno)</option>
-            <option value="S3_09">S3_09 — Nizvodni transport</option>
-            <option value="S3_10">S3_10 — Prerada prodatih proizvoda</option>
-            <option value="S3_11">S3_11 — Korištenje prodatih proizvoda</option>
-            <option value="S3_12">S3_12 — Zbrinjavanje na kraju ciklusa</option>
-            <option value="S3_13">S3_13 — Iznajmljena imovina (nizvodno)</option>
-            <option value="S3_14">S3_14 — Franšize</option>
-            <option value="S3_15">S3_15 — Investicije</option>
+            <option value="S3_01">S3_01 Kupljena dobra i usluge</option>
+            <option value="S3_02">S3_02 Kapitalna dobra</option>
+            <option value="S3_03">S3_03 Goriva i energija (WTT/T&D)</option>
+            <option value="S3_04">S3_04 Uzvodni transport</option>
+            <option value="S3_05">S3_05 Otpad u poslovanju</option>
+            <option value="S3_06">S3_06 Službena putovanja</option>
+            <option value="S3_07">S3_07 Dolazak zaposlenih</option>
+            <option value="S3_08">S3_08 Iznajmljena imovina (uzvodno)</option>
+            <option value="S3_09">S3_09 Nizvodni transport</option>
+            <option value="S3_10">S3_10 Prerada prodatih proizvoda</option>
+            <option value="S3_11">S3_11 Korištenje prodatih proizvoda</option>
+            <option value="S3_12">S3_12 Zbrinjavanje na kraju ciklusa</option>
+            <option value="S3_13">S3_13 Iznajmljena imovina (nizvodno)</option>
+            <option value="S3_14">S3_14 Franšize</option>
+            <option value="S3_15">S3_15 Investicije</option>
           </select>
         </label>
-        <label>Metoda <select id="s3Method"><option value="activity">activity</option><option value="spend">spend</option><option value="supplier">supplier</option></select></label>
+        <label>Metoda izračuna
+          <select id="s3Method">
+            <option value="activity">activity</option>
+            <option value="spend">spend</option>
+            <option value="average-data">average-data</option>
+          </select>
+        </label>
         <label>Količina (qty) <input id="s3Qty" value="0" /></label>
         <label>Jedinica <input id="s3Unit" value="t" /></label>
         <label>Iznos / km (KM) <input id="s3Km" value="0" /></label>
+        <label>Faktor (kgCO₂e/jed) <input id="s3FactorVal" placeholder="auto" /></label>
+        <label>Izvor faktora + godina <input id="s3FactorSrc" value="DEFRA/GHG 2026" /></label>
+        <label>Oznaka <select id="s3Est"><option value="false">Izmjereno</option><option value="true">Procijenjeno</option></select></label>
+        <label>Izostavljanje / nije materijalno
+          <select id="s3Omit">
+            <option value="">— Nije izostavljeno —</option>
+            <option value="Nije primjenjivo">Nije primjenjivo</option>
+            <option value="Pravna zabrana">Pravna zabrana</option>
+            <option value="Povjerljivost">Povjerljivost</option>
+            <option value="Nedostupnost podataka">Nedostupnost podataka</option>
+          </select>
+        </label>
         <label>Dokaz ID <input id="s3Ev" placeholder="EV-..." /></label>
-        <label>Napomena <input id="s3Notes" /></label>
+        <label>Napomena / razlog <input id="s3Notes" /></label>
       </div>
-      <div class="row" style="margin-top:12px">
-        <button class="primary" onclick="saveScope3Input()">Sačuvaj Scope 3 stavku</button>
+      <div class="row" style="margin-top:10px">
+        <button class="primary" onclick="saveScope3Input()">Sačuvaj Scope 3</button>
         <button class="ok" onclick="calcScope3()">Obračunaj Scope 3</button>
         <button class="secondary" onclick="exportScope3Csv()">Izvezi Scope 3 CSV</button>
       </div>
-      <table>
-        <thead><tr><th>ID</th><th>Entitet</th><th>Kat.</th><th>Smjer</th><th>Kol.</th><th>KM/km</th><th>tCO2e</th></tr></thead>
-        <tbody id="tblScope3"></tbody>
-      </table>
+      <div id="s3IndustryWarn" style="margin-top:8px"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Entitet</th><th>Kat.</th><th>Metoda</th><th>Kol.</th><th>KM</th><th>Faktor / Izvor</th><th>Tag</th><th>Izostavljeno</th><th>tCO₂e</th></tr></thead>
+          <tbody id="tblScope3"></tbody>
+        </table>
+      </div>
     </section>
 
-    <!-- GRI Disclosures -->
-    <section id="tab-gri" class="card panel">
-      <h3>Vođeni tematski unos (GRI objave)</h3>
+    <!-- 4. GRI 3 MATERIALITY -->
+    <section id="tab-gri3" class="card panel">
+      <h3>GRI 3 — Matrica materijalnosti</h3>
       <div class="grid">
-        <label>GRI kod <input id="gdCode" value="GRI 305-3" /></label>
-        <label>Odjel <input id="gdDept" value="BZR" /></label>
-        <label>Polje <input id="gdKey" value="scope3_notes" /></label>
-        <label>Vrijednost <input id="gdVal" /></label>
-        <label>Jedinica <input id="gdUnit" /></label>
-        <label>Dokaz ID <input id="gdEv" /></label>
+        <label>Naziv uticaja <input id="impTitle" /></label>
+        <label>Grupa teme <input id="impGroup" value="Okoliš" /></label>
+        <label>Smjer <select id="impDir"><option value="Negativan">Negativan</option><option value="Pozitivan">Pozitivan</option></select></label>
+        <label>Tip <select id="impType"><option value="Stvaran">Stvaran</option><option value="Potencijalan">Potencijalan</option></select></label>
+        <label>Obim (1–5) <input id="impScope" type="number" min="1" max="5" value="3" /></label>
+        <label>Doseg (1–5) <input id="impReach" type="number" min="1" max="5" value="3" /></label>
+        <label>Nepopravljivost (1–5) <input id="impIrrem" type="number" min="1" max="5" value="3" /></label>
+        <label>Vjerovatnoća (1–5) <input id="impLike" type="number" min="1" max="5" value="3" /></label>
+        <label>Prag materijalnosti <input id="impThresh" type="number" value="9" /></label>
+        <label>Ljudska prava <select id="impHr"><option value="false">Ne</option><option value="true">Da</option></select></label>
+        <label>Dokaz ID <input id="impEv" placeholder="EV-..." /></label>
+        <label>Override razlog (ako ispod praga) <input id="impOverride" /></label>
       </div>
-      <div class="row" style="margin-top:12px">
-        <button class="primary" onclick="saveDisclosure()">Sačuvaj objavu</button>
+      <label style="margin-top:8px">Obrazloženje (obavezno za „Stvaran“)
+        <textarea id="impBasis"></textarea>
+      </label>
+      <div class="row" style="margin-top:10px">
+        <button class="primary" onclick="saveImpact()">Sačuvaj uticaj</button>
+        <button class="ok" onclick="approveMaterialTopics()">Odobri listu materijalnih tema</button>
+        <span class="meta" id="matApprovalInfo"></span>
       </div>
-      <table>
-        <thead><tr><th>GRI</th><th>Entitet</th><th>Polje</th><th>Vrijednost</th><th>Jedinica</th><th>Tag</th></tr></thead>
-        <tbody id="tblDisclosures"></tbody>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Naziv</th><th>Tip/Smjer</th><th>Skor</th><th>Materijalno</th><th>HR</th><th>Dokaz</th></tr></thead>
+          <tbody id="tblImpacts"></tbody>
+        </table>
+      </div>
     </section>
 
-    <!-- Evidence & Workflow -->
+    <!-- 5. STAKEHOLDER SURVEY -->
+    <section id="tab-survey" class="card panel">
+      <h3>Anketa dionika (GRI 3-1 / 2-29)</h3>
+      <div class="grid">
+        <label>Naziv kompanije <input id="srvCompany" /></label>
+        <label>Preset tema
+          <select id="srvPreset" onchange="renderSurveyTopics()">
+            <option value="industry">Industrija</option>
+            <option value="food">Prehrana</option>
+            <option value="services">Usluge</option>
+          </select>
+        </label>
+        <label>Ključ ankete (opciono) <input id="srvKey" placeholder="SRV-..." /></label>
+      </div>
+      <div id="srvTopicsBox" class="checkbox-grid"></div>
+      <div class="row" style="margin-top:10px">
+        <button class="primary" onclick="createSurveyLink()">Generiši link ankete</button>
+        <button class="secondary" onclick="loadSurveyResults()">Učitaj rezultate</button>
+        <button class="ok" onclick="linkSurveyToGri3()">Poveži rezultate kao signal za GRI 3</button>
+      </div>
+      <div id="srvLinkBox" class="meta" style="margin-top:8px"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tema</th><th>Broj odgovora</th><th>Prosjek (1–5)</th></tr></thead>
+          <tbody id="tblSurveyResults"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. GRI 2 -->
+    <section id="tab-gri2" class="card panel">
+      <h3>GRI 2 — Upravljanje, politike, lanac vrijednosti i HR</h3>
+      <div class="grid">
+        <label>Pravni naziv (2-1) <input id="g2Name" /></label>
+        <label>Sjedište / zemlje (2-1) <input id="g2Hq" /></label>
+        <label>Assurance politika (2-5) <input id="g2Assurance" /></label>
+        <label>Lanac vrijednosti (2-6) <input id="g2Chain" /></label>
+        <label>Zaposleni / kolektivni ugovori (2-7, 2-8, 2-30) <input id="g2Hr" /></label>
+        <label>Uprava, odbori i ESG nadzor (2-9..2-18) <input id="g2Gov" /></label>
+        <label>Naknade — RBAC (2-19..2-21) <input id="g2Rem" /></label>
+        <label>Strategija, politike, pritužbe (2-22..2-28) <input id="g2Pol" /></label>
+        <label>Angažman dionika (2-29) <input id="g2Eng" /></label>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="primary" onclick="saveGri2Bundle()">Sačuvaj GRI 2 set</button>
+      </div>
+    </section>
+
+    <!-- 7. READINESS, 2-4, FROZEN FACTORS -->
+    <section id="tab-readiness" class="card panel">
+      <h3>Readiness lista, GRI 2-4 ponovno iskazivanje i zamrznuti faktori</h3>
+      <div class="row">
+        <button class="secondary" onclick="renderReadiness()">Osvježi readiness</button>
+        <button class="warn" onclick="freezeCurrentFactors()">Zamrzni faktore za period</button>
+      </div>
+      <ul id="readinessList" style="margin-top:10px"></ul>
+      <h4 style="margin-top:14px">GRI 2-4 Ponovno iskazivanje (obavezan razlog)</h4>
+      <div class="row">
+        <input id="reopenReason" placeholder="Razlog ponovnog iskazivanja..." style="min-width:320px" />
+        <button class="err" onclick="reopenRestatement()">Otvori period (GRI 2-4)</button>
+      </div>
+      <h4 style="margin-top:14px">Zamrznuti emisioni faktori perioda</h4>
+      <pre id="frozenFactorsView" class="preview">Nije zamrznuto.</pre>
+    </section>
+
+    <!-- 8. CONTENT INDEX & REPORT -->
+    <section id="tab-index" class="card panel">
+      <h3>GRI Content Index & Izvještajni nacrt (Statement of use)</h3>
+      <div class="row">
+        <button class="secondary" onclick="exportContentIndexCsv()">Izvezi Content Index CSV</button>
+        <button class="primary" onclick="buildReportDraft()">Generiši Markdown/HTML nacrt</button>
+        <button class="ok" onclick="downloadStatementOfUse()">Preuzmi Statement of use (.txt)</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>GRI kod</th><th>Naziv</th><th>Status</th><th>Napomena</th></tr></thead>
+          <tbody id="tblContentIndex"></tbody>
+        </table>
+      </div>
+      <h4 style="margin-top:14px">Statement of use (GRI 1) preview</h4>
+      <pre id="souPreview" class="preview"></pre>
+      <h4 style="margin-top:14px">Nacrt izvještaja (Markdown)</h4>
+      <pre id="reportPreview" class="preview"></pre>
+    </section>
+
+    <!-- 9. EVIDENCE & WORKFLOW -->
     <section id="tab-evidence" class="card panel">
-      <h3>Upload dokaza (Drive) & Workflow</h3>
+      <h3>Dokazi (Drive) & Workflow</h3>
       <div class="grid">
         <label>GRI kod <input id="evGri" value="GRI 302/305" /></label>
         <label>Naziv dokaza <input id="evTitle" /></label>
         <label>Fajl (max 8 MB) <input id="evFile" type="file" /></label>
       </div>
-      <div class="row" style="margin-top:12px">
+      <div class="row" style="margin-top:10px">
         <button class="primary" onclick="uploadEvidence()">Uploaduj dokaz</button>
         <button class="secondary" onclick="setWorkflow('review')">Pošalji na recenziju</button>
         <button class="ok" onclick="setWorkflow('approved')">Odobri period</button>
-        <button onclick="lockPeriod()">Zaključaj period</button>
+        <button class="err" onclick="lockPeriodSafe()">Zaključaj period (sa provjerom)</button>
       </div>
-      <table>
-        <thead><tr><th>ID</th><th>GRI</th><th>Naziv</th><th>Tip</th><th>Link</th></tr></thead>
-        <tbody id="tblEvidence"></tbody>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>GRI</th><th>Naziv</th><th>Tip</th><th>Link</th></tr></thead>
+          <tbody id="tblEvidence"></tbody>
+        </table>
+      </div>
     </section>
   </main>
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbwNEh4IrfXpd_jjuMJsqIEjsT8WXWbPEzomTTrY-7hRXZqQctNrCKTbLAkGDQvQAaKROg/exec';
-    let STATE = { data: {} };
+    const SURVEY_PRESETS = {
+      industry: ['Emisije GHG (305)', 'Energija (302)', 'Otpad (306)', 'BZR povrede (403)', 'Lokalni dobavljači (204)', 'Antikorupcija (205)'],
+      food: ['Sljedivost sirovina', 'Otpad hrane (306)', 'Potrošnja vode (303)', 'Sigurnost proizvoda (416)', 'Sezonski rad (401)', 'Pakovanje'],
+      services: ['Zaštita podataka', 'Jednakost i inkluzija (405)', 'Obuke zaposlenih (404)', 'Digitalna energija (302)', 'Etika i usklađenost (205)']
+    };
+    const CONTENT_INDEX_BASE = [
+      ['GRI 2-1', 'Organizacijski podaci'], ['GRI 2-2', 'Entiteti u izvještavanju'], ['GRI 2-3', 'Period i kontakt'],
+      ['GRI 2-4', 'Ponovno iskazivanje'], ['GRI 2-5', 'Eksterno uvjeravanje'], ['GRI 2-6', 'Lanac vrijednosti'],
+      ['GRI 2-7', 'Zaposleni'], ['GRI 3-1', 'Proces materijalnosti'], ['GRI 3-2', 'Lista materijalnih tema'],
+      ['GRI 3-3', 'Upravljanje temama'], ['GRI 302', 'Energija'], ['GRI 305', 'Emisije (S1/S2/S3)'],
+      ['GRI 303', 'Voda'], ['GRI 306', 'Otpad'], ['GRI 403', 'BZR']
+    ];
 
+    let STATE = {
+      user: null,
+      data: {
+        entities: [], activity_inputs: [], scope3_inputs: [],
+        material_impacts: [], gri_disclosures: [], evidence: [], audit_diff: []
+      },
+      localMeta: {
+        scope3Factors: {},
+        materialApproval: null,
+        frozenFactors: null,
+        surveyResults: []
+      }
+    };
+
+    function draftKey() {
+      const p = document.getElementById('periodInput').value.trim() || 'PER-2026';
+      return 'gri_v34_draft_' + p;
+    }
+    function saveDraftLocal(showMsg = false) {
+      try {
+        localStorage.setItem(draftKey(), JSON.stringify({ state: STATE, savedAt: new Date().toISOString() }));
+        if (showMsg) setBanner('Lokalni draft sačuvan.', 'ok');
+      } catch (_) {}
+    }
+    function loadDraftLocal() {
+      try {
+        const raw = localStorage.getItem(draftKey());
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.state) {
+          STATE = Object.assign(STATE, parsed.state);
+          renderAll();
+        }
+      } catch (_) {}
+    }
+    function logoutDraft() {
+      saveDraftLocal(false);
+      sessionStorage.removeItem('gri_ses');
+      renderSession();
+      setBanner('Odjavljen — lokalni draft je sačuvan.', 'warn');
+    }
     function getSession() {
       try { return JSON.parse(sessionStorage.getItem('gri_ses') || 'null'); } catch (_) { return null; }
     }
@@ -236,12 +501,19 @@
       const s = getSession();
       document.getElementById('sessionInfo').textContent = s
         ? `${s.email} | ${s.org_id} | ${s.role} (${s.dept})`
-        : 'Nije prijavljen';
+        : 'Nije prijavljen | Draft: lokalno aktivan';
+      document.getElementById('rbacHint').textContent = s
+        ? `Aktivna uloga: ${s.role} / ${s.dept}`
+        : 'Bez prijave radi lokalni draft; za upis na Sheet potvrdi OTP.';
     }
-    function setStatus(msg, isErr = false) {
-      const el = document.getElementById('statusBar');
+    function setBanner(msg, type = 'info') {
+      const el = document.getElementById('banner');
       el.textContent = msg;
-      el.className = 'status-bar ' + (isErr ? 'err' : 'ok');
+      el.className = 'banner ' + type;
+    }
+    function setLoading(on) {
+      document.getElementById('loadingBar').classList.toggle('active', on);
+      document.querySelectorAll('button').forEach(b => b.disabled = on);
     }
     function showTab(id, btn) {
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
@@ -249,167 +521,479 @@
       document.getElementById(id).classList.add('active');
       if (btn) btn.classList.add('active');
     }
+
     async function apiPost(payload) {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-      const json = await res.json();
-      if (!json.ok) throw new Error(json.error || 'Greška na serveru.');
-      return json;
+      setLoading(true);
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || 'Greška na serveru.');
+        return json;
+      } finally {
+        setLoading(false);
+      }
     }
     async function authPost(action, extra = {}) {
       const s = getSession();
-      if (!s || !s.token) throw new Error('Prvo potvrdi OTP prijavu.');
+      if (!s || !s.token) throw new Error('Nema aktivne OTP sesije — prvo potvrdi OTP.');
       return apiPost(Object.assign({ action, email: s.email, token: s.token }, extra));
     }
+
     async function requestOtp() {
       try {
-        const email = document.getElementById('authEmail').value.trim();
-        const r = await apiPost({ action: 'request_otp', email });
-        setStatus(r.message || 'OTP poslan.');
-      } catch (e) { setStatus(e.message, true); }
+        const r = await apiPost({ action: 'request_otp', email: document.getElementById('authEmail').value.trim() });
+        setBanner(r.message || 'OTP poslan.', 'ok');
+      } catch (e) { setBanner(e.message, 'err'); }
     }
     async function verifyOtp() {
       try {
-        const email = document.getElementById('authEmail').value.trim();
-        const otp = document.getElementById('authOtp').value.trim();
-        const r = await apiPost({ action: 'verify_otp', email, otp });
+        const r = await apiPost({
+          action: 'verify_otp',
+          email: document.getElementById('authEmail').value.trim(),
+          otp: document.getElementById('authOtp').value.trim()
+        });
         setSession(r);
-        setStatus('Prijavljen.');
+        setBanner('Prijavljen.', 'ok');
         await loadState();
-      } catch (e) { setStatus(e.message, true); }
+      } catch (e) { setBanner(e.message, 'err'); }
     }
     async function loadState() {
       try {
         const periodId = document.getElementById('periodInput').value.trim();
         const r = await authPost('load_state', { periodId });
-        STATE = r;
+        STATE.user = r.user;
+        STATE.data = Object.assign(STATE.data, r.data || {});
+        saveDraftLocal(false);
         renderAll();
-        setStatus('Stanje učitano za ' + periodId);
-      } catch (e) { setStatus(e.message, true); }
+        setBanner('Stanje učitano sa servera za ' + periodId, 'ok');
+      } catch (e) {
+        loadDraftLocal();
+        setBanner('Backend greška/odjava: ' + e.message + ' (prikazan lokalni draft)', 'warn');
+      }
     }
+
     function renderAll() {
-      const d = STATE.data || {};
-      const act = d.activity_inputs || [];
-      const s3 = d.scope3_inputs || [];
-      const disc = d.gri_disclosures || [];
-      const ev = d.evidence || [];
-
-      const findDisc = (key) => Number((disc.find(x => x.field_key === key) || {}).value_num || 0);
-      const s3Sum = s3.reduce((acc, x) => acc + (Number(x.calc_tco2e_s3) || 0), 0);
-
-      document.getElementById('kpiKwh').textContent = findDisc('total_kwh').toFixed(2) + ' kWh';
-      document.getElementById('kpiS1').textContent = findDisc('scope1_tco2e').toFixed(3) + ' tCO2e';
-      document.getElementById('kpiS2').textContent = `${findDisc('scope2_location_tco2e').toFixed(3)} / ${findDisc('scope2_market_tco2e').toFixed(3)}`;
-      document.getElementById('kpiS3').textContent = (findDisc('scope3_tco2e') || s3Sum).toFixed(3) + ' tCO2e';
-
-      document.getElementById('tblActivity').innerHTML = act.map(r => `
-        <tr><td>${r.input_id || ''}</td><td>${r.site || ''}</td><td>${r.meter_id || ''}</td><td>${r.category || ''}</td>
-        <td>${r.qty ?? ''}</td><td>${r.calc_kwh ?? ''}</td><td>${r.calc_tco2e_loc ?? ''}</td><td>${r.calc_tco2e_mkt ?? ''}</td></tr>
-      `).join('');
-
-      document.getElementById('tblScope3').innerHTML = s3.map(r => `
-        <tr><td>${r.s3_id || ''}</td><td>${r.site || ''}</td><td>${r.scope3_cat || ''}</td><td>${r.direction || ''}</td>
-        <td>${r.qty ?? ''} ${r.unit || ''}</td><td>${r.amount_km_no_vat ?? ''}</td><td>${r.calc_tco2e_s3 ?? ''}</td></tr>
-      `).join('');
-
-      document.getElementById('tblDisclosures').innerHTML = disc.map(r => `
-        <tr><td>${r.gri_code || ''}</td><td>${r.entity_site || ''}</td><td>${r.field_key || ''}</td>
-        <td>${r.value_text !== '' ? r.value_text : r.value_num}</td><td>${r.unit || ''}</td><td>${r.data_tag || ''}</td></tr>
-      `).join('');
-
-      document.getElementById('tblEvidence').innerHTML = ev.map(r => `
-        <tr><td>${r.evidence_id || ''}</td><td>${r.gri_code || ''}</td><td>${r.title || ''}</td><td>${r.file_type || ''}</td>
-        <td>${r.drive_url ? `<a href="${r.drive_url}" target="_blank">Otvori</a>` : ''}</td></tr>
-      `).join('');
+      renderEntities();
+      renderActivityAndMatrix();
+      renderScope3();
+      renderImpacts();
+      renderEvidence();
+      renderReadiness();
+      renderContentIndexAndSou();
+      updateKpis();
     }
-    async function saveActivityInput(allowCorrection) {
+
+    function updateKpis() {
+      const d = STATE.data || {};
+      const disc = d.gri_disclosures || [];
+      const findNum = (k) => Number((disc.find(x => x.field_key === k) || {}).value_num || 0);
+      const s3Sum = (d.scope3_inputs || []).reduce((a, r) => a + (Number(r.calc_tco2e_s3) || 0), 0);
+      document.getElementById('kpiKwh').textContent = findNum('total_kwh').toFixed(1) + ' kWh';
+      document.getElementById('kpiS1').textContent = findNum('scope1_tco2e').toFixed(3) + ' tCO₂e';
+      document.getElementById('kpiS2').textContent = `${findNum('scope2_location_tco2e').toFixed(3)} / ${findNum('scope2_market_tco2e').toFixed(3)}`;
+      document.getElementById('kpiS3').textContent = (findNum('scope3_tco2e') || s3Sum).toFixed(3) + ' tCO₂e';
+    }
+
+    // 1. ENTITIES
+    async function saveEntity() {
+      const payload = {
+        entity_id: document.getElementById('entId').value.trim(),
+        name: document.getElementById('entName').value.trim(),
+        location: document.getElementById('entLoc').value.trim(),
+        share_pct: Number(document.getElementById('entShare').value || 100),
+        method: document.getElementById('entMethod').value,
+        private_only: document.getElementById('entPrivate').value === 'true'
+      };
       try {
-        const period_id = document.getElementById('periodInput').value.trim();
-        const payload = {
-          period_id,
-          site: document.getElementById('aiSite').value.trim(),
-          meter_id: document.getElementById('aiMeter').value.trim(),
-          category: document.getElementById('aiCategory').value,
-          period_from: document.getElementById('aiFrom').value,
-          period_to: document.getElementById('aiTo').value,
-          vt_qty: document.getElementById('aiVt').value,
-          nt_qty: document.getElementById('aiNt').value,
-          qty: document.getElementById('aiQty').value,
-          unit: document.getElementById('aiUnit').value,
-          amount_km_no_vat: document.getElementById('aiKm').value,
-          evidence_id: document.getElementById('aiEv').value.trim(),
-          is_estimate: document.getElementById('aiEst').value === 'true',
-          allow_correction: allowCorrection
-        };
-        const r = await authPost('save_activity_input', { payload });
-        setStatus('Sačuvano: ' + r.input_id + (r.warnings?.length ? ' | ' + r.warnings.join('; ') : ''));
+        await authPost('save_entity', { payload });
         await loadState();
-      } catch (e) { setStatus(e.message, true); }
+      } catch (e) {
+        const list = STATE.data.entities || [];
+        const idx = list.findIndex(x => x.entity_id === payload.entity_id);
+        if (idx >= 0) list[idx] = payload; else list.push(payload);
+        saveDraftLocal(false);
+        renderEntities();
+        setBanner('Entitet sačuvan u lokalnom draftu: ' + e.message, 'warn');
+      }
+    }
+    function renderEntities() {
+      const ents = STATE.data.entities || [];
+      const act = STATE.data.activity_inputs || [];
+      const mode = document.getElementById('entFilter').value;
+      const knownIds = new Set(ents.map(e => String(e.entity_id)));
+      const unmapped = [...new Set(act.map(a => String(a.site || '')).filter(s => s && !knownIds.has(s)))];
+      document.getElementById('entWarnings').innerHTML = unmapped.length
+        ? `<div class="banner warn">Nesvrstani entiteti u računima: ${unmapped.join(', ')}</div>` : '';
+
+      const rows = ents.map(e => {
+        const share = Number(e.share_pct ?? 100) / 100;
+        const factor = e.method === 'Puna konsolidacija' ? 1 : (e.method === 'Proporcionalna' ? share : share * 0.5);
+        const mult = mode === 'consolidated' ? factor : 1;
+        const rowsSite = act.filter(a => String(a.site) === String(e.entity_id));
+        const kwh = rowsSite.reduce((s, r) => s + (Number(r.calc_kwh) || 0), 0) * mult;
+        const loc = rowsSite.reduce((s, r) => s + (Number(r.calc_tco2e_loc) || 0), 0) * mult;
+        const mkt = rowsSite.reduce((s, r) => s + (Number(r.calc_tco2e_mkt) || 0), 0) * mult;
+        return `<tr>
+          <td>${e.entity_id}</td><td>${e.name || ''}</td><td>${e.location || ''}</td>
+          <td>${e.share_pct ?? 100}%</td><td>${e.method || ''}</td>
+          <td>${kwh.toFixed(1)}</td><td>${loc.toFixed(3)}</td><td>${mkt.toFixed(3)}</td>
+          <td>${e.private_only ? '<span class="badge warn">PRIVATE</span>' : '<span class="badge ok">PUBLIC</span>'}</td>
+        </tr>`;
+      });
+      document.getElementById('tblEntities').innerHTML = rows.join('');
+    }
+
+    // 2. SCOPE 1/2 + MATRIX
+    async function saveActivityInput(allowCorrection) {
+      const payload = {
+        period_id: document.getElementById('periodInput').value.trim(),
+        site: document.getElementById('aiSite').value.trim(),
+        meter_id: document.getElementById('aiMeter').value.trim(),
+        category: document.getElementById('aiCategory').value,
+        period_from: document.getElementById('aiFrom').value,
+        period_to: document.getElementById('aiTo').value,
+        vt_qty: document.getElementById('aiVt').value,
+        nt_qty: document.getElementById('aiNt').value,
+        qty: document.getElementById('aiQty').value,
+        unit: document.getElementById('aiUnit').value,
+        amount_km_no_vat: document.getElementById('aiKm').value,
+        evidence_id: document.getElementById('aiEv').value.trim(),
+        is_estimate: document.getElementById('aiEst').value === 'true',
+        allow_correction: allowCorrection
+      };
+      try {
+        const r = await authPost('save_activity_input', { payload });
+        if (r.duplicate) {
+          setBanner(`Duplikat (${r.existing_input_id}). Klikni "Zamijeni duplikat / Korekcija".`, 'warn');
+          return;
+        }
+        setBanner('Sačuvano: ' + r.input_id + (r.warnings?.length ? ' | ' + r.warnings.join('; ') : ''), 'ok');
+        await loadState();
+      } catch (e) {
+        STATE.data.activity_inputs.push(Object.assign({ input_id: 'DRAFT-' + Date.now().toString().slice(-5) }, payload));
+        saveDraftLocal(false);
+        renderActivityAndMatrix();
+        setBanner('Sačuvano u draftu: ' + e.message, 'warn');
+      }
     }
     async function calcEmissions() {
       try {
-        const periodId = document.getElementById('periodInput').value.trim();
-        await authPost('calc_emissions', { periodId });
-        setStatus('Obračun Scope 1 & 2 završen.');
+        await authPost('calc_emissions', { periodId: document.getElementById('periodInput').value.trim() });
+        setBanner('Obračun Scope 1 & 2 završen.', 'ok');
         await loadState();
-      } catch (e) { setStatus(e.message, true); }
+      } catch (e) { setBanner(e.message, 'err'); }
     }
+    function renderActivityAndMatrix() {
+      const act = STATE.data.activity_inputs || [];
+      document.getElementById('tblActivity').innerHTML = act.map(r => `
+        <tr>
+          <td>${r.input_id || ''}</td><td>${r.site || ''}</td><td>${r.meter_id || ''}</td>
+          <td>${r.category || ''}</td><td>${r.period_from || ''}..${r.period_to || ''}</td>
+          <td>${r.qty ?? ''} ${r.unit || ''}</td>
+          <td>${r.is_estimate ? '<span class="badge warn">EST</span>' : '<span class="badge ok">OK</span>'}</td>
+          <td>${r.calc_kwh ?? ''}</td><td>${r.calc_tco2e_loc ?? ''}</td><td>${r.calc_tco2e_mkt ?? ''}</td>
+        </tr>
+      `).join('');
+
+      const meters = {};
+      act.forEach(r => {
+        const key = `${r.site || 'ENT'} / ${r.meter_id || 'MAIN'}`;
+        if (!meters[key]) meters[key] = Array(12).fill('');
+        const dt = r.period_from || r.period_to || '';
+        const m = dt.split('-')[1];
+        const idx = m ? Number(m) - 1 : -1;
+        if (idx >= 0 && idx < 12) {
+          const tag = r.is_estimate ? 'EST' : 'OK';
+          meters[key][idx] = meters[key][idx] ? `${meters[key][idx]},${tag}` : tag;
+        }
+      });
+      document.getElementById('tblMatrix').innerHTML = Object.entries(meters).map(([k, arr]) =>
+        `<tr><td>${k}</td>${arr.map(v => `<td>${v ? `<span class="badge ${v.includes('EST') ? 'warn' : 'ok'}">${v}</span>` : '—'}</td>`).join('')}</tr>`
+      ).join('');
+    }
+    function exportMeterMatrixCsv() {
+      const rows = [...document.querySelectorAll('#tblMatrix tr')].map(tr =>
+        [...tr.children].map(td => JSON.stringify(td.textContent.trim())).join(',')
+      );
+      downloadCsv('matrica_brojila.csv', ['Brojilo_Entitet,Jan,Feb,Mar,Apr,Maj,Jun,Jul,Aug,Sep,Okt,Nov,Dec', ...rows].join('\n'));
+    }
+
+    // 3. SCOPE 3
     async function saveScope3Input() {
+      const cat = document.getElementById('s3Cat').value;
+      const factorVal = document.getElementById('s3FactorVal').value.trim();
+      const factorSrc = document.getElementById('s3FactorSrc').value.trim();
+      if (factorVal) STATE.localMeta.scope3Factors[cat] = { val: Number(factorVal), src: factorSrc };
+
+      const payload = {
+        period_id: document.getElementById('periodInput').value.trim(),
+        site: document.getElementById('s3Site').value.trim(),
+        scope3_cat: cat,
+        method: document.getElementById('s3Method').value,
+        qty: document.getElementById('s3Qty').value,
+        unit: document.getElementById('s3Unit').value,
+        amount_km_no_vat: document.getElementById('s3Km').value,
+        factor_source: `${factorSrc}${factorVal ? ' (' + factorVal + ')' : ''}`,
+        is_estimate: document.getElementById('s3Est').value === 'true',
+        omission_reason: document.getElementById('s3Omit').value,
+        notes: document.getElementById('s3Notes').value.trim()
+      };
       try {
-        const period_id = document.getElementById('periodInput').value.trim();
-        const payload = {
-          period_id,
-          site: document.getElementById('s3Site').value.trim(),
-          scope3_cat: document.getElementById('s3Cat').value,
-          method: document.getElementById('s3Method').value,
-          qty: document.getElementById('s3Qty').value,
-          unit: document.getElementById('s3Unit').value,
-          amount_km_no_vat: document.getElementById('s3Km').value,
-          evidence_id: document.getElementById('s3Ev').value.trim(),
-          notes: document.getElementById('s3Notes').value.trim()
-        };
         const r = await authPost('save_scope3_input', { payload });
-        setStatus('Scope 3 sačuvan: ' + r.s3_id);
+        setBanner('Scope 3 sačuvan: ' + r.s3_id, 'ok');
         await loadState();
-      } catch (e) { setStatus(e.message, true); }
+      } catch (e) {
+        STATE.data.scope3_inputs.push(Object.assign({ s3_id: 'S3D-' + Date.now().toString().slice(-5) }, payload));
+        saveDraftLocal(false);
+        renderScope3();
+        setBanner('Scope 3 u draftu: ' + e.message, 'warn');
+      }
     }
     async function calcScope3() {
       try {
-        const periodId = document.getElementById('periodInput').value.trim();
-        const r = await authPost('calc_scope3', { periodId });
-        setStatus('Scope 3 obračun: ' + Number(r.total_tco2e || 0).toFixed(4) + ' tCO2e');
+        const r = await authPost('calc_scope3', { periodId: document.getElementById('periodInput').value.trim() });
+        setBanner('Scope 3 obračun: ' + Number(r.total_tco2e || 0).toFixed(4) + ' tCO₂e', 'ok');
         await loadState();
-      } catch (e) { setStatus(e.message, true); }
+      } catch (e) { setBanner(e.message, 'err'); }
+    }
+    function renderScope3() {
+      const s3 = STATE.data.scope3_inputs || [];
+      const ind = document.getElementById('industrySelect').value;
+      const warnBox = document.getElementById('s3IndustryWarn');
+      if ((ind === 'food' || ind === 'manufacturing') && s3.length === 0) {
+        warnBox.innerHTML = '<div class="banner warn">Upozorenje: za prehrambenu/proizvodnu industriju Scope 3 kategorije trenutno imaju 0 unosa.</div>';
+      } else {
+        warnBox.innerHTML = '';
+      }
+      document.getElementById('tblScope3').innerHTML = s3.map(r => `
+        <tr>
+          <td>${r.s3_id || ''}</td><td>${r.site || ''}</td><td>${r.scope3_cat || ''}</td><td>${r.method || ''}</td>
+          <td>${r.qty ?? ''} ${r.unit || ''}</td><td>${r.amount_km_no_vat ?? ''}</td>
+          <td>${r.factor_source || 'DEFRA/GHG'}</td>
+          <td>${r.is_estimate ? 'Procijenjeno' : 'Izmjereno'}</td>
+          <td>${r.omission_reason || '—'}</td><td>${r.calc_tco2e_s3 ?? ''}</td>
+        </tr>
+      `).join('');
     }
     function exportScope3Csv() {
-      const rows = (STATE.data && STATE.data.scope3_inputs) || [];
-      const cols = ['s3_id','period_id','site','scope3_cat','direction','method','qty','unit','amount_km_no_vat','calc_tco2e_s3','evidence_id'];
+      const rows = STATE.data.scope3_inputs || [];
+      const cols = ['s3_id','period_id','site','scope3_cat','method','qty','unit','amount_km_no_vat','factor_source','omission_reason','calc_tco2e_s3'];
       const csv = [cols.join(','), ...rows.map(r => cols.map(c => JSON.stringify(r[c] ?? '')).join(','))].join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      downloadCsv('scope3_inputs.csv', csv);
+    }
+
+    // 4. GRI 3
+    async function saveImpact() {
+      const type = document.getElementById('impType').value;
+      const basis = document.getElementById('impBasis').value.trim();
+      const ev = document.getElementById('impEv').value.trim();
+      if (type === 'Stvaran' && (!basis || !ev)) {
+        setBanner('Validacija: za „Stvaran“ uticaj su obavezni obrazloženje i Dokaz ID.', 'err');
+        return;
+      }
+      const payload = {
+        period_id: document.getElementById('periodInput').value.trim(),
+        title: document.getElementById('impTitle').value.trim(),
+        topic_group: document.getElementById('impGroup').value.trim(),
+        direction: document.getElementById('impDir').value,
+        impact_type: type,
+        scope: Number(document.getElementById('impScope').value || 0),
+        reach: Number(document.getElementById('impReach').value || 0),
+        irremediability: Number(document.getElementById('impIrrem').value || 0),
+        likelihood: Number(document.getElementById('impLike').value || 0),
+        threshold: Number(document.getElementById('impThresh').value || 9),
+        human_rights_bool: document.getElementById('impHr').value === 'true',
+        evidence_id: ev,
+        actual_basis_note: basis,
+        override_reason: document.getElementById('impOverride').value.trim()
+      };
+      try {
+        await authPost('save_impact', { payload });
+        setBanner('Uticaj sačuvan.', 'ok');
+        await loadState();
+      } catch (e) { setBanner(e.message, 'err'); }
+    }
+    function approveMaterialTopics() {
+      const s = getSession();
+      const actor = s ? s.email : 'draft-user';
+      STATE.localMeta.materialApproval = { actor, date: new Date().toISOString() };
+      saveDraftLocal(false);
+      renderImpacts();
+      setBanner('Lista materijalnih tema odobrena.', 'ok');
+    }
+    function renderImpacts() {
+      const list = STATE.data.material_impacts || [];
+      document.getElementById('tblImpacts').innerHTML = list.map(m => `
+        <tr>
+          <td>${m.impact_id || ''}</td><td>${m.title || ''}</td><td>${m.impact_type || ''} / ${m.direction || ''}</td>
+          <td>${m.score ?? ''}</td><td>${m.is_material_bool ? '<span class="badge ok">DA</span>' : '<span class="badge warn">NE</span>'}</td>
+          <td>${m.human_rights_bool ? 'DA' : 'NE'}</td><td>${m.evidence_id || ''}</td>
+        </tr>
+      `).join('');
+      const ap = STATE.localMeta.materialApproval;
+      document.getElementById('matApprovalInfo').textContent = ap ? `Odobreno: ${ap.actor} (${ap.date.slice(0, 10)})` : 'Nije odobreno.';
+    }
+
+    // 5. SURVEY
+    function renderSurveyTopics() {
+      const preset = document.getElementById('srvPreset').value;
+      const topics = SURVEY_PRESETS[preset] || SURVEY_PRESETS.industry;
+      document.getElementById('srvTopicsBox').innerHTML = topics.map((t, i) =>
+        `<label><input type="checkbox" class="srv-topic" value="${t}" ${i < 4 ? 'checked' : ''} /> ${t}</label>`
+      ).join('');
+    }
+    async function createSurveyLink() {
+      const topics = [...document.querySelectorAll('.srv-topic:checked')].map(c => c.value);
+      const payload = {
+        period_id: document.getElementById('periodInput').value.trim(),
+        survey_key: document.getElementById('srvKey').value.trim(),
+        company_name: document.getElementById('srvCompany').value.trim(),
+        year: new Date().getFullYear(),
+        sections: [{ title: 'Materijalne teme', topics }]
+      };
+      try {
+        const r = await authPost('save_survey_config', { payload });
+        document.getElementById('srvLinkBox').innerHTML = `Link ankete: <a href="${r.survey_url}" target="_blank">${r.survey_url}</a>`;
+        setBanner('Anketa kreirana: ' + r.survey_key, 'ok');
+      } catch (e) { setBanner(e.message, 'err'); }
+    }
+    async function loadSurveyResults() {
+      try {
+        const r = await authPost('get_survey_results', {
+          periodId: document.getElementById('periodInput').value.trim(),
+          surveyKey: document.getElementById('srvKey').value.trim()
+        });
+        STATE.localMeta.surveyResults = r.topics || [];
+        saveDraftLocal(false);
+        document.getElementById('tblSurveyResults').innerHTML = (r.topics || []).map(t =>
+          `<tr><td>${t.topic}</td><td>${t.count}</td><td>${t.avg}</td></tr>`
+        ).join('');
+        setBanner(`Učitano odgovora: ${r.total_responses}`, 'ok');
+      } catch (e) { setBanner(e.message, 'err'); }
+    }
+    async function linkSurveyToGri3() {
+      const top = (STATE.localMeta.surveyResults || []).slice(0, 3);
+      if (!top.length) { setBanner('Prvo učitaj rezultate ankete.', 'warn'); return; }
+      const summary = top.map(t => `${t.topic} (avg ${t.avg})`).join('; ');
+      try {
+        await authPost('save_disclosure', {
+          payload: {
+            period_id: document.getElementById('periodInput').value.trim(),
+            gri_code: 'GRI 3-1', dept: 'UPRAVA', field_key: 'stakeholder_survey_signal',
+            value_text: summary, data_tag: 'Anketa dionika', reason: 'Signal ankete za GRI 3'
+          }
+        });
+        setBanner('Rezultati ankete povezani sa GRI 3-1.', 'ok');
+      } catch (e) { setBanner(e.message, 'err'); }
+    }
+
+    // 6. GRI 2
+    async function saveGri2Bundle() {
+      const period_id = document.getElementById('periodInput').value.trim();
+      const org = {
+        legal_name_2_1: document.getElementById('g2Name').value.trim(),
+        hq_2_1: document.getElementById('g2Hq').value.trim(),
+        assurance_policy_2_5: document.getElementById('g2Assurance').value.trim()
+      };
+      const items = [
+        ['GRI 2-6', 'UPRAVA', 'value_chain', document.getElementById('g2Chain').value],
+        ['GRI 2-7', 'HR', 'employees_hr', document.getElementById('g2Hr').value],
+        ['GRI 2-9', 'UPRAVA', 'governance_oversight', document.getElementById('g2Gov').value],
+        ['GRI 2-21', 'FIN', 'remuneration_rbac', document.getElementById('g2Rem').value],
+        ['GRI 2-22', 'UPRAVA', 'policies_grievance', document.getElementById('g2Pol').value],
+        ['GRI 2-29', 'UPRAVA', 'stakeholder_engagement', document.getElementById('g2Eng').value]
+      ];
+      try {
+        await authPost('save_org_period', { org, period: { period_id, year: new Date().getFullYear() } });
+        for (const [gri_code, dept, field_key, value_text] of items) {
+          if (String(value_text || '').trim()) {
+            await authPost('save_disclosure', { payload: { period_id, gri_code, dept, field_key, value_text, reason: 'GRI 2 set' } });
+          }
+        }
+        setBanner('GRI 2 set sačuvan.', 'ok');
+        await loadState();
+      } catch (e) {
+        saveDraftLocal(false);
+        setBanner('Sačuvano u draftu: ' + e.message, 'warn');
+      }
+    }
+
+    // 7. READINESS, 2-4, FROZEN
+    function renderReadiness() {
+      const d = STATE.data || {};
+      const checks = [
+        ['Entiteti (GRI 2-2)', (d.entities || []).length > 0],
+        ['Računi / aktivnosti (GRI 302/305)', (d.activity_inputs || []).length > 0],
+        ['GRI 3 matrica uticaja', (d.material_impacts || []).length > 0],
+        ['Dokazi u registru', (d.evidence || []).length > 0],
+        ['Odobrena lista materijalnih tema', Boolean(STATE.localMeta.materialApproval)]
+      ];
+      const pct = Math.round((checks.filter(c => c[1]).length / checks.length) * 100);
+      document.getElementById('kpiReady').textContent = pct + '%';
+      document.getElementById('readinessList').innerHTML = checks.map(([lbl, ok]) =>
+        `<li><span class="badge ${ok ? 'ok' : 'err'}">${ok ? 'OK' : 'FALI'}</span> ${lbl}</li>`
+      ).join('');
+      return checks;
+    }
+    function freezeCurrentFactors() {
+      const snap = {
+        period_id: document.getElementById('periodInput').value.trim(),
+        frozen_at: new Date().toISOString(),
+        scope3_custom: STATE.localMeta.scope3Factors
+      };
+      STATE.localMeta.frozenFactors = snap;
+      saveDraftLocal(false);
+      document.getElementById('frozenFactorsView').textContent = JSON.stringify(snap, null, 2);
+      setBanner('Faktori zamrznuti za period (lokalni snapshot).', 'ok');
+    }
+    async function reopenRestatement() {
+      const reason = document.getElementById('reopenReason').value.trim();
+      if (!reason) { setBanner('Obavezan je razlog za GRI 2-4.', 'err'); return; }
+      try {
+        await authPost('reopen_restatement_2_4', { periodId: document.getElementById('periodInput').value.trim(), reason });
+        setBanner('Period otvoren po GRI 2-4.', 'ok');
+      } catch (e) { setBanner(e.message, 'err'); }
+    }
+
+    // 8. CONTENT INDEX & REPORT
+    function renderContentIndexAndSou() {
+      const disc = STATE.data.gri_disclosures || [];
+      const codes = new Set(disc.map(x => String(x.gri_code || '').toUpperCase()));
+      document.getElementById('tblContentIndex').innerHTML = CONTENT_INDEX_BASE.map(([code, title]) => {
+        const hit = codes.has(code.toUpperCase());
+        return `<tr><td>${code}</td><td>${title}</td><td><span class="badge ${hit ? 'ok' : 'warn'}">${hit ? 'Ispunjeno' : 'Nedostaje'}</span></td><td>${hit ? 'U gri_disclosures' : 'Potreban unos'}</td></tr>`;
+      }).join('');
+      const period = document.getElementById('periodInput').value.trim();
+      const orgName = document.getElementById('g2Name').value.trim() || 'Organizacija';
+      document.getElementById('souPreview').textContent =
+        `Statement of use (GRI 1): ${orgName} je izvještavala u skladu sa GRI standardima za period ${period}.`;
+    }
+    function exportContentIndexCsv() {
+      const rows = [...document.querySelectorAll('#tblContentIndex tr')].map(tr =>
+        [...tr.children].map(td => JSON.stringify(td.textContent.trim())).join(',')
+      );
+      downloadCsv('gri_content_index.csv', ['GRI_kod,Naziv,Status,Napomena', ...rows].join('\n'));
+    }
+    function buildReportDraft() {
+      const period = document.getElementById('periodInput').value.trim();
+      const mat = (STATE.data.material_impacts || []).filter(m => m.is_material_bool).map(m => `- ${m.title} (skor ${m.score})`).join('\n') || '- Nema evidentiranih';
+      const md = `# GRI Izvještaj — ${period}\n\n## Statement of use\n${document.getElementById('souPreview').textContent}\n\n## KPI\n- Energija: ${document.getElementById('kpiKwh').textContent}\n- Scope 1: ${document.getElementById('kpiS1').textContent}\n- Scope 2 (Loc/Mkt): ${document.getElementById('kpiS2').textContent}\n- Scope 3: ${document.getElementById('kpiS3').textContent}\n\n## Materijalne teme\n${mat}`;
+      document.getElementById('reportPreview').textContent = md;
+    }
+    function downloadStatementOfUse() {
+      const txt = document.getElementById('souPreview').textContent;
+      const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'scope3_inputs.csv';
+      a.download = 'statement_of_use.txt';
       a.click();
     }
-    async function saveDisclosure() {
-      try {
-        const payload = {
-          period_id: document.getElementById('periodInput').value.trim(),
-          gri_code: document.getElementById('gdCode').value.trim(),
-          dept: document.getElementById('gdDept').value.trim(),
-          field_key: document.getElementById('gdKey').value.trim(),
-          value_text: document.getElementById('gdVal').value,
-          unit: document.getElementById('gdUnit').value.trim(),
-          evidence_id: document.getElementById('gdEv').value.trim()
-        };
-        await authPost('save_disclosure', { payload });
-        setStatus('Objava sačuvana.');
-        await loadState();
-      } catch (e) { setStatus(e.message, true); }
-    }
+
+    // 9. EVIDENCE & WORKFLOW
     async function uploadEvidence() {
       try {
         const file = document.getElementById('evFile').files[0];
@@ -420,34 +1004,52 @@
           fr.onerror = reject;
           fr.readAsDataURL(file);
         });
-        const payload = {
-          period_id: document.getElementById('periodInput').value.trim(),
-          gri_code: document.getElementById('evGri').value.trim(),
-          title: document.getElementById('evTitle').value.trim() || file.name,
-          file_name: file.name,
-          mime_type: file.type || 'application/pdf',
-          base64_data
-        };
-        const r = await authPost('upload_evidence_file', { payload });
-        setStatus('Dokaz uploadovan: ' + r.evidence_id);
+        const r = await authPost('upload_evidence_file', {
+          payload: {
+            period_id: document.getElementById('periodInput').value.trim(),
+            gri_code: document.getElementById('evGri').value.trim(),
+            title: document.getElementById('evTitle').value.trim() || file.name,
+            file_name: file.name, mime_type: file.type || 'application/pdf', base64_data
+          }
+        });
+        setBanner('Dokaz uploadovan: ' + r.evidence_id, 'ok');
         await loadState();
-      } catch (e) { setStatus(e.message, true); }
+      } catch (e) { setBanner(e.message, 'err'); }
+    }
+    function renderEvidence() {
+      document.getElementById('tblEvidence').innerHTML = (STATE.data.evidence || []).map(r =>
+        `<tr><td>${r.evidence_id || ''}</td><td>${r.gri_code || ''}</td><td>${r.title || ''}</td><td>${r.file_type || ''}</td><td>${r.drive_url ? `<a href="${r.drive_url}" target="_blank">Otvori</a>` : ''}</td></tr>`
+      ).join('');
     }
     async function setWorkflow(status) {
       try {
-        const periodId = document.getElementById('periodInput').value.trim();
-        await authPost('set_workflow', { periodId, status });
-        setStatus('Workflow status: ' + status);
-      } catch (e) { setStatus(e.message, true); }
+        await authPost('set_workflow', { periodId: document.getElementById('periodInput').value.trim(), status });
+        setBanner('Workflow status: ' + status, 'ok');
+      } catch (e) { setBanner(e.message, 'err'); }
     }
-    async function lockPeriod() {
+    async function lockPeriodSafe() {
+      const missing = renderReadiness().filter(c => !c[1]).map(c => c[0]);
+      if (missing.length) {
+        setBanner('Zaključavanje blokirano — nedostaje: ' + missing.join(', '), 'err');
+        return;
+      }
       try {
-        const periodId = document.getElementById('periodInput').value.trim();
-        await authPost('lock_period', { periodId });
-        setStatus('Period zaključan.');
-      } catch (e) { setStatus(e.message, true); }
+        await authPost('lock_period', { periodId: document.getElementById('periodInput').value.trim() });
+        setBanner('Period zaključan.', 'ok');
+      } catch (e) { setBanner(e.message, 'err'); }
     }
+    function downloadCsv(filename, content) {
+      const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+    }
+
     renderSession();
+    renderSurveyTopics();
+    loadDraftLocal();
+    renderAll();
   </script>
 </body>
 </html>
