@@ -7,7 +7,6 @@
   <style>
     :root {
       --bg: #0f172a;
-      --bg-2: #1e293b;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
@@ -22,7 +21,7 @@
     header { background: var(--bg); color: #fff; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 20; }
     header h1 { margin: 0; font-size: 18px; }
     .meta { font-size: 12px; color: #cbd5e1; }
-    main { max-width: 1400px; margin: 16px auto; padding: 0 16px 60px; display: grid; gap: 14px; }
+    main { max-width: 1420px; margin: 16px auto; padding: 0 16px 60px; display: grid; gap: 14px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
     .grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -77,8 +76,9 @@
     </div>
     <div class="row no-print">
       <input id="periodInput" value="PER-2026" style="width:115px" title="Period ID" />
-      <select id="industrySelect" style="width:140px" title="Industrija">
+      <select id="industrySelect" style="width:155px" title="Sektor / Industrija" onchange="renderScope3()">
         <option value="general">Opšte</option>
+        <option value="agriculture">Poljoprivreda</option>
         <option value="food">Prehrambena</option>
         <option value="manufacturing">Proizvodna</option>
         <option value="services">Usluge</option>
@@ -118,6 +118,22 @@
       <div class="kpi"><div>Readiness</div><div class="val" id="kpiReady">0%</div></div>
     </section>
 
+    <!-- Intensity KPIs -->
+    <section class="card no-print">
+      <h3>Pokazatelji intenziteta (godišnji obim aktivnosti)</h3>
+      <div class="grid">
+        <label>Godišnji proizvod (t) <input id="actProdT" type="number" step="any" placeholder="npr. 52" oninput="calcIntensities()" /></label>
+        <label>Površina zemljišta (ha) <input id="actLandHa" type="number" step="any" placeholder="npr. 15.5" oninput="calcIntensities()" /></label>
+        <label>Godišnji prihod (KM) <input id="actRevKm" type="number" step="any" placeholder="npr. 120000" oninput="calcIntensities()" /></label>
+      </div>
+      <div class="kpis" style="margin-top:10px">
+        <div class="kpi"><div>tCO₂e / t proizvoda</div><div class="val" id="intTco2ePerT">—</div></div>
+        <div class="kpi"><div>tCO₂e / ha</div><div class="val" id="intTco2ePerHa">—</div></div>
+        <div class="kpi"><div>kWh / ha</div><div class="val" id="intKwhPerHa">—</div></div>
+        <div class="kpi"><div>tCO₂e / KM prihoda</div><div class="val" id="intTco2ePerKm">—</div></div>
+      </div>
+    </section>
+
     <!-- Tabs -->
     <div class="tabs no-print">
       <button class="tab-btn active" onclick="showTab('tab-entities', this)">1. Entiteti & Konsolidacija</button>
@@ -133,7 +149,7 @@
 
     <!-- 1. ENTITIES -->
     <section id="tab-entities" class="card panel active">
-      <h3>Multi-entity registar i konsolidacija (GRI 2-2) <span class="badge warn" id="rbacEntities">ADMIN / APPROVER / UPRAVA</span></h3>
+      <h3>Multi-entity registar i konsolidacija (GRI 2-2) <span class="badge warn">ADMIN / APPROVER / UPRAVA</span></h3>
       <div class="grid">
         <label>Šifra entiteta <input id="entId" value="ENT-MAT" /></label>
         <label>Naziv <input id="entName" placeholder="Matično društvo" /></label>
@@ -174,7 +190,7 @@
 
     <!-- 2. SCOPE 1 & 2 + MATRIX -->
     <section id="tab-scope12" class="card panel">
-      <h3>Unos računa / aktivnosti (Scope 1 & 2 / Voda / Otpad) <span class="badge ok" id="rbacS12">EDITOR / FIN / BZR / ADMIN</span></h3>
+      <h3>Unos računa / aktivnosti (Scope 1 & 2 / Poljoprivreda / Voda / Otpad) <span class="badge ok">EDITOR / FIN / BZR / ADMIN</span></h3>
       <div class="grid">
         <label>Entitet <input id="aiSite" value="ENT-MAT" /></label>
         <label>Brojilo (meter_id) <input id="aiMeter" value="MAIN" /></label>
@@ -189,6 +205,11 @@
             <option value="lpg_cng">LPG / CNG (Scope 1)</option>
             <option value="pelet_drvo_ugalj">Pelet / drvo / ugalj (Scope 1)</option>
             <option value="rashladni_fluidi">Rashladni fluidi (Scope 1)</option>
+            <option value="mineralna_djubriva">Scope 1 — Mineralna đubriva (t)</option>
+            <option value="organska_djubriva">Scope 1 — Organska đubriva (t)</option>
+            <option value="stocni_fond_enterika">Scope 1 — Stočni fond / enterična fermentacija (grla)</option>
+            <option value="stajnjak_upravljanje">Scope 1 — Stajnjak / upravljanje stajskim đubrivom (t)</option>
+            <option value="promjena_namjene_zemljista">Scope 1 — Promjena namjene zemljišta / LUC (ha)</option>
             <option value="voda_gradska">Voda — gradska (303-3)</option>
             <option value="voda_bunar">Voda — bunar (303-3)</option>
             <option value="otpad_komunalni">Otpad — komunalni (306-3)</option>
@@ -201,7 +222,7 @@
         <label>VT količina <input id="aiVt" placeholder="0" /></label>
         <label>NT količina <input id="aiNt" placeholder="0" /></label>
         <label>Količina (qty) <input id="aiQty" placeholder="0" /></label>
-        <label>Jedinica <input id="aiUnit" placeholder="kWh / L / t" /></label>
+        <label>Jedinica <input id="aiUnit" placeholder="kWh / L / t / grla / ha" /></label>
         <label>Iznos bez PDV (KM) <input id="aiKm" /></label>
         <label>Dokaz ID <input id="aiEv" placeholder="EV-..." /></label>
         <label>Akontacija <select id="aiEst"><option value="false">Ne (OK)</option><option value="true">Da (EST)</option></select></label>
@@ -334,6 +355,7 @@
         <label>Preset tema
           <select id="srvPreset" onchange="renderSurveyTopics()">
             <option value="industry">Industrija</option>
+            <option value="agriculture">Poljoprivreda</option>
             <option value="food">Prehrana</option>
             <option value="services">Usluge</option>
           </select>
@@ -435,9 +457,10 @@
   </main>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbwNEh4IrfXpd_jjuMJsqIEjsT8WXWbPEzomTTrY-7hRXZqQctNrCKTbLAkGDQvQAaKROg/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzRmQE0DJk4hl_gLehD8Avsb_ijPz0ebwcUWuCxDcAsIO7LbQaxpmQivqFlOrDQFH0pow/exec';
     const SURVEY_PRESETS = {
       industry: ['Emisije GHG (305)', 'Energija (302)', 'Otpad (306)', 'BZR povrede (403)', 'Lokalni dobavljači (204)', 'Antikorupcija (205)'],
+      agriculture: ['Zemljište i LUC (305-1)', 'Đubriva i stočni fond', 'Oprašivači i biodiverzitet', 'Voda za navodnjavanje (303)', 'Sljedivost meda/proizvoda', 'Sezonski rad (401)'],
       food: ['Sljedivost sirovina', 'Otpad hrane (306)', 'Potrošnja vode (303)', 'Sigurnost proizvoda (416)', 'Sezonski rad (401)', 'Pakovanje'],
       services: ['Zaštita podataka', 'Jednakost i inkluzija (405)', 'Obuke zaposlenih (404)', 'Digitalna energija (302)', 'Etika i usklađenost (205)']
     };
@@ -459,7 +482,8 @@
         scope3Factors: {},
         materialApproval: null,
         frozenFactors: null,
-        surveyResults: []
+        surveyResults: [],
+        intensityInputs: { prodT: 0, landHa: 0, revKm: 0 }
       }
     };
 
@@ -480,6 +504,10 @@
         const parsed = JSON.parse(raw);
         if (parsed && parsed.state) {
           STATE = Object.assign(STATE, parsed.state);
+          const ii = STATE.localMeta?.intensityInputs || {};
+          if (ii.prodT) document.getElementById('actProdT').value = ii.prodT;
+          if (ii.landHa) document.getElementById('actLandHa').value = ii.landHa;
+          if (ii.revKm) document.getElementById('actRevKm').value = ii.revKm;
           renderAll();
         }
       } catch (_) {}
@@ -596,6 +624,30 @@
       document.getElementById('kpiS1').textContent = findNum('scope1_tco2e').toFixed(3) + ' tCO₂e';
       document.getElementById('kpiS2').textContent = `${findNum('scope2_location_tco2e').toFixed(3)} / ${findNum('scope2_market_tco2e').toFixed(3)}`;
       document.getElementById('kpiS3').textContent = (findNum('scope3_tco2e') || s3Sum).toFixed(3) + ' tCO₂e';
+      calcIntensities();
+    }
+
+    function calcIntensities() {
+      const d = STATE.data || {};
+      const disc = d.gri_disclosures || [];
+      const findNum = (k) => Number((disc.find(x => x.field_key === k) || {}).value_num || 0);
+      const kwh = findNum('total_kwh');
+      const s1 = findNum('scope1_tco2e');
+      const s2 = findNum('scope2_location_tco2e');
+      const s3 = findNum('scope3_tco2e') || (d.scope3_inputs || []).reduce((a, r) => a + (Number(r.calc_tco2e_s3) || 0), 0);
+      const totalTco2e = s1 + s2 + s3;
+
+      const prodT = Number(document.getElementById('actProdT')?.value || 0);
+      const landHa = Number(document.getElementById('actLandHa')?.value || 0);
+      const revKm = Number(document.getElementById('actRevKm')?.value || 0);
+
+      STATE.localMeta.intensityInputs = { prodT, landHa, revKm };
+      saveDraftLocal(false);
+
+      document.getElementById('intTco2ePerT').textContent = prodT > 0 ? (totalTco2e / prodT).toFixed(4) : '—';
+      document.getElementById('intTco2ePerHa').textContent = landHa > 0 ? (totalTco2e / landHa).toFixed(4) : '—';
+      document.getElementById('intKwhPerHa').textContent = landHa > 0 ? (kwh / landHa).toFixed(2) : '—';
+      document.getElementById('intTco2ePerKm').textContent = revKm > 0 ? (totalTco2e / revKm).toFixed(6) : '—';
     }
 
     // 1. ENTITIES
@@ -740,6 +792,7 @@
         factor_source: `${factorSrc}${factorVal ? ' (' + factorVal + ')' : ''}`,
         is_estimate: document.getElementById('s3Est').value === 'true',
         omission_reason: document.getElementById('s3Omit').value,
+        evidence_id: document.getElementById('s3Ev').value.trim(),
         notes: document.getElementById('s3Notes').value.trim()
       };
       try {
@@ -764,8 +817,8 @@
       const s3 = STATE.data.scope3_inputs || [];
       const ind = document.getElementById('industrySelect').value;
       const warnBox = document.getElementById('s3IndustryWarn');
-      if ((ind === 'food' || ind === 'manufacturing') && s3.length === 0) {
-        warnBox.innerHTML = '<div class="banner warn">Upozorenje: za prehrambenu/proizvodnu industriju Scope 3 kategorije trenutno imaju 0 unosa.</div>';
+      if (['food', 'manufacturing', 'agriculture'].includes(ind) && s3.length === 0) {
+        warnBox.innerHTML = '<div class="banner warn">Upozorenje: za odabrani sektor (poljoprivreda/prehrana/proizvodnja) Scope 3 kategorije imaju 0 unosa.</div>';
       } else {
         warnBox.innerHTML = '';
       }
@@ -980,8 +1033,9 @@
     }
     function buildReportDraft() {
       const period = document.getElementById('periodInput').value.trim();
+      const sector = document.getElementById('industrySelect').value;
       const mat = (STATE.data.material_impacts || []).filter(m => m.is_material_bool).map(m => `- ${m.title} (skor ${m.score})`).join('\n') || '- Nema evidentiranih';
-      const md = `# GRI Izvještaj — ${period}\n\n## Statement of use\n${document.getElementById('souPreview').textContent}\n\n## KPI\n- Energija: ${document.getElementById('kpiKwh').textContent}\n- Scope 1: ${document.getElementById('kpiS1').textContent}\n- Scope 2 (Loc/Mkt): ${document.getElementById('kpiS2').textContent}\n- Scope 3: ${document.getElementById('kpiS3').textContent}\n\n## Materijalne teme\n${mat}`;
+      const md = `# GRI Izvještaj — ${period} (Sektor: ${sector})\n\n## Statement of use\n${document.getElementById('souPreview').textContent}\n\n## KPI\n- Energija: ${document.getElementById('kpiKwh').textContent}\n- Scope 1: ${document.getElementById('kpiS1').textContent}\n- Scope 2 (Loc/Mkt): ${document.getElementById('kpiS2').textContent}\n- Scope 3: ${document.getElementById('kpiS3').textContent}\n\n## Intenziteti\n- tCO₂e / t proizvoda: ${document.getElementById('intTco2ePerT').textContent}\n- tCO₂e / ha: ${document.getElementById('intTco2ePerHa').textContent}\n- kWh / ha: ${document.getElementById('intKwhPerHa').textContent}\n- tCO₂e / KM prihoda: ${document.getElementById('intTco2ePerKm').textContent}\n\n## Materijalne teme\n${mat}`;
       document.getElementById('reportPreview').textContent = md;
     }
     function downloadStatementOfUse() {
