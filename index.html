@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GRI 2026 Platforma — Revizijski radni sto v3.5 (Full)</title>
+  <title>GRI 2026 Platforma — Revizijski radni sto v3.6 (Full)</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -39,6 +39,7 @@
     button.sm { padding: 4px 8px; font-size: 11px; }
     .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
     .tab-btn.active { background: var(--accent); }
+    .tab-btn.guide-btn { background: #0369a1; border: 1px solid #7dd3fc; }
     .panel { display: none; }
     .panel.active { display: block; }
     .table-wrap { overflow-x: auto; margin-top: 10px; }
@@ -65,8 +66,32 @@
     pre.preview { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 8px; overflow: auto; font-size: 12px; white-space: pre-wrap; }
     .loading-bar { height: 3px; background: var(--accent); width: 0%; transition: width 0.25s; }
     .loading-bar.active { width: 100%; }
+
+    /* Lijeva bočna ladica za detaljno uputstvo */
+    .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 40; }
+    .drawer-backdrop.open { display: block; }
+    .guide-drawer {
+      position: fixed; top: 0; left: 0; bottom: 0; width: min(560px, 94vw);
+      background: #ffffff; border-right: 1px solid var(--border); z-index: 50;
+      transform: translateX(-100%); transition: transform 0.22s ease;
+      display: flex; flex-direction: column; box-shadow: 12px 0 32px rgba(15, 23, 42, 0.22);
+    }
+    .guide-drawer.open { transform: translateX(0); }
+    .guide-head { background: var(--bg); color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .guide-head h2 { margin: 0; font-size: 16px; }
+    .guide-controls { padding: 10px 14px; border-bottom: 1px solid #e2e8f0; background: #f8fafc; display: grid; gap: 8px; }
+    .guide-nav { display: flex; flex-wrap: wrap; gap: 5px; }
+    .guide-chip { padding: 4px 8px; font-size: 11px; border-radius: 999px; background: #e2e8f0; color: #0f172a; font-weight: 600; }
+    .guide-chip.active { background: var(--accent); color: #fff; }
+    .guide-body { padding: 14px 16px 36px; overflow-y: auto; display: grid; gap: 12px; }
+    .guide-section { border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; background: #fff; }
+    .guide-section h3 { margin: 0 0 6px; font-size: 14px; color: var(--bg); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .guide-field { margin: 6px 0; padding-left: 10px; border-left: 3px solid #0284c7; font-size: 12.5px; line-height: 1.45; }
+    .guide-field strong { color: #0f172a; }
+    .guide-note { margin-top: 8px; padding: 8px 10px; border-radius: 6px; background: #fef3c7; color: #78350f; font-size: 12px; }
+
     @media print {
-      header, .tabs, .no-print, #authCard, #banner { display: none !important; }
+      header, .tabs, .no-print, #authCard, #banner, .guide-drawer, .drawer-backdrop { display: none !important; }
       .panel { display: block !important; page-break-inside: avoid; }
     }
   </style>
@@ -74,7 +99,7 @@
 <body>
   <header>
     <div>
-      <h1>GRI 2026 Platforma — Revizijski radni sto v3.5</h1>
+      <h1>GRI 2026 Platforma — Revizijski radni sto v3.6</h1>
       <div class="meta" id="sessionInfo">Nije prijavljen | Draft: lokalno aktivan</div>
     </div>
     <div class="row no-print">
@@ -93,6 +118,23 @@
     </div>
     <div id="loadingBar" class="loading-bar" style="position:absolute;left:0;bottom:0;"></div>
   </header>
+
+  <!-- Pozadina i lijeva bočna ladica (Uputstvo) -->
+  <div id="guideBackdrop" class="drawer-backdrop no-print" onclick="toggleGuideDrawer(false)"></div>
+  <aside id="guideDrawer" class="guide-drawer no-print" aria-label="Detaljno uputstvo za popunjavanje">
+    <div class="guide-head">
+      <div>
+        <h2>Uputstvo za popunjavanje (GRI v3.6)</h2>
+        <div class="meta">Detaljan vodič po poljima, jedinicama i pravilima</div>
+      </div>
+      <button class="secondary sm" onclick="toggleGuideDrawer(false)">✕ Zatvori</button>
+    </div>
+    <div class="guide-controls">
+      <input id="guideSearch" placeholder="Pretraži polje, GRI kod, jedinicu ili grešku (npr. VT, EST, S3_04, 2-4)..." oninput="renderGuideDrawer()" />
+      <div id="guideNav" class="guide-nav"></div>
+    </div>
+    <div id="guideBody" class="guide-body"></div>
+  </aside>
 
   <main>
     <div id="banner" class="banner info">Spreman. Prijavi se OTP kodom ili radi u lokalnom draft režimu.</div>
@@ -137,8 +179,9 @@
       </div>
     </section>
 
-    <!-- Tabs -->
+    <!-- Tabs + Uputstvo na lijevoj strani -->
     <div class="tabs no-print">
+      <button class="tab-btn guide-btn" onclick="toggleGuideDrawer(true)">☰ Uputstvo</button>
       <button class="tab-btn active" onclick="showTab('tab-entities', this)">1. Entiteti & Konsolidacija</button>
       <button class="tab-btn" onclick="showTab('tab-scope12', this)">2. Scope 1/2 & Matrica brojila</button>
       <button class="tab-btn" onclick="showTab('tab-scope3', this)">3. Scope 3 (S3_01–S3_15)</button>
@@ -521,6 +564,208 @@
       ['GRI 303', 'Voda'], ['GRI 306', 'Otpad'], ['GRI 403', 'BZR']
     ];
 
+    const GUIDE_SECTIONS = [
+      {
+        id: 'header-auth',
+        tabId: null,
+        title: '0. Zaglavlje, OTP prijava i intenziteti',
+        summary: 'Podešavanje perioda, sektora, autentifikacije i godišnjih normalizacijskih pokazatelja.',
+        fields: [
+          ['Period ID', 'Šifra izvještajnog perioda (npr. PER-2026). Mora odgovarati periodu u bazi; kod promjene klikni „Učitaj stanje“.'],
+          ['Sektor / Industrija', 'Utječe na upozorenja za Scope 3 i zaglavlje nacrta izvještaja (npr. Poljoprivreda, Prehrambena).'],
+          ['E-mail / OTP', 'Za upis na Google Sheet obavezno potvrdi OTP. Bez prijave radi lokalni draft u browseru.'],
+          ['Godišnji proizvod (t) / Površina (ha) / Prihod (KM)', 'Upisuješ godišnji obim aktivnosti bez PDV-a za prihod; aplikacija automatski računa intenzitete (tCO₂e/t, tCO₂e/ha, kWh/ha, tCO₂e/KM).']
+        ],
+        note: 'Savjet: „Sačuvaj draft“ čuva lokalnu kopiju, ali tek OTP prijava + „Sačuvaj sve“ upisuje podatke u Google Sheet.'
+      },
+      {
+        id: 'tab-entities',
+        tabId: 'tab-entities',
+        title: '1. Entiteti & Konsolidacija (GRI 2-2)',
+        summary: 'Definišeš pravne ili operativne jedinice koje ulaze u izvještaj.',
+        fields: [
+          ['Šifra entiteta', 'Jedinstvena oznaka (npr. ENT-MAT). Mora se tačno poklapati sa poljem „Entitet“ u Scope 1/2 i Scope 3.'],
+          ['Udio (%)', 'Vlasnički ili kontrolni udio od 0 do 100.'],
+          ['Metoda konsolidacije', 'Puna konsolidacija (100% u zbiru), Proporcionalna (množi se učešćem) ili Metoda udjela.'],
+          ['Vidljivost', 'Javni entitet (PUBLIC) ili Privatni (private_only) za interne/ograničene jedinice.']
+        ],
+        note: 'Ako vidiš žuto upozorenje za nesvrstane entitete, provjeri tipfelere u šifri entiteta na računima.'
+      },
+      {
+        id: 'tab-scope12',
+        tabId: 'tab-scope12',
+        title: '2. Scope 1/2 & Matrica brojila',
+        summary: 'Evidencija energenata, goriva, poljoprivrede, vode i otpada — jedna stavka = jedan red.',
+        fields: [
+          ['Brojilo (meter_id)', 'Oznaka mjernog mjesta (npr. MAIN, BOILER-1). Koristi se za mjesečnu matricu.'],
+          ['Kategorija', 'Biraj jednu kategoriju po stavci (struja, grijanje, goriva, rashladni fluidi, đubriva, stočni fond, LUC, voda, otpad).'],
+          ['Period od / do', 'Datum početka i kraja obračuna (YYYY-MM-DD). Mjesec se koristi za matricu Jan–Dec.'],
+          ['VT / NT količina', 'Visoka i niska tarifa za električnu energiju (ako račun ima dvotarifno očitavanje).'],
+          ['Količina (qty) & Jedinica', 'Ukupna količina i jedinica (kWh, L, t, grla, ha) za goriva, poljoprivredu, vodu i otpad.'],
+          ['Iznos bez PDV (KM)', 'Finansijski iznos bez PDV-a radi kontrole i eventualnog spend poređenja.'],
+          ['Dokaz ID', 'Šifra priloženog dokumenta iz Taba 9 (npr. EV-001).'],
+          ['Akontacija', 'Ne (OK) za konačan račun; Da (EST) za procjenu/akontaciju (u matrici se označava žuto).'],
+          ['Lista za slanje (OK — Dodaj u listu)', 'Dodaje stavku u privremenu korpu i čuva zaglavlje. Na kraju klikni „Sačuvaj sve i obračunaj“.']
+        ],
+        note: 'Za ispravku već upisanog duplikata koristi „Zamijeni duplikat / Korekcija“.'
+      },
+      {
+        id: 'tab-scope3',
+        tabId: 'tab-scope3',
+        title: '3. Scope 3 (S3_01–S3_15)',
+        summary: 'Lanac vrijednosti po GRI 305-3 — uzvodne i nizvodne kategorije.',
+        fields: [
+          ['Kategorija (S3_01–S3_15)', 'Odaberi kategoriju po stavci (npr. S3_01 dobra, S3_04 transport, S3_06 putovanja).'],
+          ['Metoda izračuna', 'activity (fizička količina), spend (novčani iznos) ili average-data (prosječni podaci).'],
+          ['Količina (qty) & Jedinica', 'Fizička jedinica (t, km, putnik-km) ako koristiš activity/average-data.'],
+          ['Iznos / km (KM)', 'Iznos ili kilometraža za spend/transport proračune.'],
+          ['Faktor & Izvor faktora', 'Ručni faktor (kgCO₂e/jed) ili „auto“ uz navođenje izvora i godine (npr. DEFRA/GHG 2026).'],
+          ['Izostavljanje / nije materijalno', 'Obavezno izaberi razlog ako kategoriju ne računaš (npr. Nije primjenjivo, Nedostupnost podataka) i upiši obrazloženje u Napomenu.']
+        ],
+        note: 'I ovdje radi „OK — Dodaj u listu“ → „Sačuvaj sve i obračunaj“.'
+      },
+      {
+        id: 'tab-gri3',
+        tabId: 'tab-gri3',
+        title: '4. GRI 3 Materijalnost',
+        summary: 'Bodovanje uticaja i odobravanje liste materijalnih tema.',
+        fields: [
+          ['Smjer i Tip', 'Negativan/Pozitivan i Stvaran/Potencijalan.'],
+          ['Obim, Doseg, Nepopravljivost, Vjerovatnoća', 'Skala 1–5; izračunati skor se poredi sa pragom materijalnosti.'],
+          ['Ljudska prava', 'Označi „Da“ ako uticaj dotiče ljudska prava (za pojačanu revizijsku pažnju).'],
+          ['Obrazloženje & Dokaz ID', 'OBAVEZNO za tip „Stvaran“. Bez oba polja snimanje se blokira.'],
+          ['Odobri listu materijalnih tema', 'Potvrđuje listu na serveru — potrebno za Readiness i zaključavanje.']
+        ],
+        note: 'Ako je uticaj ispod praga, a ipak ga uključuješ, upiši „Override razlog“.'
+      },
+      {
+        id: 'tab-survey',
+        tabId: 'tab-survey',
+        title: '5. Anketa dionika (GRI 3-1 / 2-29)',
+        summary: 'Prikupljanje mišljenja dionika i povezivanje rezultata sa GRI 3.',
+        fields: [
+          ['Naziv kompanije & Preset tema', 'Biraj polazni set tema prema djelatnosti i označi aktivne teme.'],
+          ['Generiši link ankete', 'Kreira vezu za ispitanike (po želji unesi sopstveni Ključ ankete).'],
+          ['Učitaj rezultate → Poveži kao signal', 'Učitava prosjeke (1–5) i upisuje sažetak u GRI 3-1 disclosure.']
+        ],
+        note: 'Prvo učitaj rezultate ankete prije klikanja na „Poveži rezultate kao signal za GRI 3“.'
+      },
+      {
+        id: 'tab-gri2',
+        tabId: 'tab-gri2',
+        title: '6. GRI 2 Upravljanje & HR',
+        summary: 'Osnovni organizacijski podaci, upravljanje, politike i radna snaga.',
+        fields: [
+          ['Pravni naziv (2-1) & Sjedište', 'Zvanični naziv i zemlje poslovanja; koristi se i u Statement of use zaglavlju.'],
+          ['Assurance politika (2-5)', 'Podaci o internom ili eksternom uvjeravanju izvještaja.'],
+          ['2-6 do 2-29 polja', 'Sažeci lanca vrijednosti, zaposlenih, uprave, naknada, politika i angažmana dionika.']
+        ],
+        note: 'Popunjena polja se snimaju kao pojedinačni zapisi u gri_disclosures.'
+      },
+      {
+        id: 'tab-readiness',
+        tabId: 'tab-readiness',
+        title: '7. Readiness, GRI 2-4 i Zamrzavanje faktora',
+        summary: 'Kontrola spremnosti, zaključavanje emisionih faktora i ponovno iskazivanje.',
+        fields: [
+          ['Readiness lista', 'Provjerava entitete, račune, GRI 3 matricu, dokaze i odobrenje materijalnih tema.'],
+          ['Zamrzni faktore za period', 'Pravi snimak faktora važećih za period kako kasniji update baza ne bi promijenio brojke.'],
+          ['Otvori period (GRI 2-4)', 'Otključava period uz obavezan pisani razlog ponovnog iskazivanja.']
+        ],
+        note: 'GRI 2-4 koristi samo kada ispravljaš ranije objavljene/zaključane podatke.'
+      },
+      {
+        id: 'tab-index',
+        tabId: 'tab-index',
+        title: '8. Content Index & Izvještaj',
+        summary: 'Pregled pokrivenosti GRI kodova, nacrt izvještaja i Statement of use.',
+        fields: [
+          ['Content Index tabela', 'Prikazuje koji GRI kodovi imaju evidentiran unos u gri_disclosures.'],
+          ['Generiši Markdown/HTML nacrt', 'Spaja KPI, intenzitete, materijalne teme i Statement of use u tekstualni nacrt.'],
+          ['Statement of use (.txt)', 'Zvanična izjava je potpuna tek kada je period „locked“ i lista tema odobrena.']
+        ],
+        note: 'Dok stoji „NACRT / NEPOTVRĐENO“, dokument ne koristi kao konačnu GRI izjavu.'
+      },
+      {
+        id: 'tab-evidence',
+        tabId: 'tab-evidence',
+        title: '9. Dokazi & Workflow',
+        summary: 'Arhiviranje priloga na Drive i odobravanje izvještajnog perioda.',
+        fields: [
+          ['Fajl (max 8 MB)', 'PDF, račun, potvrda ili nalaz. Veći fajlovi se odbijaju na klijentu.'],
+          ['Workflow dugmad', 'Redoslijed: Pošalji na recenziju → Odobri period → Zaključaj period (sa provjerom).']
+        ],
+        note: 'Zaključavanje blokira ako bilo koja stavka u Readiness listi fali.'
+      }
+    ];
+
+    let activeGuideSection = 'all';
+
+    function toggleGuideDrawer(open) {
+      const drawer = document.getElementById('guideDrawer');
+      const backdrop = document.getElementById('guideBackdrop');
+      const shouldOpen = typeof open === 'boolean' ? open : !drawer.classList.contains('open');
+      drawer.classList.toggle('open', shouldOpen);
+      backdrop.classList.toggle('open', shouldOpen);
+      if (shouldOpen) {
+        renderGuideNav();
+        renderGuideDrawer();
+      }
+    }
+
+    function selectGuideSection(id) {
+      activeGuideSection = id;
+      renderGuideNav();
+      renderGuideDrawer();
+      const current = GUIDE_SECTIONS.find(s => s.id === id);
+      if (current && current.tabId) {
+        const btn = [...document.querySelectorAll('.tab-btn')].find(b => b.getAttribute('onclick')?.includes(current.tabId));
+        showTab(current.tabId, btn || null);
+      }
+    }
+
+    function renderGuideNav() {
+      const nav = document.getElementById('guideNav');
+      const chips = [
+        `<button type="button" class="guide-chip ${activeGuideSection === 'all' ? 'active' : ''}" onclick="selectGuideSection('all')">Sve</button>`,
+        ...GUIDE_SECTIONS.map(s => `<button type="button" class="guide-chip ${activeGuideSection === s.id ? 'active' : ''}" onclick="selectGuideSection('${s.id}')">${escapeHtml(s.title.split(' ')[0])} ${escapeHtml(s.title.split(' ')[1] || '')}</button>`)
+      ];
+      nav.innerHTML = chips.join('');
+    }
+
+    function renderGuideDrawer() {
+      const q = (document.getElementById('guideSearch')?.value || '').trim().toLowerCase();
+      const body = document.getElementById('guideBody');
+      const filtered = GUIDE_SECTIONS.filter(s => {
+        if (activeGuideSection !== 'all' && s.id !== activeGuideSection) return false;
+        if (!q) return true;
+        const hay = [
+          s.title, s.summary, s.note || '',
+          ...(s.fields || []).flat()
+        ].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (!filtered.length) {
+        body.innerHTML = '<div class="banner warn">Nema rezultata za traženi pojam. Obriši filter ili klikni „Sve“.</div>';
+        return;
+      }
+
+      body.innerHTML = filtered.map(s => `
+        <section class="guide-section">
+          <h3>
+            <span>${escapeHtml(s.title)}</span>
+            ${s.tabId ? `<button type="button" class="primary sm" onclick="selectGuideSection('${s.id}');toggleGuideDrawer(false)">Otvori tab</button>` : ''}
+          </h3>
+          <div class="meta" style="color:#475569;margin-bottom:8px">${escapeHtml(s.summary)}</div>
+          ${(s.fields || []).map(([lbl, desc]) => `
+            <div class="guide-field"><strong>${escapeHtml(lbl)}:</strong> ${escapeHtml(desc)}</div>
+          `).join('')}
+          ${s.note ? `<div class="guide-note">${escapeHtml(s.note)}</div>` : ''}
+        </section>
+      `).join('');
+    }
+
     let STATE = {
       user: null,
       periodStatus: 'draft',
@@ -544,7 +789,7 @@
     }
     function draftKey() {
       const p = document.getElementById('periodInput').value.trim() || 'PER-2026';
-      return 'gri_v35_draft_' + p;
+      return 'gri_v36_draft_' + p;
     }
     function saveDraftLocal(showMsg = false) {
       try {
