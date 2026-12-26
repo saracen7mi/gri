@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GRI 2026 Platforma — Revizijski radni sto v3.4.1 (Full)</title>
+  <title>GRI 2026 Platforma — Revizijski radni sto v3.5 (Full)</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -36,6 +36,7 @@
     button.warn { background: var(--warn); }
     button.err { background: var(--err); }
     button.secondary { background: #475569; }
+    button.sm { padding: 4px 8px; font-size: 11px; }
     .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
     .tab-btn.active { background: var(--accent); }
     .panel { display: none; }
@@ -56,6 +57,8 @@
     .badge.ok { background: #dcfce7; color: #166534; }
     .badge.warn { background: #fef3c7; color: #92400e; }
     .badge.err { background: #fee2e2; color: #991b1b; }
+    .queue-box { margin-top: 14px; padding: 12px; border: 1px dashed #94a3b8; border-radius: 8px; background: #f8fafc; }
+    .queue-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; margin-bottom: 8px; }
     .checkbox-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 6px; margin: 8px 0; }
     .checkbox-grid label { flex-direction: row; align-items: center; font-weight: 500; border: 1px solid #e2e8f0; padding: 6px 8px; border-radius: 6px; }
     .checkbox-grid input { width: auto; }
@@ -71,7 +74,7 @@
 <body>
   <header>
     <div>
-      <h1>GRI 2026 Platforma — Revizijski radni sto v3.4.1</h1>
+      <h1>GRI 2026 Platforma — Revizijski radni sto v3.5</h1>
       <div class="meta" id="sessionInfo">Nije prijavljen | Draft: lokalno aktivan</div>
     </div>
     <div class="row no-print">
@@ -195,7 +198,7 @@
         <label>Entitet <input id="aiSite" value="ENT-MAT" /></label>
         <label>Brojilo (meter_id) <input id="aiMeter" value="MAIN" /></label>
         <label>Kategorija
-          <select id="aiCategory">
+          <select id="aiCategory" onchange="syncAiCategoryChecks()">
             <option value="elektricna_energija">Električna energija (Scope 2)</option>
             <option value="daljinsko_grijanje">Daljinsko grijanje (Scope 2)</option>
             <option value="dizel">Dizel (Scope 1)</option>
@@ -228,10 +231,33 @@
         <label>Akontacija <select id="aiEst"><option value="false">Ne (OK)</option><option value="true">Da (EST)</option></select></label>
       </div>
       <div class="row" style="margin-top:10px">
-        <button class="primary" onclick="saveActivityInput(false)">Sačuvaj račun</button>
+        <button class="primary" onclick="addActivityToQueue()">OK — Dodaj u listu</button>
+        <button class="secondary" onclick="saveActivityInput(false)">Sačuvaj samo ovu stavku</button>
         <button class="warn" onclick="saveActivityInput(true)">Zamijeni duplikat / Korekcija</button>
         <button class="ok" onclick="calcEmissions()">Obračunaj Scope 1 & 2</button>
       </div>
+
+      <!-- Korpa / Lista stavki za Scope 1/2 -->
+      <div class="queue-box">
+        <div class="queue-head">
+          <div>
+            <strong>Lista stavki za slanje (Scope 1 & 2):</strong>
+            <span class="badge warn" id="aiQueueCount">0 stavki</span>
+            <span class="meta" id="aiAddedCats" style="color:#475569;margin-left:6px"></span>
+          </div>
+          <div class="row">
+            <button class="ok" onclick="submitActivityQueue()">Sačuvaj sve i obračunaj</button>
+            <button class="err sm" onclick="clearActivityQueue()">Isprazni listu</button>
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-top:0">
+          <table>
+            <thead><tr><th>#</th><th>Entitet</th><th>Brojilo</th><th>Kategorija</th><th>Period</th><th>Kol.</th><th>KM</th><th>Dokaz</th><th>Tag</th><th>Akcija</th></tr></thead>
+            <tbody id="tblAiQueue"></tbody>
+          </table>
+        </div>
+      </div>
+
       <div class="table-wrap">
         <table>
           <thead><tr><th>ID</th><th>Entitet</th><th>Brojilo</th><th>Kategorija</th><th>Period</th><th>Kol.</th><th>Tag</th><th>kWh</th><th>Loc</th><th>Mkt</th></tr></thead>
@@ -301,10 +327,33 @@
         <label>Napomena / razlog <input id="s3Notes" /></label>
       </div>
       <div class="row" style="margin-top:10px">
-        <button class="primary" onclick="saveScope3Input()">Sačuvaj Scope 3</button>
+        <button class="primary" onclick="addScope3ToQueue()">OK — Dodaj u listu</button>
+        <button class="secondary" onclick="saveScope3Input()">Sačuvaj samo ovu stavku</button>
         <button class="ok" onclick="calcScope3()">Obračunaj Scope 3</button>
         <button class="secondary" onclick="exportScope3Csv()">Izvezi Scope 3 CSV</button>
       </div>
+
+      <!-- Korpa / Lista stavki za Scope 3 -->
+      <div class="queue-box">
+        <div class="queue-head">
+          <div>
+            <strong>Lista stavki za slanje (Scope 3):</strong>
+            <span class="badge warn" id="s3QueueCount">0 stavki</span>
+            <span class="meta" id="s3AddedCats" style="color:#475569;margin-left:6px"></span>
+          </div>
+          <div class="row">
+            <button class="ok" onclick="submitScope3Queue()">Sačuvaj sve i obračunaj</button>
+            <button class="err sm" onclick="clearScope3Queue()">Isprazni listu</button>
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-top:0">
+          <table>
+            <thead><tr><th>#</th><th>Entitet</th><th>Kat.</th><th>Metoda</th><th>Kol.</th><th>KM</th><th>Faktor</th><th>Izostavljeno</th><th>Akcija</th></tr></thead>
+            <tbody id="tblS3Queue"></tbody>
+          </table>
+        </div>
+      </div>
+
       <div id="s3IndustryWarn" style="margin-top:8px"></div>
       <div class="table-wrap">
         <table>
@@ -484,7 +533,9 @@
         materialApproval: null,
         frozenFactors: null,
         surveyResults: [],
-        intensityInputs: { prodT: 0, landHa: 0, revKm: 0 }
+        intensityInputs: { prodT: 0, landHa: 0, revKm: 0 },
+        queueScope12: [],
+        queueScope3: []
       }
     };
 
@@ -493,7 +544,7 @@
     }
     function draftKey() {
       const p = document.getElementById('periodInput').value.trim() || 'PER-2026';
-      return 'gri_v34_draft_' + p;
+      return 'gri_v35_draft_' + p;
     }
     function saveDraftLocal(showMsg = false) {
       try {
@@ -508,7 +559,16 @@
         const parsed = JSON.parse(raw);
         if (parsed && parsed.state) {
           STATE = Object.assign(STATE, parsed.state);
-          const ii = STATE.localMeta?.intensityInputs || {};
+          STATE.localMeta = Object.assign({
+            scope3Factors: {},
+            materialApproval: null,
+            frozenFactors: null,
+            surveyResults: [],
+            intensityInputs: { prodT: 0, landHa: 0, revKm: 0 },
+            queueScope12: [],
+            queueScope3: []
+          }, STATE.localMeta || {});
+          const ii = STATE.localMeta.intensityInputs || {};
           if (ii.prodT) document.getElementById('actProdT').value = ii.prodT;
           if (ii.landHa) document.getElementById('actLandHa').value = ii.landHa;
           if (ii.revKm) document.getElementById('actRevKm').value = ii.revKm;
@@ -532,7 +592,7 @@
     function renderSession() {
       const s = getSession();
       document.getElementById('sessionInfo').textContent = s
-        ? `${s.email} | ${s.org_id} | ${s.role}(${s.dept})`
+        ? `${s.email} | ${s.org_id} | ${s.role} (${s.dept})`
         : 'Nije prijavljen | Draft: lokalno aktivan';
       document.getElementById('rbacHint').textContent = s
         ? `Aktivna uloga: ${s.role} / ${s.dept}`
@@ -599,12 +659,17 @@
         const r = await authPost('load_state', { periodId });
         STATE.user = r.user;
         STATE.periodStatus = r.period_status || 'draft';
-        STATE.data = Object.assign(STATE.data, r.data || {});
-        if (r.material_approval) STATE.localMeta.materialApproval = { actor: r.material_approval.approved_by, date: r.material_approval.approved_at };
-        if (r.frozen_factors) {
-          STATE.localMeta.frozenFactors = r.frozen_factors;
-          document.getElementById('frozenFactorsView').textContent = JSON.stringify(r.frozen_factors, null, 2);
-        }
+        STATE.data = Object.assign({
+          entities: [], activity_inputs: [], scope3_inputs: [],
+          material_impacts: [], gri_disclosures: [], evidence: [], audit_diff: []
+        }, r.data || {});
+        STATE.localMeta.materialApproval = r.material_approval
+          ? { actor: r.material_approval.approved_by, date: r.material_approval.approved_at }
+          : null;
+        STATE.localMeta.frozenFactors = r.frozen_factors || null;
+        document.getElementById('frozenFactorsView').textContent = r.frozen_factors
+          ? JSON.stringify(r.frozen_factors, null, 2)
+          : 'Nije zamrznuto.';
         saveDraftLocal(false);
         renderAll();
         setBanner('Stanje učitano sa servera za ' + periodId, 'ok');
@@ -617,7 +682,9 @@
     function renderAll() {
       renderSession();
       renderEntities();
+      renderActivityQueue();
       renderActivityAndMatrix();
+      renderScope3Queue();
       renderScope3();
       renderImpacts();
       renderEvidence();
@@ -694,7 +761,7 @@
 
       const rows = ents.map(e => {
         const share = Number(e.share_pct ?? 100) / 100;
-        const factor = e.method === 'Puna konsolidacija' ? 1 : (e.method === 'Proporcionalna' ? share : share);
+        const factor = e.method === 'Puna konsolidacija' ? 1 : share;
         const mult = mode === 'consolidated' ? factor : 1;
         const rowsSite = act.filter(a => String(a.site) === String(e.entity_id));
         const kwh = rowsSite.reduce((s, r) => s + (Number(r.calc_kwh) || 0), 0) * mult;
@@ -710,9 +777,9 @@
       document.getElementById('tblEntities').innerHTML = rows.join('');
     }
 
-    // 2. SCOPE 1/2 + MATRIX
-    async function saveActivityInput(allowCorrection) {
-      const payload = {
+    // 2. SCOPE 1/2 + QUEUE + MATRIX
+    function readActivityPayload(allowCorrection = false) {
+      return {
         period_id: document.getElementById('periodInput').value.trim(),
         site: document.getElementById('aiSite').value.trim(),
         meter_id: document.getElementById('aiMeter').value.trim(),
@@ -728,6 +795,88 @@
         is_estimate: document.getElementById('aiEst').value === 'true',
         allow_correction: allowCorrection
       };
+    }
+    function syncAiCategoryChecks() {
+      renderActivityQueue();
+    }
+    function addActivityToQueue() {
+      const payload = readActivityPayload(false);
+      if (!payload.category) { setBanner('Izaberi kategoriju.', 'err'); return; }
+      STATE.localMeta.queueScope12.push(payload);
+      saveDraftLocal(false);
+      renderActivityQueue();
+      document.getElementById('aiVt').value = '';
+      document.getElementById('aiNt').value = '';
+      document.getElementById('aiQty').value = '';
+      document.getElementById('aiKm').value = '';
+      setBanner(`Dodato u listu Scope 1/2 (${payload.category}). Možeš izabrati sljedeću kategoriju.`, 'info');
+    }
+    function removeActivityQueueItem(idx) {
+      STATE.localMeta.queueScope12.splice(idx, 1);
+      saveDraftLocal(false);
+      renderActivityQueue();
+    }
+    function clearActivityQueue() {
+      STATE.localMeta.queueScope12 = [];
+      saveDraftLocal(false);
+      renderActivityQueue();
+    }
+    function renderActivityQueue() {
+      const q = STATE.localMeta.queueScope12 || [];
+      document.getElementById('aiQueueCount').textContent = `${q.length} ${q.length === 1 ? 'stavka' : 'stavki'}`;
+      const cats = [...new Set(q.map(x => x.category))];
+      document.getElementById('aiAddedCats').textContent = cats.length ? 'Dodato: ✓ ' + cats.join(', ✓ ') : '';
+      document.getElementById('tblAiQueue').innerHTML = q.map((r, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${escapeHtml(r.site)}</td>
+          <td>${escapeHtml(r.meter_id)}</td>
+          <td>${escapeHtml(r.category)}</td>
+          <td>${escapeHtml(r.period_from || '')}..${escapeHtml(r.period_to || '')}</td>
+          <td>${escapeHtml(r.qty || 0)} ${escapeHtml(r.unit || '')}</td>
+          <td>${escapeHtml(r.amount_km_no_vat || '')}</td>
+          <td>${escapeHtml(r.evidence_id || '')}</td>
+          <td>${r.is_estimate ? '<span class="badge warn">EST</span>' : '<span class="badge ok">OK</span>'}</td>
+          <td><button class="err sm" onclick="removeActivityQueueItem(${i})">Ukloni</button></td>
+        </tr>
+      `).join('');
+    }
+    async function submitActivityQueue() {
+      const q = STATE.localMeta.queueScope12 || [];
+      if (!q.length) { setBanner('Lista Scope 1/2 je prazna — prvo klikni "OK — Dodaj u listu".', 'warn'); return; }
+      let saved = 0;
+      const remaining = [];
+      for (const payload of q) {
+        try {
+          const r = await authPost('save_activity_input', { payload });
+          if (r.duplicate) {
+            remaining.push(payload);
+          } else {
+            saved++;
+          }
+        } catch (e) {
+          STATE.data.activity_inputs.push(Object.assign({ input_id: 'DRAFT-' + Date.now().toString().slice(-5) }, payload));
+          remaining.push(payload);
+        }
+      }
+      STATE.localMeta.queueScope12 = remaining;
+      saveDraftLocal(false);
+      renderActivityQueue();
+      if (saved > 0) {
+        try {
+          await authPost('calc_emissions', { periodId: document.getElementById('periodInput').value.trim() });
+          await loadState();
+          setBanner(`Sačuvano ${saved} stavki i obračunat Scope 1 & 2.`, 'ok');
+          return;
+        } catch (e) {
+          setBanner(`Sačuvano ${saved} stavki, ali obračun nije uspio: ${e.message}`, 'warn');
+        }
+      }
+      renderActivityAndMatrix();
+      if (remaining.length) setBanner(`U draftu/čekanju ostalo ${remaining.length} stavki (provjeri prijavu ili duplikate).`, 'warn');
+    }
+    async function saveActivityInput(allowCorrection) {
+      const payload = readActivityPayload(allowCorrection);
       try {
         const r = await authPost('save_activity_input', { payload });
         if (r.duplicate) {
@@ -785,14 +934,14 @@
       downloadCsv('matrica_brojila.csv', ['Brojilo_Entitet,Jan,Feb,Mar,Apr,Maj,Jun,Jul,Aug,Sep,Okt,Nov,Dec', ...rows].join('\n'));
     }
 
-    // 3. SCOPE 3
-    async function saveScope3Input() {
+    // 3. SCOPE 3 + QUEUE
+    function readScope3Payload() {
       const cat = document.getElementById('s3Cat').value;
       const factorVal = document.getElementById('s3FactorVal').value.trim();
       const factorSrc = document.getElementById('s3FactorSrc').value.trim();
       if (factorVal) STATE.localMeta.scope3Factors[cat] = { val: Number(factorVal), src: factorSrc };
 
-      const payload = {
+      return {
         period_id: document.getElementById('periodInput').value.trim(),
         site: document.getElementById('s3Site').value.trim(),
         scope3_cat: cat,
@@ -807,6 +956,78 @@
         evidence_id: document.getElementById('s3Ev').value.trim(),
         notes: document.getElementById('s3Notes').value.trim()
       };
+    }
+    function addScope3ToQueue() {
+      const payload = readScope3Payload();
+      STATE.localMeta.queueScope3.push(payload);
+      saveDraftLocal(false);
+      renderScope3Queue();
+      document.getElementById('s3Qty').value = '0';
+      document.getElementById('s3Km').value = '0';
+      document.getElementById('s3Notes').value = '';
+      setBanner(`Dodato u listu Scope 3 (${payload.scope3_cat}). Možeš izabrati sljedeću kategoriju.`, 'info');
+    }
+    function removeScope3QueueItem(idx) {
+      STATE.localMeta.queueScope3.splice(idx, 1);
+      saveDraftLocal(false);
+      renderScope3Queue();
+    }
+    function clearScope3Queue() {
+      STATE.localMeta.queueScope3 = [];
+      saveDraftLocal(false);
+      renderScope3Queue();
+    }
+    function renderScope3Queue() {
+      const q = STATE.localMeta.queueScope3 || [];
+      document.getElementById('s3QueueCount').textContent = `${q.length} ${q.length === 1 ? 'stavka' : 'stavki'}`;
+      const cats = [...new Set(q.map(x => x.scope3_cat))];
+      document.getElementById('s3AddedCats').textContent = cats.length ? 'Dodato: ✓ ' + cats.join(', ✓ ') : '';
+      document.getElementById('tblS3Queue').innerHTML = q.map((r, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${escapeHtml(r.site)}</td>
+          <td>${escapeHtml(r.scope3_cat)}</td>
+          <td>${escapeHtml(r.method)}</td>
+          <td>${escapeHtml(r.qty || 0)} ${escapeHtml(r.unit || '')}</td>
+          <td>${escapeHtml(r.amount_km_no_vat || 0)}</td>
+          <td>${escapeHtml(r.factor_source || '')}</td>
+          <td>${escapeHtml(r.omission_reason || '—')}</td>
+          <td><button class="err sm" onclick="removeScope3QueueItem(${i})">Ukloni</button></td>
+        </tr>
+      `).join('');
+    }
+    async function submitScope3Queue() {
+      const q = STATE.localMeta.queueScope3 || [];
+      if (!q.length) { setBanner('Lista Scope 3 je prazna — prvo klikni "OK — Dodaj u listu".', 'warn'); return; }
+      let saved = 0;
+      const remaining = [];
+      for (const payload of q) {
+        try {
+          await authPost('save_scope3_input', { payload });
+          saved++;
+        } catch (e) {
+          STATE.data.scope3_inputs.push(Object.assign({ s3_id: 'S3D-' + Date.now().toString().slice(-5) }, payload));
+          remaining.push(payload);
+        }
+      }
+      STATE.localMeta.queueScope3 = remaining;
+      saveDraftLocal(false);
+      renderScope3Queue();
+      if (saved > 0) {
+        try {
+          const r = await authPost('calc_scope3', { periodId: document.getElementById('periodInput').value.trim() });
+          await loadState();
+          setBanner(`Sačuvano ${saved} Scope 3 stavki. Ukupno: ${Number(r.total_tco2e || 0).toFixed(4)} tCO₂e`, 'ok');
+          return;
+        } catch (e) {
+          setBanner(`Sačuvano ${saved} stavki, ali obračun nije uspio: ${e.message}`, 'warn');
+        }
+      }
+      renderScope3();
+      if (remaining.length) setBanner(`U draftu/čekanju ostalo ${remaining.length} Scope 3 stavki.`, 'warn');
+    }
+    async function saveScope3Input() {
+      const payload = readScope3Payload();
       try {
         const r = await authPost('save_scope3_input', { payload });
         setBanner('Scope 3 sačuvan: ' + r.s3_id, 'ok');
@@ -1034,6 +1255,8 @@
       if (!reason) { setBanner('Obavezan je razlog za GRI 2-4.', 'err'); return; }
       try {
         await authPost('reopen_restatement_2_4', { periodId: document.getElementById('periodInput').value.trim(), reason });
+        STATE.periodStatus = 'draft';
+        renderContentIndexAndSou();
         setBanner('Period otvoren po GRI 2-4.', 'ok');
       } catch (e) { setBanner(e.message, 'err'); }
     }
@@ -1080,6 +1303,7 @@
       try {
         const file = document.getElementById('evFile').files[0];
         if (!file) throw new Error('Izaberi fajl.');
+        if (file.size > 8 * 1024 * 1024) throw new Error('Fajl prelazi limit od 8 MB.');
         const base64_data = await new Promise((resolve, reject) => {
           const fr = new FileReader();
           fr.onload = () => resolve(fr.result);
@@ -1106,6 +1330,8 @@
     async function setWorkflow(status) {
       try {
         await authPost('set_workflow', { periodId: document.getElementById('periodInput').value.trim(), status });
+        STATE.periodStatus = status;
+        renderContentIndexAndSou();
         setBanner('Workflow status: ' + status, 'ok');
       } catch (e) { setBanner(e.message, 'err'); }
     }
