@@ -120,7 +120,6 @@
     <div id="loadingBar" class="loading-bar" style="position:absolute;left:0;bottom:0;"></div>
   </header>
 
-  <!-- Skriveni file inputi za brzi inline upload dokaza -->
   <input id="quickEvFileAi" type="file" style="display:none" onchange="handleQuickEvidenceUpload('aiEv', 'GRI 302/305', this)" />
   <input id="quickEvFileS3" type="file" style="display:none" onchange="handleQuickEvidenceUpload('s3Ev', 'GRI 305-3', this)" />
 
@@ -563,7 +562,7 @@
   </main>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbzo0o3XOnNuMxnrIG9AmlnT1HYy1-UQQ-hCg69ZoFKxmr09gad6FodifTEwvLswlGbRkw/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycby905e5XvyuMX0mFsPRaaO_Usd65oojRGbkaN0qnxYvKOQ4t38661wYcyeuOKqwTT55tg/exec';
     const SURVEY_PRESETS = {
       industry: ['Emisije GHG (305)', 'Energija (302)', 'Otpad (306)', 'BZR povrede (403)', 'Lokalni dobavljači (204)', 'Antikorupcija (205)'],
       agriculture: ['Zemljište i LUC (305-1)', 'Đubriva i stočni fond', 'Oprašivači i biodiverzitet', 'Voda za navodnjavanje (303)', 'Sljedivost meda/proizvoda', 'Sezonski rad (401)'],
