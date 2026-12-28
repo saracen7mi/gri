@@ -578,25 +578,25 @@
     ];
 
     const AI_CATEGORY_SPECS = {
-      elektricna_energija: { unit: 'kWh', unitHint: 'kWh (ili zbir VT+NT)', qtyLbl: 'Ukupno kWh (ako nema VT/NT)', vtLbl: 'VT količina (kWh)', ntLbl: 'NT količina (kWh)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Račun za struju bez PDV-a' },
-      daljinsko_grijanje: { unit: 'kWh', unitHint: 'kWh ili MWh', qtyLbl: 'Količina energije', vtLbl: 'VT (opciono)', ntLbl: 'NT (opciono)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Račun za grijanje bez PDV-a' },
-      dizel: { unit: 'L', unitHint: 'litri (L)', qtyLbl: 'Količina goriva (L)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Iznos računa za dizel (KM)' },
-      benzin: { unit: 'L', unitHint: 'litri (L)', qtyLbl: 'Količina goriva (L)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Iznos računa za benzin (KM)' },
-      prirodni_gas: { unit: 'm3', unitHint: 'm³', qtyLbl: 'Količina gasa (m³)', vtLbl: 'VT (opciono)', ntLbl: 'NT (opciono)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Račun za gas bez PDV-a' },
-      loz_ulje: { unit: 'L', unitHint: 'litri (L)', qtyLbl: 'Količina lož-ulja (L)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Iznos bez PDV-a' },
-      lpg_cng: { unit: 'kg', unitHint: 'kg ili L', qtyLbl: 'Količina LPG/CNG', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Iznos bez PDV-a' },
-      pelet_drvo_ugalj: { unit: 't', unitHint: 'tone (t) ili kg', qtyLbl: 'Količina biomase/uglja', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Iznos bez PDV-a' },
-      rashladni_fluidi: { unit: 'kg', unitHint: 'kg dopune fluida', qtyLbl: 'Dopuna rashladnog fluida (kg)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Iznos servisa (KM)', kmHint: 'Samo ako ima zaseban račun' },
-      mineralna_djubriva: { unit: 't', unitHint: 'tone (t) aktivnog N/đubriva', qtyLbl: 'Količina đubriva (t)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Nabavna vrijednost (KM)' },
-      organska_djubriva: { unit: 't', unitHint: 'tone (t)', qtyLbl: 'Količina organskog đubriva (t)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Nabavna vrijednost (KM)' },
-      stocni_fond_enterika: { unit: 'grla', unitHint: 'broj grla', qtyLbl: 'Broj grla', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Napomena / trošak (KM)', kmHint: 'Opciono za internu evidenciju' },
-      stajnjak_upravljanje: { unit: 't', unitHint: 'tone (t)', qtyLbl: 'Količina stajnjaka (t)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Trošak upravljanja (KM)', kmHint: 'Opciono' },
-      promjena_namjene_zemljista: { unit: 'ha', unitHint: 'hektari (ha)', qtyLbl: 'Površina LUC (ha)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Trošak / naknada (KM)', kmHint: 'Opciono' },
-      voda_gradska: { unit: 'm3', unitHint: 'm³ (303-3)', qtyLbl: 'Potrošnja vode (m³)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Vodovod račun bez PDV-a' },
-      voda_bunar: { unit: 'm3', unitHint: 'm³ (303-3)', qtyLbl: 'Zahvaćena voda (m³)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Naknada za vode (KM)', kmHint: 'Opciono' },
-      otpad_komunalni: { unit: 't', unitHint: 'tone (t) (306-3)', qtyLbl: 'Količina otpada (t)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Naknada za odvoz (KM)', kmHint: 'Opciono' },
-      otpad_reciklabilni: { unit: 't', unitHint: 'tone (t) (306-4)', qtyLbl: 'Količina reciklabilnog (t)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Prihod/trošak (KM)', kmHint: 'Opciono' },
-      otpad_opasni: { unit: 't', unitHint: 'tone (t) (306-5)', qtyLbl: 'Količina opasnog otpada (t)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Trošak zbrinjavanja (KM)', kmHint: 'Opciono' }
+      elektricna_energija: { unit: 'kWh', unitHint: 'kWh (ili zbir VT+NT)', qtyLbl: 'Ukupno kWh (ako nema VT/NT)', vtLbl: 'VT količina (kWh)', ntLbl: 'NT količina (kWh)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Račun za struju bez PDV-a', scope: 'scope2' },
+      daljinsko_grijanje: { unit: 'kWh', unitHint: 'kWh ili MWh', qtyLbl: 'Količina energije', vtLbl: 'VT (opciono)', ntLbl: 'NT (opciono)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Račun za grijanje bez PDV-a', scope: 'scope2' },
+      dizel: { unit: 'L', unitHint: 'litri (L)', qtyLbl: 'Količina goriva (L)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Iznos računa za dizel (KM)', scope: 'scope1' },
+      benzin: { unit: 'L', unitHint: 'litri (L)', qtyLbl: 'Količina goriva (L)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Iznos računa za benzin (KM)', scope: 'scope1' },
+      prirodni_gas: { unit: 'm3', unitHint: 'm³', qtyLbl: 'Količina gasa (m³)', vtLbl: 'VT (opciono)', ntLbl: 'NT (opciono)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Račun za gas bez PDV-a', scope: 'scope1' },
+      loz_ulje: { unit: 'L', unitHint: 'litri (L)', qtyLbl: 'Količina lož-ulja (L)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Iznos bez PDV-a', scope: 'scope1' },
+      lpg_cng: { unit: 'kg', unitHint: 'kg ili L', qtyLbl: 'Količina LPG/CNG', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Iznos bez PDV-a', scope: 'scope1' },
+      pelet_drvo_ugalj: { unit: 't', unitHint: 'tone (t) ili kg', qtyLbl: 'Količina biomase/uglja', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Iznos bez PDV-a', scope: 'scope1' },
+      rashladni_fluidi: { unit: 'kg', unitHint: 'kg dopune fluida', qtyLbl: 'Dopuna rashladnog fluida (kg)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Iznos servisa (KM)', kmHint: 'Samo ako ima zaseban račun', scope: 'scope1' },
+      mineralna_djubriva: { unit: 't', unitHint: 'tone (t) aktivnog N/đubriva', qtyLbl: 'Količina đubriva (t)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Nabavna vrijednost (KM)', scope: 'scope1' },
+      organska_djubriva: { unit: 't', unitHint: 'tone (t)', qtyLbl: 'Količina organskog đubriva (t)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Nabavna vrijednost (KM)', scope: 'scope1' },
+      stocni_fond_enterika: { unit: 'grla', unitHint: 'broj grla', qtyLbl: 'Broj grla', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Napomena / trošak (KM)', kmHint: 'Opciono za internu evidenciju', scope: 'scope1' },
+      stajnjak_upravljanje: { unit: 't', unitHint: 'tone (t)', qtyLbl: 'Količina stajnjaka (t)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Trošak upravljanja (KM)', kmHint: 'Opciono', scope: 'scope1' },
+      promjena_namjene_zemljista: { unit: 'ha', unitHint: 'hektari (ha)', qtyLbl: 'Površina LUC (ha)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Trošak / naknada (KM)', kmHint: 'Opciono', scope: 'scope1' },
+      voda_gradska: { unit: 'm3', unitHint: 'm³ (303-3)', qtyLbl: 'Potrošnja vode (m³)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Vodovod račun bez PDV-a', scope: 'other' },
+      voda_bunar: { unit: 'm3', unitHint: 'm³ (303-3)', qtyLbl: 'Zahvaćena voda (m³)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Naknada za vode (KM)', kmHint: 'Opciono', scope: 'other' },
+      otpad_komunalni: { unit: 't', unitHint: 'tone (t) (306-3)', qtyLbl: 'Količina otpada (t)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Naknada za odvoz (KM)', kmHint: 'Opciono', scope: 'other' },
+      otpad_reciklabilni: { unit: 't', unitHint: 'tone (t) (306-4)', qtyLbl: 'Količina reciklabilnog (t)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Prihod/trošak (KM)', kmHint: 'Opciono', scope: 'other' },
+      otpad_opasni: { unit: 't', unitHint: 'tone (t) (306-5)', qtyLbl: 'Količina opasnog otpada (t)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Trošak zbrinjavanja (KM)', kmHint: 'Opciono', scope: 'other' }
     };
 
     const S3_CAT_UNITS = {
@@ -692,7 +692,7 @@
           document.getElementById(targetInputId).value = draftId;
           saveDraftLocal(false);
           renderEvidence();
-          setBanner(`Nema OTP sesije — upisan lokalni ${draftId} (${e.message})`, 'warn');
+          setBanner(`Nema OTP sesije — upisan lokalni draft ID (${e.message})`, 'warn');
         }
       } catch (e) {
         setBanner(e.message, 'err');
@@ -714,7 +714,7 @@
       },
       {
         id: 'tab-scope12', tabId: 'tab-scope12', title: '2. Scope 1/2 & Matrica brojila',
-        summary: 'Promjena kategorije automatski podešava jedinicu i labele.',
+        summary: 'Promjena kategorije automatski podešava jedinicu i labele. Scope 2 (struja i daljinsko grijanje) se sabira po Location i Market metodi.',
         fields: [
           ['Dokaz ID + Upload dokaz', 'Klikni „+ Upload dokaz“ direktno uz polje da priložiš račun i automatski dobiješ EV-... ID.'],
           ['Kategorija', 'Postavlja preporučenu jedinicu (kWh, L, t, m³, grla, ha).']
@@ -846,32 +846,82 @@
       } catch (e) { loadDraftLocal(); setBanner('Backend greška/odjava: ' + e.message + ' (prikazan lokalni draft)', 'warn'); }
     }
 
+    // Helper za sabiranje Scope 1 / Scope 2 / Energije (prioritet gri_disclosures, fallback activity_inputs)
+    function computeEmissionsTotals() {
+      const d = STATE.data || {};
+      const disc = d.gri_disclosures || [];
+      const act = d.activity_inputs || [];
+      const findNum = (k) => Number((disc.find(x => x.field_key === k) || {}).value_num || 0);
+
+      const actKwhSum = act.reduce((acc, r) => {
+        const directKwh = Number(r.calc_kwh || 0);
+        if (directKwh) return acc + directKwh;
+        if (r.category === 'elektricna_energija' || r.category === 'daljinsko_grijanje') {
+          const vt = Number(r.vt_qty || 0);
+          const nt = Number(r.nt_qty || 0);
+          const qty = Number(r.qty || 0);
+          return acc + (vt + nt > 0 ? vt + nt : qty);
+        }
+        return acc;
+      }, 0);
+
+      const actS1Sum = act.reduce((acc, r) => {
+        const spec = AI_CATEGORY_SPECS[r.category];
+        if (spec && spec.scope === 'scope1') {
+          return acc + Number(r.calc_tco2e_s1 ?? r.calc_tco2e_loc ?? 0);
+        }
+        return acc;
+      }, 0);
+
+      const actS2LocSum = act.reduce((acc, r) => {
+        const spec = AI_CATEGORY_SPECS[r.category];
+        if (spec && spec.scope === 'scope2') {
+          return acc + Number(r.calc_tco2e_loc ?? r.scope2_location_tco2e ?? 0);
+        }
+        return acc;
+      }, 0);
+
+      const actS2MktSum = act.reduce((acc, r) => {
+        const spec = AI_CATEGORY_SPECS[r.category];
+        if (spec && spec.scope === 'scope2') {
+          return acc + Number(r.calc_tco2e_mkt ?? r.scope2_market_tco2e ?? r.calc_tco2e_loc ?? 0);
+        }
+        return acc;
+      }, 0);
+
+      const s3Sum = (d.scope3_inputs || []).reduce((a, r) => a + (Number(r.calc_tco2e_s3) || 0), 0);
+
+      const totalKwh = findNum('total_kwh') || actKwhSum;
+      const scope1 = findNum('scope1_tco2e') || actS1Sum;
+      const scope2Loc = findNum('scope2_location_tco2e') || actS2LocSum;
+      const scope2Mkt = findNum('scope2_market_tco2e') || actS2MktSum;
+      const scope3 = findNum('scope3_tco2e') || s3Sum;
+
+      return { totalKwh, scope1, scope2Loc, scope2Mkt, scope3 };
+    }
+
     function renderAll() {
       renderSession(); renderEntities(); renderActivityQueue(); renderActivityAndMatrix();
       renderScope3Queue(); renderScope3(); renderImpacts(); renderEvidence(); renderReadiness(); renderContentIndexAndSou(); updateKpis();
     }
     function updateKpis() {
-      const d = STATE.data || {}, disc = d.gri_disclosures || [];
-      const findNum = (k) => Number((disc.find(x => x.field_key === k) || {}).value_num || 0);
-      const s3Sum = (d.scope3_inputs || []).reduce((a, r) => a + (Number(r.calc_tco2e_s3) || 0), 0);
-      document.getElementById('kpiKwh').textContent = findNum('total_kwh').toFixed(1) + ' kWh';
-      document.getElementById('kpiS1').textContent = findNum('scope1_tco2e').toFixed(3) + ' tCO₂e';
-      document.getElementById('kpiS2').textContent = `${findNum('scope2_location_tco2e').toFixed(3)} / ${findNum('scope2_market_tco2e').toFixed(3)}`;
-      document.getElementById('kpiS3').textContent = (findNum('scope3_tco2e') || s3Sum).toFixed(3) + ' tCO₂e';
+      const { totalKwh, scope1, scope2Loc, scope2Mkt, scope3 } = computeEmissionsTotals();
+      document.getElementById('kpiKwh').textContent = totalKwh.toFixed(1) + ' kWh';
+      document.getElementById('kpiS1').textContent = scope1.toFixed(3) + ' tCO₂e';
+      document.getElementById('kpiS2').textContent = `${scope2Loc.toFixed(3)} / ${scope2Mkt.toFixed(3)}`;
+      document.getElementById('kpiS3').textContent = scope3.toFixed(3) + ' tCO₂e';
       calcIntensities();
     }
     function calcIntensities() {
-      const d = STATE.data || {}, disc = d.gri_disclosures || [];
-      const findNum = (k) => Number((disc.find(x => x.field_key === k) || {}).value_num || 0);
-      const totalTco2e = findNum('scope1_tco2e') + findNum('scope2_location_tco2e') + (findNum('scope3_tco2e') || (d.scope3_inputs || []).reduce((a, r) => a + (Number(r.calc_tco2e_s3) || 0), 0));
-      const kwh = findNum('total_kwh');
+      const { totalKwh, scope1, scope2Loc, scope3 } = computeEmissionsTotals();
+      const totalTco2e = scope1 + scope2Loc + scope3;
       const prodT = Number(document.getElementById('actProdT')?.value || 0);
       const landHa = Number(document.getElementById('actLandHa')?.value || 0);
       const revKm = Number(document.getElementById('actRevKm')?.value || 0);
       STATE.localMeta.intensityInputs = { prodT, landHa, revKm }; saveDraftLocal(false);
       document.getElementById('intTco2ePerT').textContent = prodT > 0 ? (totalTco2e / prodT).toFixed(4) : '—';
       document.getElementById('intTco2ePerHa').textContent = landHa > 0 ? (totalTco2e / landHa).toFixed(4) : '—';
-      document.getElementById('intKwhPerHa').textContent = landHa > 0 ? (kwh / landHa).toFixed(2) : '—';
+      document.getElementById('intKwhPerHa').textContent = landHa > 0 ? (totalKwh / landHa).toFixed(2) : '—';
       document.getElementById('intTco2ePerKm').textContent = revKm > 0 ? (totalTco2e / revKm).toFixed(6) : '—';
     }
 
@@ -890,7 +940,10 @@
       document.getElementById('tblEntities').innerHTML = ents.map(e => {
         const mult = mode === 'consolidated' ? (e.method === 'Puna konsolidacija' ? 1 : Number(e.share_pct ?? 100) / 100) : 1;
         const rowsSite = act.filter(a => String(a.site) === String(e.entity_id));
-        return `<tr><td>${escapeHtml(e.entity_id)}</td><td>${escapeHtml(e.name || '')}</td><td>${escapeHtml(e.location || '')}</td><td>${escapeHtml(e.share_pct ?? 100)}%</td><td>${escapeHtml(e.method || '')}</td><td>${(rowsSite.reduce((s, r) => s + (Number(r.calc_kwh) || 0), 0) * mult).toFixed(1)}</td><td>${(rowsSite.reduce((s, r) => s + (Number(r.calc_tco2e_loc) || 0), 0) * mult).toFixed(3)}</td><td>${(rowsSite.reduce((s, r) => s + (Number(r.calc_tco2e_mkt) || 0), 0) * mult).toFixed(3)}</td><td>${e.private_only ? '<span class="badge warn">PRIVATE</span>' : '<span class="badge ok">PUBLIC</span>'}</td></tr>`;
+        const kwh = rowsSite.reduce((s, r) => s + (Number(r.calc_kwh) || 0), 0) * mult;
+        const loc = rowsSite.reduce((s, r) => s + (Number(r.calc_tco2e_loc) || 0), 0) * mult;
+        const mkt = rowsSite.reduce((s, r) => s + (Number(r.calc_tco2e_mkt) || 0), 0) * mult;
+        return `<tr><td>${escapeHtml(e.entity_id)}</td><td>${escapeHtml(e.name || '')}</td><td>${escapeHtml(e.location || '')}</td><td>${escapeHtml(e.share_pct ?? 100)}%</td><td>${escapeHtml(e.method || '')}</td><td>${kwh.toFixed(1)}</td><td>${loc.toFixed(3)}</td><td>${mkt.toFixed(3)}</td><td>${e.private_only ? '<span class="badge warn">PRIVATE</span>' : '<span class="badge ok">PUBLIC</span>'}</td></tr>`;
       }).join('');
     }
 
@@ -931,14 +984,14 @@
         try { await authPost('calc_emissions', { periodId: document.getElementById('periodInput').value.trim() }); await loadState(); setBanner(`Sačuvano ${saved} stavki i obračunat Scope 1 & 2.`, 'ok'); return; }
         catch (e) { setBanner(`Sačuvano ${saved} stavki, ali obračun nije uspio: ${e.message}`, 'warn'); }
       }
-      renderActivityAndMatrix();
+      renderActivityAndMatrix(); updateKpis();
     }
     async function saveActivityInput(allowCorrection) {
       const payload = readActivityPayload(allowCorrection);
       try { const r = await authPost('save_activity_input', { payload }); if (r.duplicate) { setBanner(`Duplikat (${r.existing_input_id}).`, 'warn'); return; } setBanner('Sačuvano: ' + r.input_id, 'ok'); await loadState(); }
-      catch (e) { STATE.data.activity_inputs.push(Object.assign({ input_id: 'DRAFT-' + Date.now().toString().slice(-5) }, payload)); saveDraftLocal(false); renderActivityAndMatrix(); setBanner('Sačuvano u draftu: ' + e.message, 'warn'); }
+      catch (e) { STATE.data.activity_inputs.push(Object.assign({ input_id: 'DRAFT-' + Date.now().toString().slice(-5) }, payload)); saveDraftLocal(false); renderActivityAndMatrix(); updateKpis(); setBanner('Sačuvano u draftu: ' + e.message, 'warn'); }
     }
-    async function calcEmissions() { try { await authPost('calc_emissions', { periodId: document.getElementById('periodInput').value.trim() }); setBanner('Obračun Scope 1 & 2 završen.', 'ok'); await loadState(); } catch (e) { setBanner(e.message, 'err'); } }
+    async function calcEmissions() { try { await authPost('calc_emissions', { periodId: document.getElementById('periodInput').value.trim() }); setBanner('Obračun Scope 1 & 2 završen.', 'ok'); await loadState(); } catch (e) { updateKpis(); setBanner(e.message, 'err'); } }
     function renderActivityAndMatrix() {
       const act = STATE.data.activity_inputs || [];
       document.getElementById('tblActivity').innerHTML = act.map(r => `<tr><td>${escapeHtml(r.input_id || '')}</td><td>${escapeHtml(r.site || '')}</td><td>${escapeHtml(r.meter_id || '')}</td><td>${escapeHtml(r.category || '')}</td><td>${escapeHtml(r.period_from || '')}..${escapeHtml(r.period_to || '')}</td><td>${escapeHtml(r.qty ?? '')} ${escapeHtml(r.unit || '')}</td><td>${r.is_estimate ? '<span class="badge warn">EST</span>' : '<span class="badge ok">OK</span>'}</td><td>${escapeHtml(r.calc_kwh ?? '')}</td><td>${escapeHtml(r.calc_tco2e_loc ?? '')}</td><td>${escapeHtml(r.calc_tco2e_mkt ?? '')}</td></tr>`).join('');
@@ -991,12 +1044,12 @@
         try { const r = await authPost('calc_scope3', { periodId: document.getElementById('periodInput').value.trim() }); await loadState(); setBanner(`Sačuvano ${saved} Scope 3 stavki. Ukupno: ${Number(r.total_tco2e || 0).toFixed(4)} tCO₂e`, 'ok'); return; }
         catch (e) { setBanner(`Sačuvano ${saved} stavki, ali obračun nije uspio: ${e.message}`, 'warn'); }
       }
-      renderScope3();
+      renderScope3(); updateKpis();
     }
     async function saveScope3Input() {
       const payload = readScope3Payload();
       try { const r = await authPost('save_scope3_input', { payload }); setBanner('Scope 3 sačuvan: ' + r.s3_id, 'ok'); await loadState(); }
-      catch (e) { STATE.data.scope3_inputs.push(Object.assign({ s3_id: 'S3D-' + Date.now().toString().slice(-5) }, payload)); saveDraftLocal(false); renderScope3(); setBanner('Scope 3 u draftu: ' + e.message, 'warn'); }
+      catch (e) { STATE.data.scope3_inputs.push(Object.assign({ s3_id: 'S3D-' + Date.now().toString().slice(-5) }, payload)); saveDraftLocal(false); renderScope3(); updateKpis(); setBanner('Scope 3 u draftu: ' + e.message, 'warn'); }
     }
     async function calcScope3() { try { const r = await authPost('calc_scope3', { periodId: document.getElementById('periodInput').value.trim() }); setBanner('Scope 3 obračun: ' + Number(r.total_tco2e || 0).toFixed(4) + ' tCO₂e', 'ok'); await loadState(); } catch (e) { setBanner(e.message, 'err'); } }
     function renderScope3() {
@@ -1098,3 +1151,4 @@
   </script>
 </body>
 </html>
+    
