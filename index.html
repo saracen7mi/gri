@@ -577,6 +577,8 @@
       ['GRI 303', 'Voda'], ['GRI 306', 'Otpad'], ['GRI 403', 'BZR']
     ];
 
+    const SCOPE2_CATS = new Set(['elektricna_energija', 'daljinsko_grijanje']);
+
     const AI_CATEGORY_SPECS = {
       elektricna_energija: { unit: 'kWh', unitHint: 'kWh (ili zbir VT+NT)', qtyLbl: 'Ukupno kWh (ako nema VT/NT)', vtLbl: 'VT količina (kWh)', ntLbl: 'NT količina (kWh)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Račun za struju bez PDV-a' },
       daljinsko_grijanje: { unit: 'kWh', unitHint: 'kWh ili MWh', qtyLbl: 'Količina energije', vtLbl: 'VT (opciono)', ntLbl: 'NT (opciono)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Račun za grijanje bez PDV-a' },
@@ -850,28 +852,71 @@
       renderSession(); renderEntities(); renderActivityQueue(); renderActivityAndMatrix();
       renderScope3Queue(); renderScope3(); renderImpacts(); renderEvidence(); renderReadiness(); renderContentIndexAndSou(); updateKpis();
     }
+
+    function getTotalsFromState() {
+      const d = STATE.data || {};
+      const disc = d.gri_disclosures || [];
+      const act = d.activity_inputs || [];
+      const s3 = d.scope3_inputs || [];
+
+      const findDisc = (keys) => {
+        for (const k of keys) {
+          const hit = disc.find(x => String(x.field_key || '').toLowerCase() === k.toLowerCase());
+          if (hit && hit.value_num !== '' && hit.value_num !== null && hit.value_num !== undefined) {
+            const n = Number(hit.value_num);
+            if (!Number.isNaN(n)) return n;
+          }
+        }
+        return null;
+      };
+
+      const actKwh = act.reduce((a, r) => a + (Number(r.calc_kwh) || 0), 0);
+      const actS1 = act
+        .filter(r => !SCOPE2_CATS.has(String(r.category || '').toLowerCase()))
+        .reduce((a, r) => a + (Number(r.calc_tco2e_loc ?? r.calc_tco2e_mkt) || 0), 0);
+      const actS2Loc = act
+        .filter(r => SCOPE2_CATS.has(String(r.category || '').toLowerCase()))
+        .reduce((a, r) => a + (Number(r.calc_tco2e_loc) || 0), 0);
+      const actS2Mkt = act
+        .filter(r => SCOPE2_CATS.has(String(r.category || '').toLowerCase()))
+        .reduce((a, r) => a + (Number(r.calc_tco2e_mkt ?? r.calc_tco2e_loc) || 0), 0);
+      const actS3 = s3.reduce((a, r) => a + (Number(r.calc_tco2e_s3) || 0), 0);
+
+      const dKwh = findDisc(['total_kwh', 'energy_kwh', 'gri_302_kwh']);
+      const dS1 = findDisc(['scope1_tco2e', 's1_tco2e']);
+      const dS2Loc = findDisc(['scope2_location_tco2e', 'scope2_loc_tco2e']);
+      const dS2Mkt = findDisc(['scope2_market_tco2e', 'scope2_mkt_tco2e']);
+      const dS3 = findDisc(['scope3_tco2e', 's3_tco2e']);
+
+      return {
+        kwh: (dKwh && dKwh > 0) ? dKwh : actKwh,
+        s1: (dS1 && dS1 > 0) ? dS1 : actS1,
+        s2Loc: (dS2Loc && dS2Loc > 0) ? dS2Loc : actS2Loc,
+        s2Mkt: (dS2Mkt && dS2Mkt > 0) ? dS2Mkt : actS2Mkt,
+        s3: (dS3 && dS3 > 0) ? dS3 : actS3
+      };
+    }
+
     function updateKpis() {
-      const d = STATE.data || {}, disc = d.gri_disclosures || [];
-      const findNum = (k) => Number((disc.find(x => x.field_key === k) || {}).value_num || 0);
-      const s3Sum = (d.scope3_inputs || []).reduce((a, r) => a + (Number(r.calc_tco2e_s3) || 0), 0);
-      document.getElementById('kpiKwh').textContent = findNum('total_kwh').toFixed(1) + ' kWh';
-      document.getElementById('kpiS1').textContent = findNum('scope1_tco2e').toFixed(3) + ' tCO₂e';
-      document.getElementById('kpiS2').textContent = `${findNum('scope2_location_tco2e').toFixed(3)} / ${findNum('scope2_market_tco2e').toFixed(3)}`;
-      document.getElementById('kpiS3').textContent = (findNum('scope3_tco2e') || s3Sum).toFixed(3) + ' tCO₂e';
+      const t = getTotalsFromState();
+      document.getElementById('kpiKwh').textContent = t.kwh.toFixed(1) + ' kWh';
+      document.getElementById('kpiS1').textContent = t.s1.toFixed(3) + ' tCO₂e';
+      document.getElementById('kpiS2').textContent = `${t.s2Loc.toFixed(3)} / ${t.s2Mkt.toFixed(3)}`;
+      document.getElementById('kpiS3').textContent = t.s3.toFixed(3) + ' tCO₂e';
       calcIntensities();
     }
+
     function calcIntensities() {
-      const d = STATE.data || {}, disc = d.gri_disclosures || [];
-      const findNum = (k) => Number((disc.find(x => x.field_key === k) || {}).value_num || 0);
-      const totalTco2e = findNum('scope1_tco2e') + findNum('scope2_location_tco2e') + (findNum('scope3_tco2e') || (d.scope3_inputs || []).reduce((a, r) => a + (Number(r.calc_tco2e_s3) || 0), 0));
-      const kwh = findNum('total_kwh');
+      const t = getTotalsFromState();
+      const totalTco2e = t.s1 + t.s2Loc + t.s3;
       const prodT = Number(document.getElementById('actProdT')?.value || 0);
       const landHa = Number(document.getElementById('actLandHa')?.value || 0);
       const revKm = Number(document.getElementById('actRevKm')?.value || 0);
-      STATE.localMeta.intensityInputs = { prodT, landHa, revKm }; saveDraftLocal(false);
+      STATE.localMeta.intensityInputs = { prodT, landHa, revKm };
+      saveDraftLocal(false);
       document.getElementById('intTco2ePerT').textContent = prodT > 0 ? (totalTco2e / prodT).toFixed(4) : '—';
       document.getElementById('intTco2ePerHa').textContent = landHa > 0 ? (totalTco2e / landHa).toFixed(4) : '—';
-      document.getElementById('intKwhPerHa').textContent = landHa > 0 ? (kwh / landHa).toFixed(2) : '—';
+      document.getElementById('intKwhPerHa').textContent = landHa > 0 ? (t.kwh / landHa).toFixed(2) : '—';
       document.getElementById('intTco2ePerKm').textContent = revKm > 0 ? (totalTco2e / revKm).toFixed(6) : '—';
     }
 
