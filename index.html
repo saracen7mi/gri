@@ -282,6 +282,7 @@
         </label>
         <label>Akontacija <select id="aiEst"><option value="false">Ne (OK)</option><option value="true">Da (EST)</option></select></label>
       </div>
+      <div id="aiFactorWarn" style="margin-top:8px"></div>
       <div class="row" style="margin-top:10px">
         <button class="primary" onclick="addActivityToQueue()">OK — Dodaj u listu</button>
         <button class="secondary" onclick="saveActivityInput(false)">Sačuvaj samo ovu stavku</button>
@@ -579,16 +580,29 @@
 
     const SCOPE2_CATS = new Set(['elektricna_energija', 'daljinsko_grijanje']);
 
+    // Seed faktori (kgCO2e po jedinici / kWh po jedinici) — za stvarnu reviziju zamijeniti zvaničnim izvorima
+    const SEED_FACTORS = {
+      elektricna_energija: { kwhPerUnit: 1, kgPerKwhLoc: 0.45, kgPerKwhMkt: 0.45, src: 'seed-0.45' },
+      daljinsko_grijanje: { kwhPerUnit: 1, kgPerKwhLoc: 0.20, kgPerKwhMkt: 0.20, src: 'seed-0.20' },
+      dizel: { kwhPerUnit: 9.96, kgPerUnit: 2.68, src: 'seed-2.68' },
+      benzin: { kwhPerUnit: 8.9, kgPerUnit: 2.31, src: 'seed-2.31' },
+      prirodni_gas: { kwhPerUnit: 10.55, kgPerUnit: 2.02, src: 'seed-2.02' },
+      loz_ulje: { kwhPerUnit: 10.35, kgPerUnit: 2.96, src: 'seed-defra-seed' },
+      lpg_cng: { kwhPerUnit: 7.08, kgPerUnit: 1.51, src: 'seed-defra-seed' },
+      pelet_drvo_ugalj: { kwhPerUnit: 4.8, kgPerUnit: 0.08, src: 'seed-bio-seed' },
+      rashladni_fluidi: { kwhPerUnit: 0, kgPerUnit: 1.43, src: 'seed-r410a-seed' }
+    };
+
     const AI_CATEGORY_SPECS = {
       elektricna_energija: { unit: 'kWh', unitHint: 'kWh (ili zbir VT+NT)', qtyLbl: 'Ukupno kWh (ako nema VT/NT)', vtLbl: 'VT količina (kWh)', ntLbl: 'NT količina (kWh)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Račun za struju bez PDV-a' },
       daljinsko_grijanje: { unit: 'kWh', unitHint: 'kWh ili MWh', qtyLbl: 'Količina energije', vtLbl: 'VT (opciono)', ntLbl: 'NT (opciono)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Račun za grijanje bez PDV-a' },
       dizel: { unit: 'L', unitHint: 'litri (L)', qtyLbl: 'Količina goriva (L)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Iznos računa za dizel (KM)' },
       benzin: { unit: 'L', unitHint: 'litri (L)', qtyLbl: 'Količina goriva (L)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Iznos računa za benzin (KM)' },
       prirodni_gas: { unit: 'm3', unitHint: 'm³', qtyLbl: 'Količina gasa (m³)', vtLbl: 'VT (opciono)', ntLbl: 'NT (opciono)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Račun za gas bez PDV-a' },
-      loz_ulje: { unit: 'L', unitHint: 'litri (L)', qtyLbl: 'Količina lož-ulja (L)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Iznos bez PDV-a' },
-      lpg_cng: { unit: 'kg', unitHint: 'kg ili L', qtyLbl: 'Količina LPG/CNG', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Iznos bez PDV-a' },
-      pelet_drvo_ugalj: { unit: 't', unitHint: 'tone (t) ili kg', qtyLbl: 'Količina biomase/uglja', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Iznos bez PDV-a' },
-      rashladni_fluidi: { unit: 'kg', unitHint: 'kg dopune fluida', qtyLbl: 'Dopuna rashladnog fluida (kg)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Iznos servisa (KM)', kmHint: 'Samo ako ima zaseban račun' },
+      loz_ulje: { unit: 'L', unitHint: 'litri (L) — seed faktor aktivan', qtyLbl: 'Količina lož-ulja (L)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Iznos bez PDV-a' },
+      lpg_cng: { unit: 'kg', unitHint: 'kg ili L — seed faktor aktivan', qtyLbl: 'Količina LPG/CNG', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Iznos bez PDV-a' },
+      pelet_drvo_ugalj: { unit: 't', unitHint: 'tone (t) ili kg — seed faktor aktivan', qtyLbl: 'Količina biomase/uglja', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Iznos bez PDV-a' },
+      rashladni_fluidi: { unit: 'kg', unitHint: 'kg dopune fluida — seed faktor aktivan', qtyLbl: 'Dopuna rashladnog fluida (kg)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Iznos servisa (KM)', kmHint: 'Samo ako ima zaseban račun' },
       mineralna_djubriva: { unit: 't', unitHint: 'tone (t) aktivnog N/đubriva', qtyLbl: 'Količina đubriva (t)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Nabavna vrijednost (KM)' },
       organska_djubriva: { unit: 't', unitHint: 'tone (t)', qtyLbl: 'Količina organskog đubriva (t)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Nabavna vrijednost (KM)' },
       stocni_fond_enterika: { unit: 'grla', unitHint: 'broj grla', qtyLbl: 'Broj grla', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Napomena / trošak (KM)', kmHint: 'Opciono za internu evidenciju' },
@@ -619,6 +633,13 @@
       document.getElementById('aiNtLbl').textContent = spec.ntLbl;
       document.getElementById('aiKmLbl').textContent = spec.kmLbl;
       document.getElementById('aiKmHint').textContent = spec.kmHint;
+
+      const warnBox = document.getElementById('aiFactorWarn');
+      if (['loz_ulje', 'lpg_cng', 'pelet_drvo_ugalj', 'rashladni_fluidi'].includes(cat)) {
+        warnBox.innerHTML = `<div class="banner warn">Napomena: za kategoriju <strong>${escapeHtml(cat)}</strong> koristi se lokalni seed fallback ako backend nema faktor u <code>emission_factors</code>. Preporučuje se unos zvaničnog faktora u Sheet.</div>`;
+      } else {
+        warnBox.innerHTML = '';
+      }
       renderActivityQueue();
     }
 
@@ -823,7 +844,7 @@
       try {
         const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
         const json = await res.json();
-        if (!json.ok) throw new Error(json.error || 'Greška na serveru.');
+        if (!json.ok && !json.duplicate) throw new Error(json.error || 'Greška na serveru.');
         return json;
       } finally { setLoading(false); }
     }
@@ -853,6 +874,51 @@
       renderScope3Queue(); renderScope3(); renderImpacts(); renderEvidence(); renderReadiness(); renderContentIndexAndSou(); updateKpis();
     }
 
+    function computeRowFallback(row) {
+      const cat = String(row.category || '').toLowerCase();
+      const vt = Number(row.vt_qty) || 0;
+      const nt = Number(row.nt_qty) || 0;
+      const rawQty = (vt + nt) > 0 ? (vt + nt) : (Number(row.qty) || 0);
+      const unit = String(row.unit || '').toLowerCase();
+      const factor = SEED_FACTORS[cat];
+
+      let kwh = Number(row.calc_kwh);
+      let loc = Number(row.calc_tco2e_loc);
+      let mkt = Number(row.calc_tco2e_mkt);
+      let usedSeed = false;
+
+      if (Number.isNaN(kwh) && factor) {
+        if (cat === 'elektricna_energija' || cat === 'daljinsko_grijanje') {
+          kwh = unit === 'mwh' ? rawQty * 1000 : rawQty;
+        } else {
+          const qtyInBase = unit === 't' ? rawQty * 1000 : rawQty;
+          kwh = qtyInBase * (factor.kwhPerUnit || 0);
+        }
+        usedSeed = true;
+      }
+      if (Number.isNaN(loc) && factor) {
+        if (cat === 'elektricna_energija') {
+          loc = (kwh * factor.kgPerKwhLoc) / 1000;
+        } else if (cat === 'daljinsko_grijanje') {
+          loc = (kwh * factor.kgPerKwhLoc) / 1000;
+        } else {
+          const qtyInBase = unit === 't' ? rawQty * 1000 : rawQty;
+          loc = (qtyInBase * (factor.kgPerUnit || 0)) / 1000;
+        }
+        usedSeed = true;
+      }
+      if (Number.isNaN(mkt)) {
+        mkt = (!Number.isNaN(loc) ? loc : 0);
+      }
+
+      return {
+        kwh: Number.isNaN(kwh) ? 0 : kwh,
+        loc: Number.isNaN(loc) ? 0 : loc,
+        mkt: Number.isNaN(mkt) ? 0 : mkt,
+        usedSeed
+      };
+    }
+
     function getTotalsFromState() {
       const d = STATE.data || {};
       const disc = d.gri_disclosures || [];
@@ -870,16 +936,17 @@
         return null;
       };
 
-      const actKwh = act.reduce((a, r) => a + (Number(r.calc_kwh) || 0), 0);
-      const actS1 = act
-        .filter(r => !SCOPE2_CATS.has(String(r.category || '').toLowerCase()))
-        .reduce((a, r) => a + (Number(r.calc_tco2e_loc ?? r.calc_tco2e_mkt) || 0), 0);
-      const actS2Loc = act
-        .filter(r => SCOPE2_CATS.has(String(r.category || '').toLowerCase()))
-        .reduce((a, r) => a + (Number(r.calc_tco2e_loc) || 0), 0);
-      const actS2Mkt = act
-        .filter(r => SCOPE2_CATS.has(String(r.category || '').toLowerCase()))
-        .reduce((a, r) => a + (Number(r.calc_tco2e_mkt ?? r.calc_tco2e_loc) || 0), 0);
+      let actKwh = 0, actS1 = 0, actS2Loc = 0, actS2Mkt = 0;
+      for (const r of act) {
+        const c = computeRowFallback(r);
+        actKwh += c.kwh;
+        if (SCOPE2_CATS.has(String(r.category || '').toLowerCase())) {
+          actS2Loc += c.loc;
+          actS2Mkt += c.mkt;
+        } else {
+          actS1 += c.loc;
+        }
+      }
       const actS3 = s3.reduce((a, r) => a + (Number(r.calc_tco2e_s3) || 0), 0);
 
       const dKwh = findDisc(['total_kwh', 'energy_kwh', 'gri_302_kwh']);
@@ -889,11 +956,11 @@
       const dS3 = findDisc(['scope3_tco2e', 's3_tco2e']);
 
       return {
-        kwh: (dKwh && dKwh > 0) ? dKwh : actKwh,
-        s1: (dS1 && dS1 > 0) ? dS1 : actS1,
-        s2Loc: (dS2Loc && dS2Loc > 0) ? dS2Loc : actS2Loc,
-        s2Mkt: (dS2Mkt && dS2Mkt > 0) ? dS2Mkt : actS2Mkt,
-        s3: (dS3 && dS3 > 0) ? dS3 : actS3
+        kwh: (dKwh !== null && dKwh > 0) ? dKwh : actKwh,
+        s1: (dS1 !== null && dS1 > 0) ? dS1 : actS1,
+        s2Loc: (dS2Loc !== null && dS2Loc > 0) ? dS2Loc : actS2Loc,
+        s2Mkt: (dS2Mkt !== null && dS2Mkt > 0) ? dS2Mkt : actS2Mkt,
+        s3: (dS3 !== null && dS3 > 0) ? dS3 : actS3
       };
     }
 
@@ -935,7 +1002,12 @@
       document.getElementById('tblEntities').innerHTML = ents.map(e => {
         const mult = mode === 'consolidated' ? (e.method === 'Puna konsolidacija' ? 1 : Number(e.share_pct ?? 100) / 100) : 1;
         const rowsSite = act.filter(a => String(a.site) === String(e.entity_id));
-        return `<tr><td>${escapeHtml(e.entity_id)}</td><td>${escapeHtml(e.name || '')}</td><td>${escapeHtml(e.location || '')}</td><td>${escapeHtml(e.share_pct ?? 100)}%</td><td>${escapeHtml(e.method || '')}</td><td>${(rowsSite.reduce((s, r) => s + (Number(r.calc_kwh) || 0), 0) * mult).toFixed(1)}</td><td>${(rowsSite.reduce((s, r) => s + (Number(r.calc_tco2e_loc) || 0), 0) * mult).toFixed(3)}</td><td>${(rowsSite.reduce((s, r) => s + (Number(r.calc_tco2e_mkt) || 0), 0) * mult).toFixed(3)}</td><td>${e.private_only ? '<span class="badge warn">PRIVATE</span>' : '<span class="badge ok">PUBLIC</span>'}</td></tr>`;
+        const sums = rowsSite.reduce((acc, r) => {
+          const c = computeRowFallback(r);
+          acc.kwh += c.kwh; acc.loc += c.loc; acc.mkt += c.mkt;
+          return acc;
+        }, { kwh: 0, loc: 0, mkt: 0 });
+        return `<tr><td>${escapeHtml(e.entity_id)}</td><td>${escapeHtml(e.name || '')}</td><td>${escapeHtml(e.location || '')}</td><td>${escapeHtml(e.share_pct ?? 100)}%</td><td>${escapeHtml(e.method || '')}</td><td>${(sums.kwh * mult).toFixed(1)}</td><td>${(sums.loc * mult).toFixed(3)}</td><td>${(sums.mkt * mult).toFixed(3)}</td><td>${e.private_only ? '<span class="badge warn">PRIVATE</span>' : '<span class="badge ok">PUBLIC</span>'}</td></tr>`;
       }).join('');
     }
 
@@ -966,27 +1038,54 @@
     async function submitActivityQueue() {
       const q = STATE.localMeta.queueScope12 || [];
       if (!q.length) { setBanner('Lista Scope 1/2 je prazna.', 'warn'); return; }
-      let saved = 0; const remaining = [];
+      let saved = 0; const remaining = [], problems = [];
       for (const payload of q) {
-        try { const r = await authPost('save_activity_input', { payload }); if (r.duplicate) remaining.push(payload); else saved++; }
-        catch (e) { STATE.data.activity_inputs.push(Object.assign({ input_id: 'DRAFT-' + Date.now().toString().slice(-5) }, payload)); remaining.push(payload); }
+        try {
+          const r = await authPost('save_activity_input', { payload });
+          if (r.duplicate) { remaining.push(payload); problems.push(`${payload.category}: duplikat (${r.existing_input_id})`); }
+          else saved++;
+        } catch (e) { remaining.push(payload); problems.push(`${payload.category}: ${e.message}`); }
       }
       STATE.localMeta.queueScope12 = remaining; saveDraftLocal(false); renderActivityQueue();
-      if (saved > 0) {
-        try { await authPost('calc_emissions', { periodId: document.getElementById('periodInput').value.trim() }); await loadState(); setBanner(`Sačuvano ${saved} stavki i obračunat Scope 1 & 2.`, 'ok'); return; }
-        catch (e) { setBanner(`Sačuvano ${saved} stavki, ali obračun nije uspio: ${e.message}`, 'warn'); }
+      try {
+        if (saved > 0) {
+          await authPost('calc_emissions', { periodId: document.getElementById('periodInput').value.trim() });
+          await loadState();
+        }
+        setBanner(`Sačuvano: ${saved}.` + (problems.length ? ' Nije sačuvano: ' + problems.join('; ') : ' Obračun je završen.'), problems.length ? 'warn' : 'ok');
+      } catch (e) {
+        setBanner(`Sačuvano: ${saved}, ali obračun nije uspio: ${e.message}`, 'warn');
       }
-      renderActivityAndMatrix();
     }
     async function saveActivityInput(allowCorrection) {
       const payload = readActivityPayload(allowCorrection);
-      try { const r = await authPost('save_activity_input', { payload }); if (r.duplicate) { setBanner(`Duplikat (${r.existing_input_id}).`, 'warn'); return; } setBanner('Sačuvano: ' + r.input_id, 'ok'); await loadState(); }
-      catch (e) { STATE.data.activity_inputs.push(Object.assign({ input_id: 'DRAFT-' + Date.now().toString().slice(-5) }, payload)); saveDraftLocal(false); renderActivityAndMatrix(); setBanner('Sačuvano u draftu: ' + e.message, 'warn'); }
+      try {
+        const r = await authPost('save_activity_input', { payload });
+        if (r.duplicate) { setBanner(`Duplikat (${r.existing_input_id}). Koristi „Zamijeni duplikat / Korekcija“ za izmjenu.`, 'warn'); return; }
+        setBanner('Sačuvano: ' + r.input_id, 'ok'); await loadState();
+      } catch (e) {
+        const c = computeRowFallback(payload);
+        STATE.data.activity_inputs.push(Object.assign({ input_id: 'DRAFT-' + Date.now().toString().slice(-5), calc_kwh: c.kwh, calc_tco2e_loc: c.loc, calc_tco2e_mkt: c.mkt }, payload));
+        saveDraftLocal(false); renderActivityAndMatrix(); updateKpis();
+        setBanner('Sačuvano u draftu: ' + e.message, 'warn');
+      }
     }
-    async function calcEmissions() { try { await authPost('calc_emissions', { periodId: document.getElementById('periodInput').value.trim() }); setBanner('Obračun Scope 1 & 2 završen.', 'ok'); await loadState(); } catch (e) { setBanner(e.message, 'err'); } }
+    async function calcEmissions() {
+      try {
+        await authPost('calc_emissions', { periodId: document.getElementById('periodInput').value.trim() });
+        setBanner('Obračun Scope 1 & 2 završen.', 'ok'); await loadState();
+      } catch (e) {
+        updateKpis();
+        setBanner('Backend obračun nedostupan — prikazan lokalni fallback zbir: ' + e.message, 'warn');
+      }
+    }
     function renderActivityAndMatrix() {
       const act = STATE.data.activity_inputs || [];
-      document.getElementById('tblActivity').innerHTML = act.map(r => `<tr><td>${escapeHtml(r.input_id || '')}</td><td>${escapeHtml(r.site || '')}</td><td>${escapeHtml(r.meter_id || '')}</td><td>${escapeHtml(r.category || '')}</td><td>${escapeHtml(r.period_from || '')}..${escapeHtml(r.period_to || '')}</td><td>${escapeHtml(r.qty ?? '')} ${escapeHtml(r.unit || '')}</td><td>${r.is_estimate ? '<span class="badge warn">EST</span>' : '<span class="badge ok">OK</span>'}</td><td>${escapeHtml(r.calc_kwh ?? '')}</td><td>${escapeHtml(r.calc_tco2e_loc ?? '')}</td><td>${escapeHtml(r.calc_tco2e_mkt ?? '')}</td></tr>`).join('');
+      document.getElementById('tblActivity').innerHTML = act.map(r => {
+        const c = computeRowFallback(r);
+        const seedTag = c.usedSeed ? ' <span class="badge warn">SEED</span>' : '';
+        return `<tr><td>${escapeHtml(r.input_id || '')}</td><td>${escapeHtml(r.site || '')}</td><td>${escapeHtml(r.meter_id || '')}</td><td>${escapeHtml(r.category || '')}${seedTag}</td><td>${escapeHtml(r.period_from || '')}..${escapeHtml(r.period_to || '')}</td><td>${escapeHtml(r.qty ?? '')} ${escapeHtml(r.unit || '')}</td><td>${r.is_estimate ? '<span class="badge warn">EST</span>' : '<span class="badge ok">OK</span>'}</td><td>${c.kwh.toFixed(2)}</td><td>${c.loc.toFixed(5)}</td><td>${c.mkt.toFixed(5)}</td></tr>`;
+      }).join('');
       const meters = {};
       act.forEach(r => {
         const key = `${r.site || 'ENT'} / ${r.meter_id || 'MAIN'}`;
@@ -1026,22 +1125,24 @@
     async function submitScope3Queue() {
       const q = STATE.localMeta.queueScope3 || [];
       if (!q.length) { setBanner('Lista Scope 3 je prazna.', 'warn'); return; }
-      let saved = 0; const remaining = [];
+      let saved = 0; const remaining = [], problems = [];
       for (const payload of q) {
         try { await authPost('save_scope3_input', { payload }); saved++; }
-        catch (e) { STATE.data.scope3_inputs.push(Object.assign({ s3_id: 'S3D-' + Date.now().toString().slice(-5) }, payload)); remaining.push(payload); }
+        catch (e) { STATE.data.scope3_inputs.push(Object.assign({ s3_id: 'S3D-' + Date.now().toString().slice(-5) }, payload)); remaining.push(payload); problems.push(`${payload.scope3_cat}: ${e.message}`); }
       }
       STATE.localMeta.queueScope3 = remaining; saveDraftLocal(false); renderScope3Queue();
       if (saved > 0) {
         try { const r = await authPost('calc_scope3', { periodId: document.getElementById('periodInput').value.trim() }); await loadState(); setBanner(`Sačuvano ${saved} Scope 3 stavki. Ukupno: ${Number(r.total_tco2e || 0).toFixed(4)} tCO₂e`, 'ok'); return; }
         catch (e) { setBanner(`Sačuvano ${saved} stavki, ali obračun nije uspio: ${e.message}`, 'warn'); }
+      } else if (problems.length) {
+        updateKpis(); setBanner('Scope 3 u draftu: ' + problems.join('; '), 'warn');
       }
       renderScope3();
     }
     async function saveScope3Input() {
       const payload = readScope3Payload();
       try { const r = await authPost('save_scope3_input', { payload }); setBanner('Scope 3 sačuvan: ' + r.s3_id, 'ok'); await loadState(); }
-      catch (e) { STATE.data.scope3_inputs.push(Object.assign({ s3_id: 'S3D-' + Date.now().toString().slice(-5) }, payload)); saveDraftLocal(false); renderScope3(); setBanner('Scope 3 u draftu: ' + e.message, 'warn'); }
+      catch (e) { STATE.data.scope3_inputs.push(Object.assign({ s3_id: 'S3D-' + Date.now().toString().slice(-5) }, payload)); saveDraftLocal(false); renderScope3(); updateKpis(); setBanner('Scope 3 u draftu: ' + e.message, 'warn'); }
     }
     async function calcScope3() { try { const r = await authPost('calc_scope3', { periodId: document.getElementById('periodInput').value.trim() }); setBanner('Scope 3 obračun: ' + Number(r.total_tco2e || 0).toFixed(4) + ' tCO₂e', 'ok'); await loadState(); } catch (e) { setBanner(e.message, 'err'); } }
     function renderScope3() {
