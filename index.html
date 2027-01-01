@@ -63,12 +63,55 @@
     .badge.err { background: #fee2e2; color: #991b1b; }
     .queue-box { margin-top: 14px; padding: 12px; border: 1px dashed #94a3b8; border-radius: 8px; background: #f8fafc; }
     .queue-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; margin-bottom: 8px; }
-    .checkbox-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 6px; margin: 8px 0; }
-    .checkbox-grid label { flex-direction: row; align-items: center; font-weight: 500; border: 1px solid #e2e8f0; padding: 6px 8px; border-radius: 6px; }
-    .checkbox-grid input { width: auto; }
     pre.preview { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 8px; overflow: auto; font-size: 12px; white-space: pre-wrap; }
     .loading-bar { height: 3px; background: var(--accent); width: 0%; transition: width 0.25s; }
     .loading-bar.active { width: 100%; }
+
+    /* Inline uputstvo unutar poglavlja 2–6 */
+    details.chapter-help {
+      border: 1px solid #7dd3fc;
+      background: #f0f9ff;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 10px 0 14px;
+    }
+    details.chapter-help summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #0c4a6e;
+      font-size: 13.5px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .help-grid {
+      margin-top: 10px;
+      display: grid;
+      gap: 8px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .help-rule {
+      background: #ffffff;
+      border-left: 4px solid #0284c7;
+      padding: 8px 10px;
+      border-radius: 4px;
+    }
+    .help-fields {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .help-fields li { margin-bottom: 4px; }
+    .help-warn {
+      background: #fef3c7;
+      color: #78350f;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+
     .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 40; }
     .drawer-backdrop.open { display: block; }
     .guide-drawer {
@@ -126,12 +169,12 @@
     <div class="guide-head">
       <div>
         <h2>Uputstvo za popunjavanje (GRI v3.8)</h2>
-        <div class="meta">Detaljan vodič po poljima, jedinicama i pravilima</div>
+        <div class="meta">Objašnjenje kao za početnika — po poljima, jedinicama i pravilima</div>
       </div>
       <button class="secondary sm" onclick="toggleGuideDrawer(false)">✕ Zatvori</button>
     </div>
     <div class="guide-controls">
-      <input id="guideSearch" placeholder="Pretraži polje, GRI kod, jedinicu ili grešku..." oninput="renderGuideDrawer()" />
+      <input id="guideSearch" placeholder="Pretraži polje, GRI kod, mjesec/godinu, jedinicu ili grešku..." oninput="renderGuideDrawer()" />
       <div id="guideNav" class="guide-nav"></div>
     </div>
     <div id="guideBody" class="guide-body"></div>
@@ -180,21 +223,21 @@
       </div>
     </section>
 
-    <!-- Sector profile card (inserted dynamically via sektori logic) -->
+    <!-- Sector profile card -->
     <section id="sectorProfileCard" class="card no-print"></section>
 
     <!-- Tabs -->
     <div class="tabs no-print">
-      <button class="tab-btn guide-btn" onclick="toggleGuideDrawer(true)">☰ Uputstvo</button>
-      <button class="tab-btn active" onclick="showTab('tab-entities', this)">1. Entiteti &amp; Konsolidacija</button>
-      <button class="tab-btn" onclick="showTab('tab-scope12', this)">2. Scope 1/2 &amp; Matrica brojila</button>
+      <button class="tab-btn guide-btn" onclick="toggleGuideDrawer(true)">☰ Puno uputstvo</button>
+      <button class="tab-btn active" onclick="showTab('tab-entities', this)">1. Entiteti & Konsolidacija</button>
+      <button class="tab-btn" onclick="showTab('tab-scope12', this)">2. Scope 1/2 & Matrica brojila</button>
       <button class="tab-btn" onclick="showTab('tab-scope3', this)">3. Scope 3 (S3_01–S3_15)</button>
       <button class="tab-btn" onclick="showTab('tab-gri3', this)">4. GRI 3 Materijalnost</button>
       <button class="tab-btn" onclick="showTab('tab-survey', this)">5. Anketa dionika</button>
-      <button class="tab-btn" onclick="showTab('tab-gri2', this)">6. GRI 2 Upravljanje &amp; HR</button>
-      <button class="tab-btn" onclick="showTab('tab-readiness', this)">7. Readiness, 2-4 &amp; Faktori</button>
-      <button class="tab-btn" onclick="showTab('tab-index', this)">8. Content Index &amp; Izvještaj</button>
-      <button class="tab-btn" onclick="showTab('tab-evidence', this)">9. Dokazi &amp; Workflow</button>
+      <button class="tab-btn" onclick="showTab('tab-gri2', this)">6. GRI 2 Upravljanje & HR</button>
+      <button class="tab-btn" onclick="showTab('tab-readiness', this)">7. Readiness, 2-4 & Faktori</button>
+      <button class="tab-btn" onclick="showTab('tab-index', this)">8. Content Index & Izvještaj</button>
+      <button class="tab-btn" onclick="showTab('tab-evidence', this)">9. Dokazi & Workflow</button>
     </div>
 
     <!-- 1. ENTITIES -->
@@ -240,7 +283,8 @@
 
     <!-- 2. SCOPE 1 & 2 + MATRIX -->
     <section id="tab-scope12" class="card panel">
-      <h3>Unos računa / aktivnosti (Scope 1 &amp; 2 / Poljoprivreda / Voda / Otpad) <span class="badge ok">EDITOR / FIN / BZR / ADMIN</span></h3>
+      <h3>Unos računa / aktivnosti (Scope 1 & 2 / Poljoprivreda / Voda / Otpad) <span class="badge ok">EDITOR / FIN / BZR / ADMIN</span></h3>
+      <div id="inline-help-tab2"></div>
       <div class="grid">
         <label>Entitet <input id="aiSite" value="ENT-MAT" /></label>
         <label>Brojilo (meter_id) <input id="aiMeter" value="MAIN" /></label>
@@ -287,12 +331,12 @@
         <button class="primary" onclick="addActivityToQueue()">OK — Dodaj u listu</button>
         <button class="secondary" onclick="saveActivityInput(false)">Sačuvaj samo ovu stavku</button>
         <button class="warn" onclick="saveActivityInput(true)">Zamijeni duplikat / Korekcija</button>
-        <button class="ok" onclick="calcEmissions()">Obračunaj Scope 1 &amp; 2</button>
+        <button class="ok" onclick="calcEmissions()">Obračunaj Scope 1 & 2</button>
       </div>
       <div class="queue-box">
         <div class="queue-head">
           <div>
-            <strong>Lista stavki za slanje (Scope 1 &amp; 2):</strong>
+            <strong>Lista stavki za slanje (Scope 1 & 2):</strong>
             <span class="badge warn" id="aiQueueCount">0 stavki</span>
             <span class="meta" id="aiAddedCats" style="color:#475569;margin-left:6px"></span>
           </div>
@@ -329,13 +373,14 @@
     <!-- 3. SCOPE 3 -->
     <section id="tab-scope3" class="card panel">
       <h3>Scope 3 registar (GRI 102 / 305-3) — metode, faktori i izostavljanja</h3>
+      <div id="inline-help-tab3"></div>
       <div class="grid">
         <label>Entitet <input id="s3Site" value="ENT-MAT" /></label>
         <label>Kategorija
           <select id="s3Cat" onchange="syncScope3Fields()">
             <option value="S3_01">S3_01 Kupljena dobra i usluge</option>
             <option value="S3_02">S3_02 Kapitalna dobra</option>
-            <option value="S3_03">S3_03 Goriva i energija (WTT/T&amp;D)</option>
+            <option value="S3_03">S3_03 Goriva i energija (WTT/T&D)</option>
             <option value="S3_04">S3_04 Uzvodni transport</option>
             <option value="S3_05">S3_05 Otpad u poslovanju</option>
             <option value="S3_06">S3_06 Službena putovanja</option>
@@ -418,6 +463,7 @@
     <!-- 4. GRI 3 MATERIALITY -->
     <section id="tab-gri3" class="card panel">
       <h3>GRI 3 — Matrica materijalnosti</h3>
+      <div id="inline-help-tab4"></div>
       <div class="grid">
         <label>Naziv uticaja <input id="impTitle" /></label>
         <label>Grupa teme <input id="impGroup" value="Okoliš" /></label>
@@ -451,10 +497,11 @@
     <!-- 5. STAKEHOLDER SURVEY -->
     <section id="tab-survey" class="card panel">
       <h3>GRI 3 — Anketa dionika (checkbox biblioteka tema)</h3>
+      <div id="inline-help-tab5"></div>
       <div class="row" style="margin-bottom:10px">
         <button type="button" class="secondary sm" onclick="applySurveyFilter('industry')">Industrija</button>
-        <button type="button" class="secondary sm" onclick="applySurveyFilter('hr')">HR &amp; Ljudi</button>
-        <button type="button" class="secondary sm" onclick="applySurveyFilter('finance')">Finansije &amp; Lanac</button>
+        <button type="button" class="secondary sm" onclick="applySurveyFilter('hr')">HR & Ljudi</button>
+        <button type="button" class="secondary sm" onclick="applySurveyFilter('finance')">Finansije & Lanac</button>
         <button type="button" class="secondary sm" onclick="toggleAllSurveyTopics(true)">Označi sve</button>
         <button type="button" class="secondary sm" onclick="toggleAllSurveyTopics(false)">Poništi sve</button>
         <span class="badge warn" id="srvSelectedCount">Izabrano: 17 tema</span>
@@ -491,6 +538,7 @@
     <!-- 6. GRI 2 -->
     <section id="tab-gri2" class="card panel">
       <h3>GRI 2 — Upravljanje, politike, lanac vrijednosti i HR</h3>
+      <div id="inline-help-tab6"></div>
       <div class="grid">
         <label>Pravni naziv (2-1) <input id="g2Name" /></label>
         <label>Sjedište / zemlje (2-1) <input id="g2Hq" /></label>
@@ -526,7 +574,7 @@
 
     <!-- 8. CONTENT INDEX & REPORT -->
     <section id="tab-index" class="card panel">
-      <h3>GRI Content Index &amp; Izvještajni nacrt (Statement of use)</h3>
+      <h3>GRI Content Index & Izvještajni nacrt (Statement of use)</h3>
       <div class="row">
         <button class="secondary" onclick="exportContentIndexCsv()">Izvezi Content Index CSV</button>
         <button class="primary" onclick="buildReportDraft()">Generiši Markdown/HTML nacrt</button>
@@ -546,7 +594,7 @@
 
     <!-- 9. EVIDENCE & WORKFLOW -->
     <section id="tab-evidence" class="card panel">
-      <h3>Dokazi (Drive) &amp; Workflow</h3>
+      <h3>Dokazi (Drive) & Workflow</h3>
       <div class="grid">
         <label>GRI kod <input id="evGri" value="GRI 302/305" /></label>
         <label>Naziv dokaza <input id="evTitle" /></label>
@@ -569,47 +617,12 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyT4vwlF7GtJ7clvcMAPvK0c0N-SO5mxY5hZTObdGkWUFpuIKpgTsalTOKZ9osaWLMTiw/exec';
-      
-      // 'https://script.google.com/macros/s/AKfycbw-oXH_zit4aDa70pqN7REHGqWei8Bw0q_FmpNbQW4mnw8kI4gZisMvAfPRoSGpJ1SBXw/exec';
 
     const SURVEY_GROUPS = [
-      {
-        group: 'OKOLIŠ',
-        topics: [
-          'Energija i goriva (GRI 103)',
-          'Emisije Scope 1–3 (GRI 102)',
-          'Otpad (GRI 306)',
-          'Voda (GRI 303)',
-          'Biodiverzitet (GRI 101)'
-        ]
-      },
-      {
-        group: 'LJUDI & HR',
-        topics: [
-          'Zapošljavanje (GRI 401)',
-          'Sigurnost i zdravlje (GRI 403)',
-          'Obuke (GRI 404)',
-          'Raznolikost (GRI 405)',
-          'Ljudska prava (GRI 406)'
-        ]
-      },
-      {
-        group: 'UPRAVLJANJE',
-        topics: [
-          'Korupcija (GRI 205)',
-          'Porezna transparentnost (GRI 207)',
-          'Antikonkurentnost (GRI 206)'
-        ]
-      },
-      {
-        group: 'FINANSIJE & LANAC',
-        topics: [
-          'Ekonomska vrijednost (GRI 201)',
-          'Lokalni dobavljači (GRI 204)',
-          'Dobavljači okoliš (GRI 308)',
-          'Dobavljači društvo (GRI 414)'
-        ]
-      }
+      { group: 'OKOLIŠ', topics: ['Energija i goriva (GRI 103)', 'Emisije Scope 1–3 (GRI 102)', 'Otpad (GRI 306)', 'Voda (GRI 303)', 'Biodiverzitet (GRI 101)'] },
+      { group: 'LJUDI & HR', topics: ['Zapošljavanje (GRI 401)', 'Sigurnost i zdravlje (GRI 403)', 'Obuke (GRI 404)', 'Raznolikost (GRI 405)', 'Ljudska prava (GRI 406)'] },
+      { group: 'UPRAVLJANJE', topics: ['Korupcija (GRI 205)', 'Porezna transparentnost (GRI 207)', 'Antikonkurentnost (GRI 206)'] },
+      { group: 'FINANSIJE & LANAC', topics: ['Ekonomska vrijednost (GRI 201)', 'Lokalni dobavljači (GRI 204)', 'Dobavljači okoliš (GRI 308)', 'Dobavljači društvo (GRI 414)'] }
     ];
 
     let CUSTOM_SURVEY_TOPICS = [];
@@ -621,7 +634,9 @@
       ['GRI 3-3', 'Upravljanje temama'], ['GRI 103', 'Energija (bivši GRI 302)'], ['GRI 102', 'Emisije (bivši GRI 305)'],
       ['GRI 303', 'Voda'], ['GRI 306', 'Otpad'], ['GRI 403', 'BZR']
     ];
+
     const SCOPE2_CATS = new Set(['elektricna_energija', 'daljinsko_grijanje']);
+
     const AI_CATEGORY_SPECS = {
       elektricna_energija: { unit: 'kWh', unitHint: 'kWh (ili zbir VT+NT)', qtyLbl: 'Ukupno kWh (ako nema VT/NT)', vtLbl: 'VT količina (kWh)', ntLbl: 'NT količina (kWh)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Račun za struju bez PDV-a' },
       daljinsko_grijanje: { unit: 'kWh', unitHint: 'kWh ili MWh', qtyLbl: 'Količina energije', vtLbl: 'VT (opciono)', ntLbl: 'NT (opciono)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Račun za grijanje bez PDV-a' },
@@ -643,6 +658,7 @@
       otpad_reciklabilni: { unit: 't', unitHint: 'tone (t) (306-4)', qtyLbl: 'Količina reciklabilnog (t)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Prihod/trošak (KM)', kmHint: 'Opciono' },
       otpad_opasni: { unit: 't', unitHint: 'tone (t) (306-5)', qtyLbl: 'Količina opasnog otpada (t)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Trošak zbrinjavanja (KM)', kmHint: 'Opciono' }
     };
+
     const S3_CAT_UNITS = {
       S3_01: 't', S3_02: 't', S3_03: 'kWh', S3_04: 't·km', S3_05: 't',
       S3_06: 'km', S3_07: 'km', S3_08: 'm2', S3_09: 't·km', S3_10: 't',
@@ -658,29 +674,108 @@
             R='Raznolikost (GRI 405)', Ko='Korupcija (GRI 205)', D='Lokalni dobavljači (GRI 204)', Ek='Ekonomska vrijednost (GRI 201)';
       return {
         general: { naziv:'Opšte', std:'Provjerite da li za firmu postoji GRI sektorski standard.', cats:[...gorivo,...resursi], s3:[1,3,5,6,7], teme:[E,K,O,Zap,Z,Ko,Ek], polja:[], inten:['actRevKm'] },
-        agriculture: { naziv:'Poljoprivreda', std:'Primjenjuje se sektorski standard GRI 13 (poljoprivreda, akvakultura, ribarstvo).', cats:[...gorivo,...farma,...resursi], s3:[1,3,4,5,9],
-          teme:[E,K,V,B,O,Z,D,'Zdravlje tla (GRI 13)','Pesticidi (GRI 13)','Dobrobit životinja (GRI 13)','Sigurnost hrane (GRI 13)'],
-          polja:[['farm_crops','Glavne kulture','text'],['farm_livestock','Broj grla stoke','number'],['farm_pesticides_kg','Utrošeni pesticidi (kg)','number'],['farm_irrigated_ha','Navodnjavana površina (ha)','number']], inten:['actProdT','actLandHa','actRevKm'] },
-        food: { naziv:'Prehrambena', std:'Prerada hrane trenutno nema poseban sektorski standard. Ako firma ima i vlastitu primarnu proizvodnju, provjerite GRI 13.', cats:[...gorivo,...resursi], s3:[1,3,4,5,9,12],
-          teme:[E,K,V,O,Z,D,'Sigurnost hrane','Ambalaža','Bacanje hrane'],
-          polja:[['food_loss_t','Gubitak i bacanje hrane (t)','number'],['food_packaging_t','Ambalaža (t)','number'],['food_safety_incidents','Incidenti sigurnosti hrane','number']], inten:['actProdT','actRevKm'] },
-        manufacturing: { naziv:'Proizvodna', std:'Sektorski standard zavisi od vrste proizvodnje; provjerite listu GRI sektorskih standarda.', cats:[...gorivo,...resursi], s3:[1,2,3,4,5,9,11,12],
-          teme:[E,K,V,O,Z,Ob,'Materijali (GRI 301)'],
-          polja:[['mfg_materials_t','Utrošene sirovine (t)','number'],['mfg_recycled_pct','Udio recikliranih sirovina (%)','number'],['ohs_hours','Odrađeni sati','number'],['ohs_injuries','Povrede na radu','number']], inten:['actProdT','actRevKm'] },
-        services: { naziv:'Usluge', std:'Za većinu uslužnih djelatnosti nema sektorskog standarda.', cats:['elektricna_energija','daljinsko_grijanje','dizel','benzin','prirodni_gas','rashladni_fluidi','voda_gradska','otpad_komunalni','otpad_reciklabilni'], s3:[1,2,6,7],
-          teme:[E,K,Zap,Ob,R,Ko,'Zaštita podataka korisnika (GRI 418)'],
-          polja:[['hr_employees','Broj zaposlenih','number'],['hr_women','Od toga žena','number'],['hr_training_hours','Ukupno sati obuke','number'],['privacy_complaints','Pritužbe na privatnost','number']], inten:['actRevKm'] }
+        agriculture: { naziv:'Poljoprivreda', std:'Primjenjuje se sektorski standard GRI 13 (poljoprivreda, akvakultura, ribarstvo).', cats:[...gorivo,...farma,...resursi], s3:[1,3,4,5,9], teme:[E,K,V,B,O,Z,D,'Zdravlje tla (GRI 13)','Pesticidi (GRI 13)','Dobrobit životinja (GRI 13)','Sigurnost hrane (GRI 13)'], polja:[['farm_crops','Glavne kulture','text'],['farm_livestock','Broj grla stoke','number'],['farm_pesticides_kg','Utrošeni pesticidi (kg)','number'],['farm_irrigated_ha','Navodnjavana površina (ha)','number']], inten:['actProdT','actLandHa','actRevKm'] },
+        food: { naziv:'Prehrambena', std:'Prerada hrane trenutno nema poseban sektorski standard. Ako firma ima i vlastitu primarnu proizvodnju, provjerite GRI 13.', cats:[...gorivo,...resursi], s3:[1,3,4,5,9,12], teme:[E,K,V,O,Z,D,'Sigurnost hrane','Ambalaža','Bacanje hrane'], polja:[['food_loss_t','Gubitak i bacanje hrane (t)','number'],['food_packaging_t','Ambalaža (t)','number'],['food_safety_incidents','Incidenti sigurnosti hrane','number']], inten:['actProdT','actRevKm'] },
+        manufacturing: { naziv:'Proizvodna', std:'Sektorski standard zavisi od vrste proizvodnje; provjerite listu GRI sektorskih standarda.', cats:[...gorivo,...resursi], s3:[1,2,3,4,5,9,11,12], teme:[E,K,V,O,Z,Ob,'Materijali (GRI 301)'], polja:[['mfg_materials_t','Utrošene sirovine (t)','number'],['mfg_recycled_pct','Udio recikliranih sirovina (%)','number'],['ohs_hours','Odrađeni sati','number'],['ohs_injuries','Povrede na radu','number']], inten:['actProdT','actRevKm'] },
+        services: { naziv:'Usluge', std:'Za većinu uslužnih djelatnosti nema sektorskog standarda.', cats:['elektricna_energija','daljinsko_grijanje','dizel','benzin','prirodni_gas','rashladni_fluidi','voda_gradska','otpad_komunalni','otpad_reciklabilni'], s3:[1,2,6,7], teme:[E,K,Zap,Ob,R,Ko,'Zaštita podataka korisnika (GRI 418)'], polja:[['hr_employees','Broj zaposlenih','number'],['hr_women','Od toga žena','number'],['hr_training_hours','Ukupno sati obuke','number'],['privacy_complaints','Pritužbe na privatnost','number']], inten:['actRevKm'] }
       };
     })();
 
     const ALL_AI_CAT_OPTIONS = [...document.getElementById('aiCategory').options].map(o => [o.value, o.text]);
     const ALL_S3_CAT_OPTIONS = [...document.getElementById('s3Cat').options].map(o => [o.value, o.text]);
 
+    // Detaljno uputstvo "kao za početnika" za tabove 2–6
+    const CHAPTER_HELP = {
+      tab2: {
+        targetId: 'inline-help-tab2',
+        summary: 'Uputstvo kao za početnika: Mjesečni vs. godišnji računi, brojila i šta se bira (jedno ili više)',
+        rule: 'U padajućem meniju Kategorija uvijek biraš SAMO JEDNU stvar. Ako imaš 12 mjesečnih računa za struju, unosiš 12 posebnih redova (jedan po mjesecu), NE sabiraš ih ručno u jedan red — osim ako ti je dobavljač izdao baš jedan godišnji račun.',
+        fields: [
+          ['Entitet i Brojilo', 'Koja firma/lokacija i koje brojilo je na računu (npr. ENT-MAT, MAIN). Ako je jedno brojilo, ostavi MAIN.'],
+          ['Kategorija (SAMO JEDNA)', 'Struja = Scope 2; dizel/benzin/plin/đubriva = Scope 1; voda i otpad su posebne evidencije.'],
+          ['Period od – do (MJESEC ILI GODINA)', 'Upiši tačan datum sa računa: za mjesečni račun npr. 2026-01-01 do 2026-01-31; za godišnji 2026-01-01 do 2026-12-31. Isti period + isto brojilo + ista kategorija = duplikat.'],
+          ['VT / NT / Količina', 'Za struju upiši VT i NT (ili ukupno kWh). Za gorivo upiši litre sa računa.'],
+          ['Iznos bez PDV-a', 'Upiši iznos bez PDV-a (KM) radi provjere realnosti.'],
+          ['Akontacija (DA/NE)', 'DA samo ako je račun procjena/akontacija (označava se EST). NE za konačni račun (OK).'],
+          ['Dokaz ID / Upload', 'Klikni „+ Upload dokaz” i priloži PDF/sliku računa.']
+        ],
+        pitfall: 'Za više računa koristi „OK — Dodaj u listu”, pa na kraju „Sačuvaj sve i obračunaj”. Nikad ne miješaj dva različita mjeseca u jedan red ako imaš zasebne račune.'
+      },
+      tab3: {
+        targetId: 'inline-help-tab3',
+        summary: 'Uputstvo kao za početnika: Scope 3 (S3_01–S3_15) — metode, godišnji zbir i izostavljanje',
+        rule: 'Za svaku stavku biraš SAMO JEDNU kategoriju (S3_01–S3_15) i SAMO JEDNU metodu. Ovdje se u pravilu unosi zbir za cijeli izvještajni period (godinu) po kategoriji/dobavljaču, osim ako vodiš posebne stavke.',
+        fields: [
+          ['Kategorija (SAMO JEDNA)', 'Najčešće: S3_01 (kupljena roba/usluge), S3_04 (prevoz do tebe), S3_05 (otpad), S3_06 (službena putovanja).'],
+          ['Metoda (SAMO JEDNA)', 'activity = kad znaš kg/L/km; spend = kad znaš samo KM bez PDV-a; average-data = kad koristiš prosjek.'],
+          ['Količina i Jedinica', 'Za activity/average-data upiši količinu. Za spend jedinica automatski ide na KM, a iznos ide u polje KM.'],
+          ['Faktor', 'Ako ne znaš tačan faktor, ostavi prazno (auto). Unosiš samo provjeren faktor u kgCO₂e po jedinici.'],
+          ['Izostavljanje', 'Biraj SAMO JEDAN razlog ako tu kategoriju uopšte ne računaš (npr. Nedostupnost podataka).']
+        ],
+        pitfall: 'Ne upisuj isti račun i u Scope 1/2 i u Scope 3 (dvostruko brojanje).'
+      },
+      tab4: {
+        targetId: 'inline-help-tab4',
+        summary: 'Uputstvo kao za početnika: GRI 3 Materijalnost — jedan red = jedan uticaj',
+        rule: 'Za svaki uticaj unosiš POSEBAN red. Smjer (Negativan/Pozitivan) i Tip (Stvaran/Potencijalan) biraš po JEDNO.',
+        fields: [
+          ['Naziv uticaja i Grupa', 'Kratko opiši šta se dešava (npr. „Zagađenje tla gorivom”).'],
+          ['Tip (Stvaran vs Potencijalan)', 'Stvaran = već se desio (OBAVEZNO obrazloženje i Dokaz ID). Potencijalan = može se desiti.'],
+          ['Ocjene 1–5', 'Obim, Doseg, Nepopravljivost i Vjerovatnoća. Prag materijalnosti (npr. 9) određuje da li tema prelazi prag.'],
+          ['Override razlog', 'Popunjavaš samo ako tema nije prešla prag, a uprava je ipak želi uvrstiti.']
+        ],
+        pitfall: 'Prvo uploaduj dokaz (tab 9 ili brzi upload), pa tek onda unesi EV-... ID.'
+      },
+      tab5: {
+        targetId: 'inline-help-tab5',
+        summary: 'Uputstvo kao za početnika: Anketa dionika — kada smiješ VIŠE izbora',
+        rule: 'U ček-boksovima tema MOŽEŠ označiti VIŠE tema (obično 5–15 najvažnijih). U samoj anketi ispitanik ocjenjuje svaku temu ocjenom 1–5.',
+        fields: [
+          ['Naziv i Ključ ankete', 'Jasno ime i jedinstven ključ (npr. SRV-2026). Ako mijenjaš pitanja nakon slanja, napravi novi ključ.'],
+          ['Teme (checkboxovi)', 'VIŠE izbora je dozvoljeno. Možeš koristiti i „+ Dodaj” za svoju temu.'],
+          ['Link i Rezultati', 'Prvo sačuvaj i generiši link, a kad stignu odgovori klikni „Učitaj rezultate ankete”.']
+        ],
+        pitfall: 'Ne zaboravi kliknuti „Poveži rezultate kao signal za GRI 3” nakon učitavanja rezultata.'
+      },
+      tab6: {
+        targetId: 'inline-help-tab6',
+        summary: 'Uputstvo kao za početnika: GRI 2 Upravljanje & HR — šta upisivati i kada nema podataka',
+        rule: 'Svako polje popunjavaš prema stvarnom stanju firme za izvještajni period (godinu). Ne nagađaj brojeve.',
+        fields: [
+          ['Pravni naziv i Sjedište (2-1)', 'Zvanični podaci iz registra i države poslovanja.'],
+          ['Assurance (2-5) i Lanac (2-6)', 'Da li postoji eksterna provjera i ukratko opis glavnih dobavljača/kupaca.'],
+          ['HR (2-7, 2-8, 2-30)', 'Broj zaposlenih, ugovori, kolektivni ugovori — uskladi sa kadrovskom službom.'],
+          ['Uprava, Naknade, Politike, Angažman', 'Ko nadzire ESG, ko ima pristup osjetljivim podacima (RBAC), pritužbe i komunikacija sa dionicima.']
+        ],
+        pitfall: 'Ako ti snimanje javi grešku prava, provjeri svoju ulogu/odjel u RBAC-u.'
+      }
+    };
+
+    function renderInlineChapterHelps() {
+      Object.values(CHAPTER_HELP).forEach(cfg => {
+        const el = document.getElementById(cfg.targetId);
+        if (!el) return;
+        el.innerHTML = `
+          <details class="chapter-help no-print">
+            <summary>
+              <span>${escapeHtml(cfg.summary)}</span>
+              <button type="button" class="secondary sm" onclick="event.preventDefault();event.stopPropagation();toggleGuideDrawer(true)">Puni vodič</button>
+            </summary>
+            <div class="help-grid">
+              <div class="help-rule"><strong>Zlatno pravilo:</strong> ${escapeHtml(cfg.rule)}</div>
+              <ul class="help-fields">
+                ${cfg.fields.map(([k, v]) => `<li><strong>${escapeHtml(k)}:</strong> ${escapeHtml(v)}</li>`).join('')}
+              </ul>
+              <div class="help-warn"><strong>Napomena:</strong> ${escapeHtml(cfg.pitfall)}</div>
+            </div>
+          </details>
+        `;
+      });
+    }
+
     function syncAiCategoryFields() {
       const cat = document.getElementById('aiCategory').value;
-      const spec = AI_CATEGORY_SPECS[cat] || {
-        unit: 'kWh', unitHint: '', qtyLbl: 'Količina (qty)', vtLbl: 'VT količina', ntLbl: 'NT količina', kmLbl: 'Iznos bez PDV (KM)', kmHint: ''
-      };
+      const spec = AI_CATEGORY_SPECS[cat] || { unit: 'kWh', unitHint: '', qtyLbl: 'Količina (qty)', vtLbl: 'VT količina', ntLbl: 'NT količina', kmLbl: 'Iznos bez PDV (KM)', kmHint: '' };
       document.getElementById('aiUnit').value = spec.unit;
       document.getElementById('aiUnitHint').textContent = spec.unitHint ? `Preporučeno: ${spec.unitHint}` : '';
       document.getElementById('aiQtyLbl').textContent = spec.qtyLbl;
@@ -771,35 +866,12 @@
     }
 
     const GUIDE_SECTIONS = [
-      {
-        id: 'header-auth', tabId: null, title: '0. Zaglavlje, OTP prijava i intenziteti',
-        summary: 'Podešavanje perioda, sektora, autentifikacije i godišnjih normalizacijskih pokazatelja.',
-        fields: [
-          ['Period ID', 'Šifra izvještajnog perioda (npr. PER-2026).'],
-          ['Sektor / Industrija', 'Utječe na prikazane kategorije, Scope 3 prioritete, dodatna polja i nacrt izvještaja.'],
-          ['Godišnji proizvod / Površina / Prihod', 'Koristi se za automatski obračun intenziteta.']
-        ],
-        note: 'Bez OTP prijave podaci ostaju samo u lokalnom draftu.'
-      },
-      {
-        id: 'tab-scope12', tabId: 'tab-scope12', title: '2. Scope 1/2 & Matrica brojila',
-        summary: 'Promjena kategorije automatski podešava jedinicu i labele.',
-        fields: [
-          ['Dokaz ID + Upload dokaz', 'Klikni „+ Upload dokaz“ direktno uz polje da priložiš račun i automatski dobiješ EV-... ID.'],
-          ['Kategorija', 'Postavlja preporučenu jedinicu (kWh, L, t, m³, grla, ha).']
-        ],
-        note: 'Za više stavki koristi „OK — Dodaj u listu“, pa „Sačuvaj sve i obračunaj“.'
-      },
-      {
-        id: 'tab-scope3', tabId: 'tab-scope3', title: '3. Scope 3 (S3_01–S3_15)',
-        summary: 'Promjena kategorije i metode mijenja jedinicu i faktor.',
-        fields: [
-          ['Metoda izračuna', 'activity (fizička količina), spend (KM bez PDV-a), average-data (prosjek).'],
-          ['Faktor', 'Uvijek kgCO₂e po odabranoj jedinici (npr. kgCO₂e/t ili kgCO₂e/KM).'],
-          ['Dokaz ID + Upload dokaz', 'Direktan upload dokaza bez napuštanja Scope 3 taba.']
-        ],
-        note: 'Kod izostavljanja kategorije obavezno izaberi razlog.'
-      }
+      { id: 'header-auth', tabId: null, title: '0. Zaglavlje, OTP i intenziteti', summary: 'Period, sektor, prijava i godišnji pokazatelji.', fields: [['Period ID', 'Šifra perioda (npr. PER-2026).'], ['Sektor', 'Mijenja ponuđene kategorije i teme.']], note: 'Bez OTP-a ostaje samo lokalni draft.' },
+      { id: 'tab-scope12', tabId: 'tab-scope12', title: '2. Scope 1/2 (mjesečno vs godišnje)', summary: 'Svaki račun unosiš posebno sa svojim datumima.', fields: [['Period od – do', 'Za mjesečni račun npr. 01.01.–31.01.; za godišnji 01.01.–31.12.'], ['Kategorija', 'Uvijek SAMO JEDNA kategorija po redu.']], note: 'Koristi listu za slanje pa „Sačuvaj sve i obračunaj”.' },
+      { id: 'tab-scope3', tabId: 'tab-scope3', title: '3. Scope 3 (S3_01–S3_15)', summary: 'Godišnji zbir po kategoriji i metodi.', fields: [['Metoda', 'activity (količina), spend (KM), average-data (prosjek).'], ['Izostavljanje', 'SAMO JEDAN razlog ako ne računaš.']], note: 'Ne sabiraj isti račun u Scope 1/2 i Scope 3.' },
+      { id: 'tab-gri3', tabId: 'tab-gri3', title: '4. GRI 3 Materijalnost', summary: 'Jedan red = jedan uticaj.', fields: [['Stvaran uticaj', 'Obavezni obrazloženje i Dokaz ID.']], note: 'Prvo uploaduj dokaz.' },
+      { id: 'tab-survey', tabId: 'tab-survey', title: '5. Anketa dionika', summary: 'Možeš označiti VIŠE tema.', fields: [['Checkboxovi', 'Više izbora dozvoljeno.']], note: 'Nakon učitavanja poveži signal sa GRI 3.' },
+      { id: 'tab-gri2', tabId: 'tab-gri2', title: '6. GRI 2 Upravljanje & HR', summary: 'Zvanični podaci organizacije.', fields: [['HR i Uprava', 'Uskladi sa kadrovskom i upravom.']], note: 'Ne nagađaj brojeve.' }
     ];
     let activeGuideSection = 'all';
 
@@ -857,9 +929,7 @@
 
     function escapeHtml(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
     function draftKey() { return 'gri_v38_draft_' + (document.getElementById('periodInput').value.trim() || 'PER-2026'); }
-    function saveDraftLocal(showMsg = false) {
-      try { localStorage.setItem(draftKey(), JSON.stringify({ state: STATE, savedAt: new Date().toISOString() })); if (showMsg) setBanner('Lokalni draft sačuvan.', 'ok'); } catch (_) {}
-    }
+    function saveDraftLocal(showMsg = false) { try { localStorage.setItem(draftKey(), JSON.stringify({ state: STATE, savedAt: new Date().toISOString() })); if (showMsg) setBanner('Lokalni draft sačuvan.', 'ok'); } catch (_) {} }
     function loadDraftLocal() {
       try {
         const raw = localStorage.getItem(draftKey());
@@ -913,8 +983,7 @@
         STATE.localMeta.materialApproval = r.material_approval ? { actor: r.material_approval.approved_by, date: r.material_approval.approved_at } : null;
         STATE.localMeta.frozenFactors = r.frozen_factors || null;
         document.getElementById('frozenFactorsView').textContent = r.frozen_factors ? JSON.stringify(r.frozen_factors, null, 2) : 'Nije zamrznuto.';
-        populateGri2Fields();
-        saveDraftLocal(false); renderAll(); setBanner('Stanje učitano sa servera za ' + periodId, 'ok');
+        populateGri2Fields(); saveDraftLocal(false); renderAll(); setBanner('Stanje učitano sa servera za ' + periodId, 'ok');
       } catch (e) { loadDraftLocal(); setBanner('Backend greška/odjava: ' + e.message + ' (prikazan lokalni draft)', 'warn'); }
     }
 
@@ -933,9 +1002,7 @@
       if (findDisc('stakeholder_engagement')) document.getElementById('g2Eng').value = findDisc('stakeholder_engagement');
     }
 
-    function findDisclosure(key) {
-      return (STATE.data.gri_disclosures || []).find(d => d.field_key === key);
-    }
+    function findDisclosure(key) { return (STATE.data.gri_disclosures || []).find(d => d.field_key === key); }
 
     async function saveSectorDisclosure(field_key, value, isNumber = false) {
       const p = { period_id: document.getElementById('periodInput').value.trim(), gri_code: 'GRI 2-6', field_key, reason: 'Profil djelatnosti' };
@@ -1006,6 +1073,7 @@
     }
 
     function renderAll() {
+      renderInlineChapterHelps();
       renderSession(); renderEntities(); renderActivityQueue(); renderActivityAndMatrix();
       renderScope3Queue(); renderScope3(); renderImpacts(); renderEvidence(); renderReadiness(); renderContentIndexAndSou(); updateKpis();
       const savedSector = findDisclosure('sector_profile')?.value_text || STATE.localMeta.sector || 'general';
@@ -1014,22 +1082,13 @@
     }
 
     function getRowCalc(row) {
-      const kwh = Number(row.calc_kwh);
-      const loc = Number(row.calc_tco2e_loc);
-      const mkt = Number(row.calc_tco2e_mkt);
-      return {
-        kwh: Number.isNaN(kwh) ? 0 : kwh,
-        loc: Number.isNaN(loc) ? 0 : loc,
-        mkt: Number.isNaN(mkt) ? 0 : mkt
-      };
+      const kwh = Number(row.calc_kwh), loc = Number(row.calc_tco2e_loc), mkt = Number(row.calc_tco2e_mkt);
+      return { kwh: Number.isNaN(kwh) ? 0 : kwh, loc: Number.isNaN(loc) ? 0 : loc, mkt: Number.isNaN(mkt) ? 0 : mkt };
     }
 
     function getTotalsFromState() {
-      const d = STATE.data || {};
-      const disc = d.gri_disclosures || [];
-      const act = d.activity_inputs || [];
-      const s3 = d.scope3_inputs || [];
-      const findDisc = (keys) => {
+      const d = STATE.data || {}, disc = d.gri_disclosures || [], act = d.activity_inputs || [], s3 = d.scope3_inputs || [];
+      const findDisc = keys => {
         for (const k of keys) {
           const hit = disc.find(x => String(x.field_key || '').toLowerCase() === k.toLowerCase());
           if (hit && hit.value_num !== '' && hit.value_num !== null && hit.value_num !== undefined) {
@@ -1043,12 +1102,8 @@
       for (const r of act) {
         const c = getRowCalc(r);
         actKwh += c.kwh;
-        if (SCOPE2_CATS.has(String(r.category || '').toLowerCase())) {
-          actS2Loc += c.loc;
-          actS2Mkt += c.mkt;
-        } else {
-          actS1 += c.loc;
-        }
+        if (SCOPE2_CATS.has(String(r.category || '').toLowerCase())) { actS2Loc += c.loc; actS2Mkt += c.mkt; }
+        else actS1 += c.loc;
       }
       const actS3 = s3.reduce((a, r) => a + (Number(r.calc_tco2e_s3) || 0), 0);
       const dKwh = findDisc(['total_kwh', 'energy_kwh', 'gri_302_kwh']);
@@ -1104,11 +1159,7 @@
       document.getElementById('tblEntities').innerHTML = ents.map(e => {
         const mult = mode === 'consolidated' ? (e.method === 'Puna konsolidacija' ? 1 : Number(e.share_pct ?? 100) / 100) : 1;
         const rowsSite = act.filter(a => String(a.site) === String(e.entity_id));
-        const sums = rowsSite.reduce((acc, r) => {
-          const c = getRowCalc(r);
-          acc.kwh += c.kwh; acc.loc += c.loc; acc.mkt += c.mkt;
-          return acc;
-        }, { kwh: 0, loc: 0, mkt: 0 });
+        const sums = rowsSite.reduce((acc, r) => { const c = getRowCalc(r); acc.kwh += c.kwh; acc.loc += c.loc; acc.mkt += c.mkt; return acc; }, { kwh: 0, loc: 0, mkt: 0 });
         return `<tr><td>${escapeHtml(e.entity_id)}</td><td>${escapeHtml(e.name || '')}</td><td>${escapeHtml(e.location || '')}</td><td>${escapeHtml(e.share_pct ?? 100)}%</td><td>${escapeHtml(e.method || '')}</td><td>${(sums.kwh * mult).toFixed(1)}</td><td>${(sums.loc * mult).toFixed(3)}</td><td>${(sums.mkt * mult).toFixed(3)}</td><td>${e.private_only ? '<span class="badge warn">PRIVATE</span>' : '<span class="badge ok">PUBLIC</span>'}</td></tr>`;
       }).join('');
     }
@@ -1136,7 +1187,7 @@
       document.getElementById('aiQueueCount').textContent = `${q.length} ${q.length === 1 ? 'stavka' : 'stavki'}`;
       const cats = [...new Set(q.map(x => x.category))];
       document.getElementById('aiAddedCats').textContent = cats.length ? 'Dodato: ✓ ' + cats.join(', ✓ ') : '';
-      document.getElementById('tblAiQueue').innerHTML = q.map((r, i) => `<tr><td>${i + 1}</td><td>${escapeHtml(r.site)}</td><td>${escapeHtml(r.meter_id)}</td><td>${escapeHtml(r.category)}</td><td>${escapeHtml(r.period_from || '')}..${escapeHtml(r.period_to || '')}</td><td>${escapeHtml(r.qty || 0)} ${escapeHtml(r.unit || '')}</td><td>${escapeHtml(r.amount_km_no_vat || '')}</td><td>${escapeHtml(r.evidence_id || '')}</td><td>${r.is_estimate ? '<span class="badge warn">EST</span>' : '<span class="badge ok">OK</span>'}</td><td><button class="err sm" onclick="removeActivityQueueItem(${i})">Ukloni</button></td></tr>`).join('');
+      document.getElementById('tblAiQueue').innerHTML = q.map((r, i) => `<tr><td>${i+1}</td><td>${escapeHtml(r.site)}</td><td>${escapeHtml(r.meter_id)}</td><td>${escapeHtml(r.category)}</td><td>${escapeHtml(r.period_from||'')}..${escapeHtml(r.period_to||'')}</td><td>${escapeHtml(r.qty || 0)} ${escapeHtml(r.unit||'')}</td><td>${escapeHtml(r.amount_km_no_vat || '')}</td><td>${escapeHtml(r.evidence_id||'')}</td><td>${r.is_estimate ? '<span class="badge warn">EST</span>' : '<span class="badge ok">OK</span>'}</td><td><button class="err sm" onclick="removeActivityQueueItem(${i})">Ukloni</button></td></tr>`).join('');
     }
     async function submitActivityQueue() {
       const q = STATE.localMeta.queueScope12 || [];
@@ -1153,13 +1204,10 @@
       try {
         if (saved > 0) {
           const cr = await authPost('calc_emissions', { periodId: document.getElementById('periodInput').value.trim() });
-          await loadState();
-          renderCalcWarnings(cr.warnings || []);
+          await loadState(); renderCalcWarnings(cr.warnings || []);
         }
         setBanner(`Sačuvano: ${saved}.` + (problems.length ? ' Nije sačuvano: ' + problems.join('; ') : ' Obračun je završen.'), problems.length ? 'warn' : 'ok');
-      } catch (e) {
-        setBanner(`Sačuvano: ${saved}, ali obračun nije uspio: ${e.message}`, 'warn');
-      }
+      } catch (e) { setBanner(`Sačuvano: ${saved}, ali obračun nije uspio: ${e.message}`, 'warn'); }
     }
     async function saveActivityInput(allowCorrection) {
       const payload = readActivityPayload(allowCorrection);
@@ -1169,19 +1217,14 @@
         setBanner('Sačuvano: ' + r.input_id, 'ok'); await loadState();
       } catch (e) {
         STATE.data.activity_inputs.push(Object.assign({ input_id: 'DRAFT-' + Date.now().toString().slice(-5), calc_kwh: 0, calc_tco2e_loc: 0, calc_tco2e_mkt: 0 }, payload));
-        saveDraftLocal(false); renderActivityAndMatrix(); updateKpis();
-        setBanner('Sačuvano u draftu (bez server obračuna): ' + e.message, 'warn');
+        saveDraftLocal(false); renderActivityAndMatrix(); updateKpis(); setBanner('Sačuvano u draftu (bez server obračuna): ' + e.message, 'warn');
       }
     }
-    function renderCalcWarnings(warnings) {
-      const el = document.getElementById('calcWarn');
-      if (el) el.innerHTML = (warnings || []).map(w => `<div class="banner warn">${escapeHtml(w)}</div>`).join('');
-    }
+    function renderCalcWarnings(warnings) { const el = document.getElementById('calcWarn'); if (el) el.innerHTML = (warnings || []).map(w => `<div class="banner warn">${escapeHtml(w)}</div>`).join(''); }
     async function calcEmissions() {
       try {
         const r = await authPost('calc_emissions', { periodId: document.getElementById('periodInput').value.trim() });
-        await loadState();
-        renderCalcWarnings(r.warnings || []);
+        await loadState(); renderCalcWarnings(r.warnings || []);
         setBanner('Obračun Scope 1 & 2 završen.' + ((r.warnings && r.warnings.length) ? ` (${r.warnings.length} upozorenja)` : ''), (r.warnings && r.warnings.length) ? 'warn' : 'ok');
       } catch (e) { setBanner(e.message, 'err'); }
     }
@@ -1189,7 +1232,7 @@
       const act = STATE.data.activity_inputs || [];
       document.getElementById('tblActivity').innerHTML = act.map(r => {
         const c = getRowCalc(r);
-        return `<tr><td>${escapeHtml(r.input_id || '')}</td><td>${escapeHtml(r.site || '')}</td><td>${escapeHtml(r.meter_id || '')}</td><td>${escapeHtml(r.category || '')}</td><td>${escapeHtml(r.period_from || '')}..${escapeHtml(r.period_to || '')}</td><td>${escapeHtml(r.qty ?? '')} ${escapeHtml(r.unit || '')}</td><td>${r.is_estimate ? '<span class="badge warn">EST</span>' : '<span class="badge ok">OK</span>'}</td><td>${c.kwh.toFixed(2)}</td><td>${c.loc.toFixed(5)}</td><td>${c.mkt.toFixed(5)}</td></tr>`;
+        return `<tr><td>${escapeHtml(r.input_id||'')}</td><td>${escapeHtml(r.site||'')}</td><td>${escapeHtml(r.meter_id||'')}</td><td>${escapeHtml(r.category||'')}</td><td>${escapeHtml(r.period_from||'')}..${escapeHtml(r.period_to||'')}</td><td>${escapeHtml(r.qty ?? '')} ${escapeHtml(r.unit||'')}</td><td>${r.is_estimate ? '<span class="badge warn">EST</span>' : '<span class="badge ok">OK</span>'}</td><td>${c.kwh.toFixed(2)}</td><td>${c.loc.toFixed(5)}</td><td>${c.mkt.toFixed(5)}</td></tr>`;
       }).join('');
       const meters = {};
       act.forEach(r => {
@@ -1199,7 +1242,7 @@
         const idx = m ? Number(m) - 1 : -1;
         if (idx >= 0 && idx < 12) { const tag = r.is_estimate ? 'EST' : 'OK'; meters[key][idx] = meters[key][idx] ? `${meters[key][idx]}, ${tag}` : tag; }
       });
-      document.getElementById('tblMatrix').innerHTML = Object.entries(meters).map(([k, arr]) => `<tr><td>${escapeHtml(k)}</td>${arr.map(v => `<td>${v ? `<span class="badge ${v.includes('EST') ? 'warn' : 'ok'}">${escapeHtml(v)}</span>` : '—'}</td>`).join('')}</tr>`).join('');
+      document.getElementById('tblMatrix').innerHTML = Object.entries(meters).map(([k, arr]) => `<tr><td>${escapeHtml(k)}</td>${arr.map(v => `<td>${v ? `<span class="badge ${v.includes('EST')?'warn':'ok'}">${escapeHtml(v)}</span>` : '—'}</td>`).join('')}</tr>`).join('');
     }
     function exportMeterMatrixCsv() {
       const rows = [...document.querySelectorAll('#tblMatrix tr')].map(tr => [...tr.children].map(td => JSON.stringify(td.textContent.trim())).join(','));
@@ -1225,7 +1268,7 @@
       document.getElementById('s3QueueCount').textContent = `${q.length} ${q.length === 1 ? 'stavka' : 'stavki'}`;
       const cats = [...new Set(q.map(x => x.scope3_cat))];
       document.getElementById('s3AddedCats').textContent = cats.length ? 'Dodato: ✓ ' + cats.join(', ✓ ') : '';
-      document.getElementById('tblS3Queue').innerHTML = q.map((r, i) => `<tr><td>${i + 1}</td><td>${escapeHtml(r.site)}</td><td>${escapeHtml(r.scope3_cat)}</td><td>${escapeHtml(r.method)}</td><td>${escapeHtml(r.qty || 0)} ${escapeHtml(r.unit || '')}</td><td>${escapeHtml(r.amount_km_no_vat || 0)}</td><td>${escapeHtml(r.factor_source || '')}</td><td>${escapeHtml(r.omission_reason || '—')}</td><td><button class="err sm" onclick="removeScope3QueueItem(${i})">Ukloni</button></td></tr>`).join('');
+      document.getElementById('tblS3Queue').innerHTML = q.map((r, i) => `<tr><td>${i+1}</td><td>${escapeHtml(r.site)}</td><td>${escapeHtml(r.scope3_cat)}</td><td>${escapeHtml(r.method)}</td><td>${escapeHtml(r.qty || 0)} ${escapeHtml(r.unit||'')}</td><td>${escapeHtml(r.amount_km_no_vat || 0)}</td><td>${escapeHtml(r.factor_source||'')}</td><td>${escapeHtml(r.omission_reason || '—')}</td><td><button class="err sm" onclick="removeScope3QueueItem(${i})">Ukloni</button></td></tr>`).join('');
     }
     async function submitScope3Queue() {
       const q = STATE.localMeta.queueScope3 || [];
@@ -1251,7 +1294,7 @@
     function renderScope3() {
       const s3 = STATE.data.scope3_inputs || [], ind = document.getElementById('industrySelect').value;
       document.getElementById('s3IndustryWarn').innerHTML = (['food', 'manufacturing', 'agriculture'].includes(ind) && s3.length === 0) ? '<div class="banner warn">Upozorenje: za odabrani sektor Scope 3 kategorije imaju 0 unosa.</div>' : '';
-      document.getElementById('tblScope3').innerHTML = s3.map(r => `<tr><td>${escapeHtml(r.s3_id || '')}</td><td>${escapeHtml(r.site || '')}</td><td>${escapeHtml(r.scope3_cat || '')}</td><td>${escapeHtml(r.method || '')}</td><td>${escapeHtml(r.qty ?? '')} ${escapeHtml(r.unit || '')}</td><td>${escapeHtml(r.amount_km_no_vat ?? '')}</td><td>${escapeHtml(r.factor_source || 'DEFRA/GHG')}</td><td>${r.is_estimate ? 'Procijenjeno' : 'Izmjereno'}</td><td>${escapeHtml(r.omission_reason || '—')}</td><td>${escapeHtml(r.calc_tco2e_s3 ?? '')}</td></tr>`).join('');
+      document.getElementById('tblScope3').innerHTML = s3.map(r => `<tr><td>${escapeHtml(r.s3_id||'')}</td><td>${escapeHtml(r.site||'')}</td><td>${escapeHtml(r.scope3_cat||'')}</td><td>${escapeHtml(r.method||'')}</td><td>${escapeHtml(r.qty ?? '')} ${escapeHtml(r.unit||'')}</td><td>${escapeHtml(r.amount_km_no_vat ?? '')}</td><td>${escapeHtml(r.factor_source||'DEFRA/GHG')}</td><td>${r.is_estimate ? 'Procijenjeno' : 'Izmjereno'}</td><td>${escapeHtml(r.omission_reason||'—')}</td><td>${escapeHtml(r.calc_tco2e_s3 ?? '')}</td></tr>`).join('');
     }
     function exportScope3Csv() {
       const rows = STATE.data.scope3_inputs || [], cols = ['s3_id','period_id','site','scope3_cat','method','qty','unit','amount_km_no_vat','factor_source','omission_reason','calc_tco2e_s3'];
@@ -1268,57 +1311,33 @@
       try { const r = await authPost('approve_materiality_list', { periodId: document.getElementById('periodInput').value.trim() }); const ap = r.approval || { approved_by: getSession()?.email, approved_at: new Date().toISOString() }; STATE.localMeta.materialApproval = { actor: ap.approved_by, date: ap.approved_at }; saveDraftLocal(false); renderImpacts(); renderReadiness(); setBanner('Lista materijalnih tema odobrena na serveru.', 'ok'); } catch (e) { setBanner('Odobrenje NIJE upisano na server: ' + e.message, 'err'); }
     }
     function renderImpacts() {
-      document.getElementById('tblImpacts').innerHTML = (STATE.data.material_impacts || []).map(m => `<tr><td>${escapeHtml(m.impact_id || '')}</td><td>${escapeHtml(m.title || '')}</td><td>${escapeHtml(m.impact_type || '')} / ${escapeHtml(m.direction || '')}</td><td>${escapeHtml(m.score ?? '')}</td><td>${m.is_material_bool ? '<span class="badge ok">DA</span>' : '<span class="badge warn">NE</span>'}</td><td>${m.human_rights_bool ? 'DA' : 'NE'}</td><td>${escapeHtml(m.evidence_id || '')}</td></tr>`).join('');
+      document.getElementById('tblImpacts').innerHTML = (STATE.data.material_impacts || []).map(m => `<tr><td>${escapeHtml(m.impact_id||'')}</td><td>${escapeHtml(m.title||'')}</td><td>${escapeHtml(m.impact_type||'')} / ${escapeHtml(m.direction||'')}</td><td>${escapeHtml(m.score ?? '')}</td><td>${m.is_material_bool ? '<span class="badge ok">DA</span>' : '<span class="badge warn">NE</span>'}</td><td>${m.human_rights_bool ? 'DA' : 'NE'}</td><td>${escapeHtml(m.evidence_id||'')}</td></tr>`).join('');
       const ap = STATE.localMeta.materialApproval;
       document.getElementById('matApprovalInfo').textContent = ap ? `Odobreno: ${ap.actor} (${String(ap.date).slice(0, 10)})` : 'Nije odobreno.';
     }
 
-    // --- 5. STAKEHOLDER SURVEY ---
     function getAllSurveyGroups() {
       const base = SURVEY_GROUPS.map(g => ({ ...g, topics: [...g.topics] }));
-      if (CUSTOM_SURVEY_TOPICS.length) {
-        base.push({ group: 'DODATNE TEME', topics: [...CUSTOM_SURVEY_TOPICS] });
-      }
+      if (CUSTOM_SURVEY_TOPICS.length) base.push({ group: 'DODATNE TEME', topics: [...CUSTOM_SURVEY_TOPICS] });
       return base;
     }
-
-    function getSelectedSurveyTopics() {
-      return [...document.querySelectorAll('.srv-topic:checked')].map(c => c.value);
-    }
-
-    function updateSurveyCount() {
-      const n = getSelectedSurveyTopics().length;
-      const el = document.getElementById('srvSelectedCount');
-      if (el) el.textContent = `Izabrano: ${n} tema`;
-    }
-
+    function getSelectedSurveyTopics() { return [...document.querySelectorAll('.srv-topic:checked')].map(c => c.value); }
+    function updateSurveyCount() { const n = getSelectedSurveyTopics().length; const el = document.getElementById('srvSelectedCount'); if (el) el.textContent = `Izabrano: ${n} tema`; }
     function renderSurveyTopics(selectedSet = null) {
       const box = document.getElementById('srvTopicsLibrary');
       if (!box) return;
       const prevSelected = selectedSet || new Set(getSelectedSurveyTopics());
-      const groups = getAllSurveyGroups();
-      box.innerHTML = groups.map(g => `
+      box.innerHTML = getAllSurveyGroups().map(g => `
         <div class="card" style="padding:12px">
           <strong style="display:block;margin-bottom:8px;color:#0f172a">${escapeHtml(g.group)}</strong>
           <div style="display:grid;gap:6px">
-            ${g.topics.map(t => {
-              const checked = prevSelected.size ? prevSelected.has(t) : true;
-              return `<label style="flex-direction:row;align-items:center;gap:6px;font-weight:500;cursor:pointer">
-                <input type="checkbox" class="srv-topic" value="${escapeHtml(t)}" ${checked ? 'checked' : ''} onchange="updateSurveyCount()" style="width:auto" />
-                <span>${escapeHtml(t)}</span>
-              </label>`;
-            }).join('')}
+            ${g.topics.map(t => `<label style="flex-direction:row;align-items:center;gap:6px;font-weight:500;cursor:pointer"><input type="checkbox" class="srv-topic" value="${escapeHtml(t)}" ${prevSelected.size ? (prevSelected.has(t) ? 'checked' : '') : 'checked'} onchange="updateSurveyCount()" style="width:auto" /><span>${escapeHtml(t)}</span></label>`).join('')}
           </div>
         </div>
       `).join('');
       updateSurveyCount();
     }
-
-    function toggleAllSurveyTopics(checked) {
-      document.querySelectorAll('.srv-topic').forEach(c => { c.checked = checked; });
-      updateSurveyCount();
-    }
-
+    function toggleAllSurveyTopics(checked) { document.querySelectorAll('.srv-topic').forEach(c => { c.checked = checked; }); updateSurveyCount(); }
     function applySurveyFilter(mode) {
       const allowed = new Set();
       getAllSurveyGroups().forEach(g => {
@@ -1329,127 +1348,52 @@
       document.querySelectorAll('.srv-topic').forEach(c => { c.checked = allowed.has(c.value); });
       updateSurveyCount();
     }
-
     function addCustomSurveyTopic() {
       const inp = document.getElementById('srvCustomTopic');
       const val = (inp?.value || '').trim();
       if (!val) return;
       const selected = new Set(getSelectedSurveyTopics());
       selected.add(val);
-      if (!SURVEY_GROUPS.some(g => g.topics.includes(val)) && !CUSTOM_SURVEY_TOPICS.includes(val)) {
-        CUSTOM_SURVEY_TOPICS.push(val);
-      }
+      if (!SURVEY_GROUPS.some(g => g.topics.includes(val)) && !CUSTOM_SURVEY_TOPICS.includes(val)) CUSTOM_SURVEY_TOPICS.push(val);
       inp.value = '';
       renderSurveyTopics(selected);
     }
-
-    function encodeTopicsParam(topics) {
-      const json = JSON.stringify(topics);
-      return btoa(unescape(encodeURIComponent(json))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-    }
-
-    function copySurveyUrl(txt) {
-      navigator.clipboard?.writeText(txt)
-        .then(() => setBanner('Link ankete kopiran.', 'ok'))
-        .catch(() => setBanner('Kopiraj link ručno iz polja ispod.', 'warn'));
-    }
-
+    function encodeTopicsParam(topics) { return btoa(unescape(encodeURIComponent(JSON.stringify(topics)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+    function copySurveyUrl(txt) { navigator.clipboard?.writeText(txt).then(() => setBanner('Link ankete kopiran.', 'ok')).catch(() => setBanner('Kopiraj link ručno iz polja ispod.', 'warn')); }
     function renderActiveSurveyBox(url, key, title, count, isLocal) {
       const box = document.getElementById('srvLinkBox');
       if (!box) return;
-      box.innerHTML = `
-        <div class="card" style="padding:12px;border:1px solid #0284c7;background:#f0f9ff">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-            <strong>Aktivna anketa: ${escapeHtml(key)} — ${escapeHtml(title)} (${count} tema)${isLocal ? ' [lokalni link]' : ''}</strong>
-            <div style="display:flex;gap:6px">
-              <button type="button" class="secondary sm" onclick="copySurveyUrl('${escapeHtml(url)}')">Kopiraj link</button>
-              <a href="${escapeHtml(url)}" target="_blank" rel="noopener" style="text-decoration:none">
-                <button type="button" class="primary sm">Otvori anketu</button>
-              </a>
-            </div>
-          </div>
-          <div style="margin-top:6px;font-size:12px;word-break:break-all">
-            <a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(url)}</a>
-          </div>
-        </div>
-      `;
+      box.innerHTML = `<div class="card" style="padding:12px;border:1px solid #0284c7;background:#f0f9ff"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><strong>Aktivna anketa: ${escapeHtml(key)} — ${escapeHtml(title)} (${count} tema)${isLocal ? ' [lokalni link]' : ''}</strong><div style="display:flex;gap:6px"><button type="button" class="secondary sm" onclick="copySurveyUrl('${escapeHtml(url)}')">Kopiraj link</button><a href="${escapeHtml(url)}" target="_blank" rel="noopener" style="text-decoration:none"><button type="button" class="primary sm">Otvori anketu</button></a></div></div><div style="margin-top:6px;font-size:12px;word-break:break-all"><a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(url)}</a></div></div>`;
     }
-
     async function createSurveyLink() {
-      const periodId = document.getElementById('periodInput').value.trim();
-      const key = (document.getElementById('srvKey').value.trim() || 'SRV-2026');
-      const title = (document.getElementById('srvCompany').value.trim() || 'Anketa dionika (GRI 3)');
-      const topics = getSelectedSurveyTopics();
-      if (!topics.length) {
-        setBanner('Izaberi najmanje jednu temu za anketu.', 'warn');
-        return;
-      }
-
+      const periodId = document.getElementById('periodInput').value.trim(), key = (document.getElementById('srvKey').value.trim() || 'SRV-2026'), title = (document.getElementById('srvCompany').value.trim() || 'Anketa dionika (GRI 3)'), topics = getSelectedSurveyTopics();
+      if (!topics.length) { setBanner('Izaberi najmanje jednu temu za anketu.', 'warn'); return; }
       const orgId = getSession()?.org_id || 'ORG-DEFAULT';
       const qs = `org=${encodeURIComponent(orgId)}&period=${encodeURIComponent(periodId)}&key=${encodeURIComponent(key)}&title=${encodeURIComponent(title)}&t=${encodeURIComponent(encodeTopicsParam(topics))}`;
       const localUrl = `https://saracen7mi.github.io/anketa/?${qs}`;
-
       try {
-        const r = await authPost('save_survey_config', {
-          payload: {
-            period_id: periodId,
-            survey_key: key,
-            company_name: title,
-            year: new Date().getFullYear(),
-            sections: [{ title: 'Materijalne teme', topics }]
-          }
-        });
-        const finalUrl = r.survey_url
-          ? `${r.survey_url}${r.survey_url.includes('?') ? '&' : '?'}title=${encodeURIComponent(title)}&t=${encodeURIComponent(encodeTopicsParam(topics))}`
-          : localUrl;
+        const r = await authPost('save_survey_config', { payload: { period_id: periodId, survey_key: key, company_name: title, year: new Date().getFullYear(), sections: [{ title: 'Materijalne teme', topics }] } });
+        const finalUrl = r.survey_url ? `${r.survey_url}${r.survey_url.includes('?') ? '&' : '?'}title=${encodeURIComponent(title)}&t=${encodeURIComponent(encodeTopicsParam(topics))}` : localUrl;
         renderActiveSurveyBox(finalUrl, key, title, topics.length, false);
         setBanner('Anketa sačuvana i link generisan: ' + key, 'ok');
-      } catch (e) {
-        renderActiveSurveyBox(localUrl, key, title, topics.length, true);
-        setBanner('Link generisan lokalno (backend: ' + e.message + ')', 'warn');
-      }
+      } catch (e) { renderActiveSurveyBox(localUrl, key, title, topics.length, true); setBanner('Link generisan lokalno (backend: ' + e.message + ')', 'warn'); }
     }
-
     async function loadSurveyResults() {
       try {
-        const r = await authPost('get_survey_results', {
-          periodId: document.getElementById('periodInput').value.trim(),
-          surveyKey: document.getElementById('srvKey').value.trim()
-        });
+        const r = await authPost('get_survey_results', { periodId: document.getElementById('periodInput').value.trim(), surveyKey: document.getElementById('srvKey').value.trim() });
         const rows = r.topics || [];
-        STATE.localMeta.surveyResults = rows;
-        saveDraftLocal(false);
-        document.getElementById('tblSurveyResults').innerHTML = rows.length
-          ? rows.map(t => `<tr><td>${escapeHtml(t.topic)}</td><td>${escapeHtml(t.avg)}</td><td>${escapeHtml(t.count)}</td></tr>`).join('')
-          : '<tr><td colspan="3" style="color:#64748b">Nema sačuvanih odgovora za ovaj ključ ankete.</td></tr>';
+        STATE.localMeta.surveyResults = rows; saveDraftLocal(false);
+        document.getElementById('tblSurveyResults').innerHTML = rows.length ? rows.map(t => `<tr><td>${escapeHtml(t.topic)}</td><td>${escapeHtml(t.avg)}</td><td>${escapeHtml(t.count)}</td></tr>`).join('') : '<tr><td colspan="3" style="color:#64748b">Nema sačuvanih odgovora za ovaj ključ ankete.</td></tr>';
         setBanner(`Učitano odgovora: ${r.total_responses ?? rows.length}`, 'ok');
-      } catch (e) {
-        setBanner(e.message, 'err');
-      }
+      } catch (e) { setBanner(e.message, 'err'); }
     }
-
     async function linkSurveyToGri3() {
       const top = (STATE.localMeta.surveyResults || []).slice(0, 5);
-      if (!top.length) {
-        setBanner('Prvo učitaj rezultate ankete.', 'warn');
-        return;
-      }
+      if (!top.length) { setBanner('Prvo učitaj rezultate ankete.', 'warn'); return; }
       try {
-        await authPost('save_disclosure', {
-          payload: {
-            period_id: document.getElementById('periodInput').value.trim(),
-            gri_code: 'GRI 3-1',
-            dept: 'UPRAVA',
-            field_key: 'stakeholder_survey_signal',
-            value_text: top.map(t => `${t.topic} (avg ${t.avg}, n=${t.count})`).join('; '),
-            data_tag: 'Anketa dionika',
-            reason: 'Signal ankete za GRI 3'
-          }
-        });
+        await authPost('save_disclosure', { payload: { period_id: document.getElementById('periodInput').value.trim(), gri_code: 'GRI 3-1', dept: 'UPRAVA', field_key: 'stakeholder_survey_signal', value_text: top.map(t => `${t.topic} (avg ${t.avg}, n=${t.count})`).join('; '), data_tag: 'Anketa dionika', reason: 'Signal ankete za GRI 3' } });
         setBanner('Rezultati ankete povezani sa GRI 3-1.', 'ok');
-      } catch (e) {
-        setBanner(e.message, 'err');
-      }
+      } catch (e) { setBanner(e.message, 'err'); }
     }
 
     async function saveGri2Bundle() {
@@ -1463,25 +1407,22 @@
       const d = STATE.data || {};
       const checks = [['Entiteti (GRI 2-2)', (d.entities || []).length > 0],['Računi / aktivnosti (GRI 102/103)', (d.activity_inputs || []).length > 0],['GRI 3 matrica uticaja', (d.material_impacts || []).length > 0],['Dokazi u registru', (d.evidence || []).length > 0],['Odobrena lista materijalnih tema', Boolean(STATE.localMeta.materialApproval)]];
       document.getElementById('kpiReady').textContent = Math.round((checks.filter(c => c[1]).length / checks.length) * 100) + '%';
-      document.getElementById('readinessList').innerHTML = checks.map(([lbl, ok]) => `<li><span class="badge ${ok ? 'ok' : 'err'}">${ok ? 'OK' : 'FALI'}</span> ${escapeHtml(lbl)}</li>`).join('');
+      document.getElementById('readinessList').innerHTML = checks.map(([lbl, ok]) => `<li><span class="badge ${ok?'ok':'err'}">${ok ? 'OK' : 'FALI'}</span> ${escapeHtml(lbl)}</li>`).join('');
       return checks;
     }
-
     async function freezeCurrentFactors() {
       try { const r = await authPost('freeze_period_factors', { periodId: document.getElementById('periodInput').value.trim() }); const snap = r.snapshot || r; STATE.localMeta.frozenFactors = snap; saveDraftLocal(false); document.getElementById('frozenFactorsView').textContent = JSON.stringify(snap, null, 2); setBanner('Faktori zamrznuti na serveru.', 'ok'); }
       catch (e) { const snap = { period_id: document.getElementById('periodInput').value.trim(), frozen_at: new Date().toISOString(), scope3_custom: STATE.localMeta.scope3Factors }; STATE.localMeta.frozenFactors = snap; saveDraftLocal(false); document.getElementById('frozenFactorsView').textContent = JSON.stringify(snap, null, 2); setBanner('Faktori zamrznuti samo lokalno: ' + e.message, 'warn'); }
     }
-
     async function reopenRestatement() {
       const reason = document.getElementById('reopenReason').value.trim(); if (!reason) { setBanner('Obavezan je razlog za GRI 2-4.', 'err'); return; }
       try { await authPost('reopen_restatement_2_4', { periodId: document.getElementById('periodInput').value.trim(), reason }); STATE.periodStatus = 'draft'; renderContentIndexAndSou(); setBanner('Period otvoren po GRI 2-4.', 'ok'); } catch (e) { setBanner(e.message, 'err'); }
     }
-
     function renderContentIndexAndSou() {
       const codes = new Set((STATE.data.gri_disclosures || []).map(x => String(x.gri_code || '').toUpperCase()));
       document.getElementById('tblContentIndex').innerHTML = CONTENT_INDEX_BASE.map(([code, title]) => {
         const hit = codes.has(code.toUpperCase()) || (code === 'GRI 103' && codes.has('GRI 302')) || (code === 'GRI 102' && codes.has('GRI 305'));
-        return `<tr><td>${escapeHtml(code)}</td><td>${escapeHtml(title)}</td><td><span class="badge ${hit ? 'ok' : 'warn'}">${hit ? 'Ispunjeno' : 'Nedostaje'}</span></td><td>${hit ? 'U gri_disclosures' : 'Potreban unos'}</td></tr>`;
+        return `<tr><td>${escapeHtml(code)}</td><td>${escapeHtml(title)}</td><td><span class="badge ${hit?'ok':'warn'}">${hit ? 'Ispunjeno' : 'Nedostaje'}</span></td><td>${hit ? 'U gri_disclosures' : 'Potreban unos'}</td></tr>`;
       }).join('');
       const period = document.getElementById('periodInput').value.trim(), orgName = document.getElementById('g2Name').value.trim() || 'Organizacija';
       document.getElementById('souPreview').textContent = (STATE.periodStatus === 'locked' && Boolean(STATE.localMeta.materialApproval)) ? `Statement of use (GRI 1): ${orgName} je izvještavala u skladu sa GRI standardima za period ${period}.` : `NACRT / NEPOTVRĐENO: ${orgName} — Period ${period} nije zaključan niti server-odobren.`;
@@ -1502,7 +1443,7 @@
         setBanner('Dokaz uploadovan: ' + r.evidence_id, 'ok'); await loadState();
       } catch (e) { setBanner(e.message, 'err'); }
     }
-    function renderEvidence() { document.getElementById('tblEvidence').innerHTML = (STATE.data.evidence || []).map(r => `<tr><td>${escapeHtml(r.evidence_id || '')}</td><td>${escapeHtml(r.gri_code || '')}</td><td>${escapeHtml(r.title || '')}</td><td>${escapeHtml(r.file_type || '')}</td><td>${r.drive_url ? `<a href="${escapeHtml(r.drive_url)}" target="_blank">Otvori</a>` : ''}</td></tr>`).join(''); }
+    function renderEvidence() { document.getElementById('tblEvidence').innerHTML = (STATE.data.evidence || []).map(r => `<tr><td>${escapeHtml(r.evidence_id||'')}</td><td>${escapeHtml(r.gri_code||'')}</td><td>${escapeHtml(r.title||'')}</td><td>${escapeHtml(r.file_type||'')}</td><td>${r.drive_url ? `<a href="${escapeHtml(r.drive_url)}" target="_blank">Otvori</a>` : ''}</td></tr>`).join(''); }
 
     async function setWorkflow(status) { try { await authPost('set_workflow', { periodId: document.getElementById('periodInput').value.trim(), status }); STATE.periodStatus = status; renderContentIndexAndSou(); setBanner('Workflow status: ' + status, 'ok'); } catch (e) { setBanner(e.message, 'err'); } }
     async function lockPeriodSafe() {
@@ -1524,11 +1465,11 @@
       STATE.localMeta = { sector: 'general', scope3Factors: {}, materialApproval: null, frozenFactors: null, surveyResults: [], intensityInputs: { prodT: 0, landHa: 0, revKm: 0 }, queueScope12: [], queueScope3: [] };
       ['actProdT','actLandHa','actRevKm'].forEach(id => document.getElementById(id).value = '');
       document.querySelectorAll('#tab-gri2 input').forEach(i => i.value = '');
-      loadDraftLocal();
-      renderAll();
+      loadDraftLocal(); renderAll();
       if (getSession()) loadState();
     });
 
+    renderInlineChapterHelps();
     renderSession();
     renderSurveyTopics();
     loadDraftLocal();
