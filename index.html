@@ -124,6 +124,7 @@
 
   <input id="quickEvFileAi" type="file" style="display:none" onchange="handleQuickEvidenceUpload('aiEv', 'GRI 302/305', this)" />
   <input id="quickEvFileS3" type="file" style="display:none" onchange="handleQuickEvidenceUpload('s3Ev', 'GRI 305-3', this)" />
+  <input id="quickEvFileImp" type="file" style="display:none" onchange="handleQuickEvidenceUpload('impEv', 'GRI 3-1/3-2', this)" />
 
   <div id="guideBackdrop" class="drawer-backdrop no-print" onclick="toggleGuideDrawer(false)"></div>
   <aside id="guideDrawer" class="guide-drawer no-print" aria-label="Detaljno uputstvo za popunjavanje">
@@ -446,7 +447,13 @@
         <label>Vjerovatnoća (1–5) <input id="impLike" type="number" min="1" max="5" value="3" /></label>
         <label>Prag materijalnosti <input id="impThresh" type="number" value="9" /></label>
         <label>Ljudska prava <select id="impHr"><option value="false">Ne</option><option value="true">Da</option></select></label>
-        <label>Dokaz ID <input id="impEv" placeholder="EV-..." /></label>
+        <label>Dokaz ID
+          <div class="ev-inline">
+            <input id="impEv" placeholder="EV-..." />
+            <button type="button" class="secondary sm" onclick="document.getElementById('quickEvFileImp').click()">+ Upload dokaz</button>
+          </div>
+          <span class="field-hint">PDF/slika dokaza uticaja (max 8 MB) — ID se upisuje automatski</span>
+        </label>
         <label>Override razlog (ako ispod praga) <input id="impOverride" /></label>
       </div>
       <label style="margin-top:8px">Obrazloženje (obavezno za „Stvaran“)
