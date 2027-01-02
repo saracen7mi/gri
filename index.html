@@ -67,7 +67,6 @@
     .loading-bar { height: 3px; background: var(--accent); width: 0%; transition: width 0.25s; }
     .loading-bar.active { width: 100%; }
 
-    /* Detaljno uputstvo unutar svakog poglavlja */
     .chapter-help { border: 1px solid #0284c7; background: #f0f9ff; border-radius: 10px; padding: 12px 14px; margin: 10px 0 14px; }
     .chapter-help summary { cursor: pointer; font-weight: 700; color: #0c4a6e; font-size: 14px; }
     .chapter-help-body { margin-top: 12px; font-size: 12.5px; line-height: 1.55; color: #0f172a; display: grid; gap: 10px; }
@@ -77,7 +76,6 @@
     .help-example { background: #ecfdf5; border: 1px solid #6ee7b7; color: #064e3b; border-radius: 8px; padding: 10px 12px; }
     .help-trap { background: #fef3c7; border: 1px solid #fcd34d; color: #78350f; border-radius: 8px; padding: 10px 12px; }
 
-    /* Bočni drawer */
     .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 40; }
     .drawer-backdrop.open { display: block; }
     .guide-drawer {
@@ -131,8 +129,8 @@
   <aside id="guideDrawer" class="guide-drawer no-print" aria-label="Detaljno uputstvo za popunjavanje">
     <div class="guide-head">
       <div>
-        <h2>Veliki vodič za početnike (GRI v3.11)</h2>
-        <div class="meta">Objašnjenje polja, izbora (jedno/više), rokova (mjesec/godina) i primjera</div>
+        <h2>Veliki vodič za radni sto (GRI v3.12)</h2>
+        <div class="meta">Objašnjenje polja, izbora, perioda i revizijskih pravila</div>
       </div>
       <button class="secondary sm" onclick="toggleGuideDrawer(false)">✕ Zatvori</button>
     </div>
@@ -144,17 +142,17 @@
   </aside>
 
   <main>
-    <div id="banner" class="banner info">Spreman. Prijavi se OTP kodom ili radi u lokalnom draft režimu.</div>
+    <div id="banner" class="banner info">Spreman. Prijavi se OTP kodom za upis na Google Sheet ili koristi lokalni draft.</div>
 
     <!-- Auth -->
     <section id="authCard" class="card no-print">
       <div class="row">
         <label style="min-width:250px">E-mail (RBAC)
-          <input id="authEmail" type="email" placeholder="saracen7mi@gmail.com" />
+          <input id="authEmail" type="email" placeholder="korisnik@domen.ba" />
         </label>
         <button class="primary" onclick="requestOtp()">Pošalji OTP</button>
         <label style="width:130px">OTP kod
-          <input id="authOtp" placeholder="123456" />
+          <input id="authOtp" placeholder="6 cifara" />
         </label>
         <button class="ok" onclick="verifyOtp()">Potvrdi OTP</button>
         <span class="meta" id="rbacHint" style="color:#334155"></span>
@@ -163,10 +161,10 @@
 
     <!-- KPIs -->
     <section class="kpis">
-      <div class="kpi"><div>Energija (GRI 103 / 302)</div><div class="val" id="kpiKwh">0 kWh</div></div>
-      <div class="kpi"><div>Scope 1 (GRI 102)</div><div class="val" id="kpiS1">0 tCO₂e</div></div>
+      <div class="kpi"><div>Energija (GRI 302)</div><div class="val" id="kpiKwh">0 kWh</div></div>
+      <div class="kpi"><div>Scope 1 (GRI 305-1)</div><div class="val" id="kpiS1">0 tCO₂e</div></div>
       <div class="kpi"><div>Scope 2 (Loc / Mkt)</div><div class="val" id="kpiS2">0 / 0</div></div>
-      <div class="kpi"><div>Scope 3 (GRI 102 / 305-3)</div><div class="val" id="kpiS3">0 tCO₂e</div></div>
+      <div class="kpi"><div>Scope 3 (GRI 305-3)</div><div class="val" id="kpiS3">0 tCO₂e</div></div>
       <div class="kpi"><div>Readiness</div><div class="val" id="kpiReady">0%</div></div>
     </section>
 
@@ -174,9 +172,9 @@
     <section class="card no-print">
       <h3>Pokazatelji intenziteta (godišnji obim aktivnosti — za CIJELI period)</h3>
       <div class="grid">
-        <label>Godišnji proizvod (t) <input id="actProdT" type="number" step="any" placeholder="npr. 52" oninput="calcIntensities()" /></label>
-        <label>Površina zemljišta (ha) <input id="actLandHa" type="number" step="any" placeholder="npr. 15.5" oninput="calcIntensities()" /></label>
-        <label>Godišnji prihod (KM) <input id="actRevKm" type="number" step="any" placeholder="npr. 120000" oninput="calcIntensities()" /></label>
+        <label>Godišnji proizvod (t) <input id="actProdT" type="number" step="any" placeholder="Unesi stvarnu količinu" oninput="calcIntensities()" /></label>
+        <label>Površina zemljišta (ha) <input id="actLandHa" type="number" step="any" placeholder="Unesi stvarnu površinu" oninput="calcIntensities()" /></label>
+        <label>Godišnji prihod (KM) <input id="actRevKm" type="number" step="any" placeholder="Unesi prihod bez PDV-a" oninput="calcIntensities()" /></label>
       </div>
       <div class="kpis" style="margin-top:10px">
         <div class="kpi"><div>tCO₂e / t proizvoda</div><div class="val" id="intTco2ePerT">—</div></div>
@@ -209,8 +207,8 @@
       <div id="help-tab1"></div>
       <div class="grid">
         <label>Šifra entiteta <input id="entId" value="ENT-MAT" /></label>
-        <label>Naziv <input id="entName" placeholder="Matično društvo" /></label>
-        <label>Lokacija <input id="entLoc" placeholder="Sarajevo" /></label>
+        <label>Naziv <input id="entName" placeholder="Zvanični naziv subjekta" /></label>
+        <label>Lokacija <input id="entLoc" placeholder="Grad / lokacija" /></label>
         <label>Udio (%) <input id="entShare" type="number" min="0" max="100" value="100" /></label>
         <label>Metoda konsolidacije
           <select id="entMethod">
@@ -336,7 +334,7 @@
 
     <!-- 3. SCOPE 3 -->
     <section id="tab-scope3" class="card panel">
-      <h3>Scope 3 registar (GRI 102 / 305-3) — metode, faktori i izostavljanja</h3>
+      <h3>Scope 3 registar (GRI 305-3) — metode, faktori i izostavljanja</h3>
       <div id="help-tab3"></div>
       <div class="grid">
         <label>Entitet <input id="s3Site" value="ENT-MAT" /></label>
@@ -372,7 +370,7 @@
         <label><span id="s3FactorLbl">Faktor (kgCO₂e/jed)</span> <input id="s3FactorVal" placeholder="auto" /><span id="s3FactorHint" class="field-hint"></span></label>
         <label>Izvor faktora <input id="s3FactorSrc" value="DEFRA/GHG" placeholder="npr. DEFRA, EPA, Ecoinvent" /></label>
         <label>Godina izdanja faktora <input id="s3FactorYear" value="2026" placeholder="npr. 2026" /></label>
-        <label>Region / baza faktora <input id="s3FactorRegion" value="EU / Global (provjeriti za BiH)" /></label>
+        <label>Region / baza faktora <input id="s3FactorRegion" value="EU/Global" placeholder="npr. BA, EU/Global" /></label>
         <label>GWP baza
           <select id="s3FactorGwp">
             <option value="AR5">IPCC AR5</option>
@@ -437,12 +435,8 @@
     <section id="tab-gri3" class="card panel">
       <h3>GRI 3 — Matrica materijalnosti (3-1 / 3-2) i upravljanje temama (3-3)</h3>
       <div id="help-tab4"></div>
-      <div class="row" style="margin-bottom:10px">
-        <button type="button" class="secondary sm" onclick="fillGri3Example('actual')">Popuni primjer: Stvaran uticaj (npr. gorivo/emisije)</button>
-        <button type="button" class="secondary sm" onclick="fillGri3Example('potential')">Popuni primjer: Potencijalan uticaj (npr. povrede na radu)</button>
-      </div>
       <div class="grid">
-        <label>Naziv uticaja <input id="impTitle" placeholder="npr. Emisije iz voznog parka i loženja" /></label>
+        <label>Naziv uticaja <input id="impTitle" placeholder="Naziv uticaja" /></label>
         <label>Grupa teme <input id="impGroup" value="Okoliš" placeholder="Okoliš / Ljudi / Upravljanje" /></label>
         <label>Smjer <select id="impDir"><option value="Negativan">Negativan</option><option value="Pozitivan">Pozitivan</option></select></label>
         <label>Tip <select id="impType"><option value="Stvaran">Stvaran</option><option value="Potencijalan">Potencijalan</option></select></label>
@@ -456,7 +450,7 @@
         <label>Override razlog (ako ispod praga) <input id="impOverride" /></label>
       </div>
       <label style="margin-top:8px">Obrazloženje (obavezno za „Stvaran“)
-        <textarea id="impBasis" placeholder="Objasni zašto je ovo važno za firmu i ljude oko nje..."></textarea>
+        <textarea id="impBasis" placeholder="Dokumentovano obrazloženje uticaja..."></textarea>
       </label>
       <div class="row" style="margin-top:10px">
         <button class="primary" onclick="saveImpact()">Sačuvaj uticaj</button>
@@ -475,17 +469,17 @@
         GRI 3-3 — Upravljanje svakom materijalnom temom (politike, ciljevi, akcije)
       </h3>
       <div class="banner info" style="margin-bottom:10px">
-        Za <strong>SVAKU</strong> temu koja je označena kao <strong>Materijalno (DA)</strong> u tabeli iznad, ovdje unesi kako firma njome upravlja (politike, ciljevi, akcije, odgovorni i KPI).
+        Za svaku temu označenu kao <strong>Materijalno (DA)</strong> evidentirajte politike, ciljeve, akcije, odgovorni odjel i KPI.
       </div>
       <div class="grid">
         <label>Materijalna tema
           <select id="g33Topic"></select>
         </label>
         <label>Odgovorni odjel / osoba
-          <input id="g33Owner" placeholder="npr. BZR / Direktor" />
+          <input id="g33Owner" placeholder="BZR / FIN / HR / UPRAVA" />
         </label>
         <label>Cilj i rok (target)
-          <input id="g33Target" placeholder="npr. Smanjiti potrošnju struje 10% do 2028." />
+          <input id="g33Target" placeholder="Definisani cilj i godina" />
         </label>
         <label>Status praćenja
           <select id="g33Status">
@@ -498,13 +492,13 @@
       </div>
       <div class="grid" style="margin-top:8px">
         <label>Politike i obaveze
-          <textarea id="g33Policies" placeholder="Koja interna politika ili pravilnik pokriva ovu temu?"></textarea>
+          <textarea id="g33Policies" placeholder="Interna politika ili pravilnik"></textarea>
         </label>
         <label>Konkretne akcije i resursi
-          <textarea id="g33Actions" placeholder="Šta radite ove godine (npr. LED rasvjeta, obuke, servisi)?"></textarea>
+          <textarea id="g33Actions" placeholder="Planirane i sprovedene mjere"></textarea>
         </label>
         <label>Praćenje efikasnosti / KPI
-          <textarea id="g33Effectiveness" placeholder="Kako mjerite da li mjere daju rezultat?"></textarea>
+          <textarea id="g33Effectiveness" placeholder="Metrika praćenja učinka"></textarea>
         </label>
       </div>
       <div class="row" style="margin-top:10px">
@@ -528,14 +522,14 @@
         <button type="button" class="secondary sm" onclick="applySurveyFilter('finance')">Finansije &amp; Lanac</button>
         <button type="button" class="secondary sm" onclick="toggleAllSurveyTopics(true)">Označi sve</button>
         <button type="button" class="secondary sm" onclick="toggleAllSurveyTopics(false)">Poništi sve</button>
-        <span class="badge warn" id="srvSelectedCount">Izabrano: 17 tema</span>
+        <span class="badge warn" id="srvSelectedCount">Izabrano: 0 tema</span>
       </div>
       <div class="grid">
-        <label>Naziv ankete / firme <input id="srvCompany" placeholder="npr. Procjena materijalnosti 2026" /></label>
+        <label>Naziv ankete / firme <input id="srvCompany" placeholder="Naziv ankete ili subjekta" /></label>
         <label>Ključ ankete <input id="srvKey" value="SRV-2026" /></label>
         <label>Dodaj vlastitu temu
           <div class="ev-inline">
-            <input id="srvCustomTopic" placeholder="npr. Vodoprivreda (GRI 303)" />
+            <input id="srvCustomTopic" placeholder="Naziv teme" />
             <button type="button" class="primary sm" onclick="addCustomSurveyTopic()">+ Dodaj</button>
           </div>
         </label>
@@ -560,21 +554,21 @@
       <h3>GRI 2 — Upravljanje, politike, lanac vrijednosti i HR</h3>
       <div id="help-tab6"></div>
       <div class="grid">
-        <label>Pravni naziv (2-1) <input id="g2Name" placeholder="npr. Eko Med d.o.o." /></label>
-        <label>Sjedište / zemlje (2-1) <input id="g2Hq" placeholder="npr. Sarajevo, Bosna i Hercegovina" /></label>
-        <label>Assurance politika (2-5) <input id="g2Assurance" placeholder="npr. Interna kontrola; eksterno nije rađeno" /></label>
-        <label>Lanac vrijednosti (2-6) <input id="g2Chain" placeholder="npr. Lokalni dobavljači sirovina i ambalaže" /></label>
-        <label>Zaposleni (2-7) <input id="g2Hr" placeholder="npr. 25 zaposlenih, ugovori na neodređeno" /></label>
-        <label>Struktura upravljanja i odbori (2-9) <input id="g2Gov" placeholder="npr. Direktor prati ESG kvartalno" /></label>
-        <label>Odnos ukupnih godišnjih naknada (2-21) <input id="g2Rem" placeholder="najviša naknada ÷ medijalna naknada ostalih, npr. 3,2" /></label>
-        <label>Izjava o strategiji održivog razvoja (2-22) <input id="g2Pol" placeholder="npr. Etički kodeks i e-mail za prijave" /></label>
-        <label>Angažman dionika (2-29) <input id="g2Eng" placeholder="npr. Godišnja anketa kupaca i radnika" /></label>
+        <label>Pravni naziv (2-1) <input id="g2Name" placeholder="Pravni naziv" /></label>
+        <label>Sjedište / zemlje (2-1) <input id="g2Hq" placeholder="Grad, država" /></label>
+        <label>Assurance politika (2-5) <input id="g2Assurance" placeholder="Status uvjeravanja" /></label>
+        <label>Lanac vrijednosti (2-6) <input id="g2Chain" placeholder="Dobavljači i kupci" /></label>
+        <label>Zaposleni (2-7) <input id="g2Hr" placeholder="Broj i struktura zaposlenih" /></label>
+        <label>Struktura upravljanja i odbori (2-9) <input id="g2Gov" placeholder="Organi upravljanja" /></label>
+        <label>Odnos ukupnih godišnjih naknada (2-21) <input id="g2Rem" placeholder="Omjer naknada" /></label>
+        <label>Izjava o strategiji održivog razvoja (2-22) <input id="g2Pol" placeholder="Politike i strategija" /></label>
+        <label>Angažman dionika (2-29) <input id="g2Eng" placeholder="Način komunikacije sa dionicima" /></label>
       </div>
       <div class="row" style="margin-top:10px">
         <button class="primary" onclick="saveGri2Bundle()">Sačuvaj GRI 2 set</button>
       </div>
       <h4 style="margin-top:18px">Ostale GRI 2 objave</h4>
-      <div class="banner info">Upišite samo stvarne podatke. Ako nečega nema, napišite to i objasnite zašto.</div>
+      <div class="banner info">Upišite samo stvarne podatke. Ako nečega nema, navedite razlog izostavljanja.</div>
       <div id="g2More" class="grid" style="margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))"></div>
       <div class="row" style="margin-top:10px"><button class="primary" onclick="saveGri2More()">Sačuvaj ostale objave</button></div>
     </section>
@@ -646,7 +640,7 @@
     const API_URL = 'https://script.google.com/macros/s/AKfycbzfx8ixvfwVGek21AKb5NEaPSjwEvejrtkmdqxaOHAYoToL247sapcU_irIDb4burC2Rw/exec';
 
     const SURVEY_GROUPS = [
-      { group: 'OKOLIŠ', topics: ['Energija i goriva (GRI 103)', 'Emisije Scope 1–3 (GRI 102)', 'Otpad (GRI 306)', 'Voda (GRI 303)', 'Biodiverzitet (GRI 101)'] },
+      { group: 'OKOLIŠ', topics: ['Energija i goriva (GRI 302)', 'Emisije Scope 1–3 (GRI 305)', 'Otpad (GRI 306)', 'Voda (GRI 303)', 'Biodiverzitet (GRI 101)'] },
       { group: 'LJUDI & HR', topics: ['Zapošljavanje (GRI 401)', 'Sigurnost i zdravlje (GRI 403)', 'Obuke (GRI 404)', 'Raznolikost (GRI 405)', 'Ljudska prava (GRI 406)'] },
       { group: 'UPRAVLJANJE', topics: ['Korupcija (GRI 205)', 'Porezna transparentnost (GRI 207)', 'Antikonkurentnost (GRI 206)'] },
       { group: 'FINANSIJE & LANAC', topics: ['Ekonomska vrijednost (GRI 201)', 'Lokalni dobavljači (GRI 204)', 'Dobavljači okoliš (GRI 308)', 'Dobavljači društvo (GRI 414)'] }
@@ -655,7 +649,6 @@
     let CUSTOM_SURVEY_TOPICS = [];
 
     const CONTENT_INDEX_BASE = [
-      // GRI 2 — Opšte objave (svih 30: 2-1 do 2-30)
       ['GRI 2-1',  'Organizacijski podaci'],
       ['GRI 2-2',  'Subjekti u izvještavanju o održivosti'],
       ['GRI 2-3',  'Izvještajni period, učestalost i kontakt'],
@@ -686,13 +679,11 @@
       ['GRI 2-28', 'Članstvo u udruženjima'],
       ['GRI 2-29', 'Pristup angažmanu dionika'],
       ['GRI 2-30', 'Kolektivni ugovori'],
-      // GRI 3 — Materijalne teme
       ['GRI 3-1',  'Proces određivanja materijalnih tema'],
       ['GRI 3-2',  'Lista materijalnih tema'],
       ['GRI 3-3',  'Upravljanje materijalnim temama'],
-      // Tematski standardi
-      ['GRI 103',  'Energija (bivši GRI 302)'],
-      ['GRI 102',  'Emisije (bivši GRI 305)'],
+      ['GRI 302',  'Energija'],
+      ['GRI 305',  'Emisije'],
       ['GRI 303',  'Voda i efluenti'],
       ['GRI 306',  'Otpad'],
       ['GRI 401',  'Zapošljavanje'],
@@ -705,7 +696,7 @@
 
     const AI_CATEGORY_SPECS = {
       elektricna_energija: { unit: 'kWh', unitHint: 'kWh (ili zbir VT+NT)', qtyLbl: 'Ukupno kWh (ako nema VT/NT)', vtLbl: 'VT količina (kWh)', ntLbl: 'NT količina (kWh)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Račun za struju bez PDV-a' },
-      daljinsko_grijanje: { unit: 'kWh', unitHint: 'kWh ili MWh', qtyLbl: 'Količina energije', vtLbl: 'VT (opciono)', ntLbl: 'NT (opciono)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Račun za grijanje bez PDV-a' },
+      daljinsko_grijanje: { unit: 'MWh', unitHint: 'MWh ili kWh', qtyLbl: 'Količina energije', vtLbl: 'VT (opciono)', ntLbl: 'NT (opciono)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Račun za grijanje bez PDV-a' },
       dizel: { unit: 'L', unitHint: 'litri (L)', qtyLbl: 'Količina goriva (L)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Iznos računa za dizel (KM)' },
       benzin: { unit: 'L', unitHint: 'litri (L)', qtyLbl: 'Količina goriva (L)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Iznos računa za benzin (KM)' },
       prirodni_gas: { unit: 'm3', unitHint: 'm³', qtyLbl: 'Količina gasa (m³)', vtLbl: 'VT (opciono)', ntLbl: 'NT (opciono)', kmLbl: 'Iznos bez PDV (KM)', kmHint: 'Račun za gas bez PDV-a' },
@@ -722,7 +713,7 @@
       voda_bunar: { unit: 'm3', unitHint: 'm³ (303-3)', qtyLbl: 'Zahvaćena voda (m³)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Naknada za vode (KM)', kmHint: 'Opciono' },
       otpad_komunalni: { unit: 't', unitHint: 'tone (t) (306-3)', qtyLbl: 'Količina otpada (t)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Naknada za odvoz (KM)', kmHint: 'Opciono' },
       otpad_reciklabilni: { unit: 't', unitHint: 'tone (t) (306-4)', qtyLbl: 'Količina reciklabilnog (t)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Prihod/trošak (KM)', kmHint: 'Opciono' },
-      otpad_opasni: { unit: 't', unitHint: 'tone (t) (306-5)', qtyLbl: 'Količina opasnog otpada (t)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Trošak zbrinjavanja (KM)', kmHint: 'Opciono' }
+      otpad_opasni: { unit: 'kg', unitHint: 'kg (306-5)', qtyLbl: 'Količina opasnog otpada (kg)', vtLbl: 'VT (ne koristi se)', ntLbl: 'NT (ne koristi se)', kmLbl: 'Trošak zbrinjavanja (KM)', kmHint: 'Opciono' }
     };
     const S3_CAT_UNITS = {
       S3_01: 't', S3_02: 't', S3_03: 'kWh', S3_04: 't·km', S3_05: 't',
@@ -734,7 +725,7 @@
       const gorivo = ['elektricna_energija','daljinsko_grijanje','dizel','benzin','prirodni_gas','loz_ulje','lpg_cng','pelet_drvo_ugalj','rashladni_fluidi'];
       const resursi = ['voda_gradska','voda_bunar','otpad_komunalni','otpad_reciklabilni','otpad_opasni'];
       const farma = ['mineralna_djubriva','organska_djubriva','stocni_fond_enterika','stajnjak_upravljanje','promjena_namjene_zemljista'];
-      const E='Energija i goriva (GRI 103)', K='Emisije Scope 1–3 (GRI 102)', O='Otpad (GRI 306)', V='Voda (GRI 303)',
+      const E='Energija i goriva (GRI 302)', K='Emisije Scope 1–3 (GRI 305)', O='Otpad (GRI 306)', V='Voda (GRI 303)',
             B='Biodiverzitet (GRI 101)', Z='Sigurnost i zdravlje (GRI 403)', Zap='Zapošljavanje (GRI 401)', Ob='Obuke (GRI 404)',
             R='Raznolikost (GRI 405)', Ko='Korupcija (GRI 205)', D='Lokalni dobavljači (GRI 204)', Ek='Ekonomska vrijednost (GRI 201)';
       return {
@@ -742,7 +733,7 @@
         agriculture: { naziv:'Poljoprivreda', std:'Primjenjuje se sektorski standard GRI 13 (poljoprivreda, akvakultura, ribarstvo).', cats:[...gorivo,...farma,...resursi], s3:[1,3,4,5,9],
           teme:[E,K,V,B,O,Z,D,'Zdravlje tla (GRI 13)','Pesticidi (GRI 13)','Dobrobit životinja (GRI 13)','Sigurnost hrane (GRI 13)'],
           polja:[['farm_crops','Glavne kulture','text'],['farm_livestock','Broj grla stoke','number'],['farm_pesticides_kg','Utrošeni pesticidi (kg)','number'],['farm_irrigated_ha','Navodnjavana površina (ha)','number']], inten:['actProdT','actLandHa','actRevKm'] },
-        food: { naziv:'Prehrambena', std:'Prerada hrane trenutno nema poseban sektorski standard. Ako firma ima i vlastitu primarnu proizvodnju, provjerite GRI 13.', cats:[...gorivo,...resursi], s3:[1,3,4,5,9,12],
+        food: { naziv:'Prehrambena', std:'Prerada hrane nema poseban sektorski standard; za primarnu proizvodnju provjerite GRI 13.', cats:[...gorivo,...resursi], s3:[1,3,4,5,9,12],
           teme:[E,K,V,O,Z,D,'Sigurnost hrane','Ambalaža','Bacanje hrane'],
           polja:[['food_loss_t','Gubitak i bacanje hrane (t)','number'],['food_packaging_t','Ambalaža (t)','number'],['food_safety_incidents','Incidenti sigurnosti hrane','number']], inten:['actProdT','actRevKm'] },
         manufacturing: { naziv:'Proizvodna', std:'Sektorski standard zavisi od vrste proizvodnje; provjerite listu GRI sektorskih standarda.', cats:[...gorivo,...resursi], s3:[1,2,3,4,5,9,11,12],
@@ -757,242 +748,137 @@
     const ALL_AI_CAT_OPTIONS = [...document.getElementById('aiCategory').options].map(o => [o.value, o.text]);
     const ALL_S3_CAT_OPTIONS = [...document.getElementById('s3Cat').options].map(o => [o.value, o.text]);
 
-    /* BOGATA, DETALJNA UPUTSTVA PO POGLAVLJIMA (1–9) */
     const CHAPTER_GUIDES = {
       tab1: {
-        target: 'help-tab1',
-        tabId: 'tab-entities',
-        title: '1. Entiteti — kako da znaš koje firme/objekte unosiš',
-        rule: 'Za SVAKU firmu ili podružnicu biraš JEDNU metodu konsolidacije. Ako imate samo jednu firmu, obično je to jedan red (ENT-MAT, 100%).',
-        periodNote: 'Unosi se JEDNOM za cijeli izvještajni period (npr. 2026. godina) — ne unosiš ga svaki mjesec.',
+        target: 'help-tab1', tabId: 'tab-entities',
+        title: '1. Entiteti — registar i konsolidacija (GRI 2-2)',
+        rule: 'Za svaki pravni subjekt ili lokaciju bira se jedna metoda konsolidacije i udio (%).',
+        periodNote: 'Ažurira se za izvještajni period (ne unosi se mjesečno).',
         fields: [
-          ['Šifra entiteta', 'Kratka oznaka bez razmaka (npr. ENT-MAT, POGON-TZ). Mora biti IDENTIČNA kao u polju „Entitet” kad unosiš račune.'],
-          ['Naziv i Lokacija', 'Zvanični naziv objekta/firme i grad (npr. Pogon Zenica).'],
-          ['Udio (%)', 'Koliko % vlasništva/udjela imate (npr. 100 ako je vaše, 50 ako je pola-pola).'],
-          ['Metoda konsolidacije', 'Biraj JEDNU: Puna konsolidacija (imate kontrolu), Proporcionalna (po %), Metoda udjela (pridruženo društvo).'],
-          ['Vidljivost', 'Javni entitet ide u javni izvještaj; Privatni ostaje samo za internu evidenciju.']
+          ['Šifra entiteta', 'Jedinstvena oznaka (npr. ENT-MAT) usklađena sa poljem Entitet u Scope 1/2/3.'],
+          ['Udio (%)', 'Procenat vlasništva/udjela (0–100).'],
+          ['Metoda konsolidacije', 'Puna konsolidacija, Proporcionalna ili Metoda udjela.'],
+          ['Vidljivost', 'Javni entitet ili Privatni (private_only).']
         ],
-        examples: [
-          'Mala firma bez podružnica: Šifra ENT-MAT, Naziv „Eko Med d.o.o.”, Lokacija „Sarajevo”, Udio 100%, Puna konsolidacija, Javni entitet.',
-          'Firma sa podružnicom: Unosiš ENT-MAT (100%) i POGON-MO (100% ili % udjela) kao dva zasebna reda.'
-        ],
-        trap: 'Ako u računima napišeš POGON-MO, a ovdje ga nisi upisao, sistem će javiti da je entitet nesvrstan.'
+        trap: 'Neslaganje šifre entiteta u računima i registru ostavlja stavke van konsolidovanog pregleda.'
       },
       tab2: {
-        target: 'help-tab2',
-        tabId: 'tab-scope12',
-        title: '2. Scope 1/2 — MJESEČNI ili GODIŠNJI računi, struja, gorivo, voda i otpad',
-        rule: 'Za SVAKI račun biraš SAMO JEDNU kategoriju. Nikad ne trpaš struju i gorivo u isti red.',
-        periodNote: 'MJESEČNO vs GODIŠNJE: Uvijek unosiš stvarni datum „Period od – do” SA RAČUNA. Ako imaš 12 mjesečnih računa za struju (Jan–Dec), unosiš 12 redova (svaki sa svojim mjesecom) da bi matrica brojila Jan–Dec bila tačna. Ako firma ima samo jedan godišnji obračun (npr. 01.01.2026.–31.12.2026.), unosiš 1 red. Za više računa u nizu koristi „OK — Dodaj u listu”, pa „Sačuvaj sve i obračunaj”.',
+        target: 'help-tab2', tabId: 'tab-scope12',
+        title: '2. Scope 1/2 — računi, brojila, voda i otpad',
+        rule: 'Svaki račun unosi se u zasebnoj kategoriji sa tačnim datumskim rasponom (period_from – period_to).',
+        periodNote: 'Mjesečni računi se unose po mjesecu radi popunjavanja matrice Jan–Dec; godišnji zbir samo ako nema mjesečnih.',
         fields: [
-          ['Brojilo (meter_id)', 'Ako imaš više satova, daj im različita imena (STRUJA-1, STRUJA-2). Za gorivo možeš staviti VOZILA.'],
-          ['Kategorija', 'SAMO JEDNA: Električna energija/grijanje = Scope 2; dizel, benzin, gas, lož-ulje, đubriva, stoka = Scope 1; voda/otpad = posebne evidencije.'],
-          ['VT / NT / Količina', 'Ako na računu za struju piše VT i NT, upiši oba. Ako piše samo ukupno (npr. 600 L dizela), upiši u Količina.'],
-          ['Iznos bez PDV-a', 'Neto iznos sa računa (bez PDV-a). PDV se ne računa u emisije.'],
-          ['Dokaz ID / + Upload dokaz', 'Klikni „+ Upload dokaz” da zakačiš PDF/sliku računa (do 8 MB) i dobiješ EV-... ID.'],
-          ['Akontacija (OK / EST)', 'Biraj „Da (EST)” ako je račun procjena. Kad stigne konačni obračun, koristi „Zamijeni duplikat / Korekcija”.']
+          ['Brojilo (meter_id)', 'Oznaka mjernog mjesta ili voznog parka.'],
+          ['VT / NT / Količina', 'Za struju unesi VT i NT ako su razdvojeni; inače ukupnu količinu.'],
+          ['Dokaz ID', 'Povezuje račun sa Drive dokazom (EV-...).'],
+          ['Akontacija (OK / EST)', 'Označava procjenu do konačnog obračuna.']
         ],
-        examples: [
-          'Mjesečni račun za struju (mart): ENT-MAT, STRUJA-1, Električna energija, 2026-03-01 do 2026-03-31, VT 800, NT 400, kWh, 210 KM, OK.',
-          'Račun za dizel (april): ENT-MAT, VOZILA, Dizel, 2026-04-01 do 2026-04-30, Količina 350, L, 770 KM, OK.'
-        ],
-        trap: 'Isti mjesec + isto brojilo + ista kategorija = sistem blokira kao duplikat. Ako imaš dva računa u istom mjesecu, promijeni brojilo ili koristi korekciju.'
+        trap: 'Duplikat istog perioda, brojila i kategorije se blokira osim ako se eksplicitno koristi korekcija.'
       },
       tab3: {
-        target: 'help-tab3',
-        tabId: 'tab-scope3',
-        title: '3. Scope 3 — nabavke, prevoz, putovanja, izvor/GWP faktora i izostavljanja',
-        rule: 'Za svaku nabavku/aktivnost biraš JEDNU kategoriju (S3_01–S3_15) i JEDNU metodu. Više različitih nabavki = više redova.',
-        periodNote: 'Najčešće se unosi GODIŠNJI zbir za period (npr. ukupni troškovi službenih putovanja u 2026.), ali ako imaš mjesečne zbirne fakture dobavljača, može i mjesečno — samo ne unosi isti račun dvaput.',
+        target: 'help-tab3', tabId: 'tab-scope3',
+        title: '3. Scope 3 — kategorije, metode i metapodaci faktora',
+        rule: 'Izaberi kategoriju (S3_01–S3_15) i metodu (activity, spend, average-data) bez dupliranja Scope 1/2.',
+        periodNote: 'Unosi se za period uz izvor, godinu, region i GWP bazu faktora.',
         fields: [
-          ['Kategorija (S3_01–S3_15)', 'SAMO JEDNA: S3_01 roba/usluge, S3_02 kapitalna dobra, S3_03 goriva/energija WTT, S3_04 ulazni prevoz, S3_05 otpad, S3_06 službena putovanja, S3_07 dolazak radnika, S3_09 izlazni prevoz, S3_12 zbrinjavanje.'],
-          ['Metoda', 'activity = znaš fizičku količinu (kg, t, km, kWh). spend = znaš samo KM bez PDV-a. average-data = procjena po prosjeku.'],
-          ['Faktor', 'Ako ne znaš tačan faktor, ostavi prazno (auto). Ne nagađaj brojeve.'],
-          ['Izvor + Godina + Region + GWP', 'NOVO za reviziju: Uvijek napiši odakle je faktor (npr. DEFRA/GHG), koja je godina izdanja (npr. 2026), za koji region važi (EU / Global / BiH) i koju GWP bazu koristi (IPCC AR5 ili AR6).'],
-          ['Izostavljanje', 'Biraj JEDNU opciju SAMO ako tu kategoriju uopšte ne računaš (npr. Nedostupnost podataka) i upiši razlog u Napomenu.']
+          ['Faktor', 'Opcionalni prilagođeni faktor (kgCO₂e/jed); ako je prazno, koristi se katalog/podrazumijevano.'],
+          ['Izostavljanje', 'Obavezan razlog i napomena kada se kategorija ne iskazuje.']
         ],
-        examples: [
-          'Službena putovanja (avion/hotel/karte): S3_06, metoda spend, Iznos 4500 KM, Izvor DEFRA/GHG, Godina 2026, Region EU/Global, GWP AR5, Napomena „Godišnji trošak karata i smještaja 2026”.',
-          'Nemaš podatke za franšize: S3_14, Izostavljanje „Nije primjenjivo”, Napomena „Firma nema franšize”.'
-        ],
-        trap: 'Ne unosi u Scope 3 sopstveni dizel ili struju koji su već uneseni u Tab 2 (dvostruko brojanje). Ako koristiš faktor iz starije godine, revizor će tražiti objašnjenje.'
+        trap: 'Ne miješati sopstvenu potrošnju (Scope 1/2) u Scope 3.'
       },
       tab4: {
-        target: 'help-tab4',
-        tabId: 'tab-gri3',
-        title: '4. GRI 3 Materijalnost (3-1/3-2) i upravljanje temama (GRI 3-3)',
-        rule: 'Prvo u gornjoj tabeli unosiš svaki uticaj u POSEBAN red. Zatim, u donjem dijelu (GRI 3-3), za SVAKU temu koja je dobila oznaku DA (Materijalno) unosiš kako firma njome upravlja.',
-        periodNote: 'Procjena materijalnosti i GRI 3-3 planovi rade se JEDNOM za izvještajni period (godinu), pa se ažuriraju kad se promijene ciljevi ili realizuju mjere.',
+        target: 'help-tab4', tabId: 'tab-gri3',
+        title: '4. GRI 3 Materijalnost (3-1/3-2) i GRI 3-3',
+        rule: 'Za „Stvaran” uticaj obavezni su obrazloženje i Dokaz ID. Za materijalne teme (DA) popunjava se GRI 3-3.',
+        periodNote: 'Ažurira se za period i odobrava prije zaključavanja.',
         fields: [
-          ['Naziv uticaja', 'Konkretan opis šta se dešava (npr. „Emisije iz voznog parka”, „Povrede na radu u pogonu”, „Kašnjenje isplata dobavljačima”).'],
-          ['Grupa teme', 'Npr. Okoliš, Ljudi / HR, Upravljanje, Lanac snabdijevanja, Kupci / Kvalitet.'],
-          ['Tip (Stvaran vs Potencijalan)', 'Stvaran = već se dešava u praksi (OBAVEZNO obrazloženje i Dokaz ID). Potencijalan = može se desiti u budućnosti.'],
-          ['Ocjene (1–5)', 'Obim (koliko je dubok uticaj), Doseg (koliko ljudi/površine zahvata), Nepopravljivost (može li se popraviti), Vjerovatnoća (koliko je realno da se desi).'],
-          ['Prag materijalnosti & Override', 'Podrazumijevano 9. Ako je skor ≥ praga, tema je materijalna. Override popunjavaš samo ako tema ispod praga ipak ide u izvještaj.'],
-          ['GRI 3-3 (NOVO): Odgovorni, Cilj, Status', 'Za svaku materijalnu temu biraš je iz padajućeg menija, upisuješ ko je odgovoran (npr. BZR / Direktor), konkretan cilj s rokom i trenutni status (U toku / Planirano / Ostvareno / Kasni).'],
-          ['GRI 3-3 (NOVO): Politike, Akcije, KPI', 'Politike = pravilnik koji pokriva temu. Akcije = šta konkretno radite ove godine (npr. LED rasvjeta, obuke). KPI = kako mjerite uspjeh (npr. % manje kWh/ha ili broj povreda).']
+          ['Prag i override', 'Rezultat ≥ praga označava materijalnost; izuzetak zahtijeva override_reason.'],
+          ['GRI 3-3', 'Odgovorni, cilj, status, politike, akcije i KPI.']
         ],
-        examples: [
-          'Stvaran uticaj (3-1/3-2): „Potrošnja električne energije i emisije CO₂”, Okoliš, Negativan, Stvaran, Obim 4, Doseg 4, Nepopravljivost 3, Dokaz EV-012 + obrazloženje.',
-          'GRI 3-3 za tu istu temu: Odgovorni „Tehnički direktor”, Cilj „Smanjiti potrošnju struje 10% do 2028.”, Status „U toku”, Politike „Interna politika energetske efikasnosti”, Akcije „Zamjena rasvjete u LED i redovan servis mašina”, KPI „kWh / tona proizvoda na godišnjem nivou”.'
-        ],
-        trap: 'Ako klikneš „Sačuvaj uticaj” za Stvaran uticaj bez Dokaz ID i obrazloženja, sistem će ga odbiti. Takođe, tema se neće pojaviti u GRI 3-3 padajućem meniju dok je ne označiš kao materijalnu (skor ≥ praga ili override).'
+        trap: 'Zaključavanje i odobrenje liste materijalnih tema zahtijevaju odgovarajuću RBAC ulogu.'
       },
       tab5: {
-        target: 'help-tab5',
-        tabId: 'tab-survey',
-        title: '5. Anketa dionika — smije li više tema i kako se šalje',
-        rule: 'DA — u kvačicama (checkbox) možeš označiti VIŠE tema (obično 5–15 najvažnijih da ljudi ne odustanu). Ispitanik u anketi daje JEDNU ocjenu (1–5) po temi.',
-        periodNote: 'Pokreće se jednom godišnje pred izradu izvještaja. Ne mijenjaj spisak tema usred prikupljanja odgovora.',
+        target: 'help-tab5', tabId: 'tab-survey',
+        title: '5. Anketa dionika',
+        rule: 'Odaberi teme, sačuvaj konfiguraciju, podijeli link i poveži rezultate sa GRI 3-1.',
+        periodNote: 'Jednom po ciklusu procjene materijalnosti.',
         fields: [
-          ['Filter dugmad', 'Brzi odabir po grupi (Industrija, HR, Finansije) + „+ Dodaj” za svoju temu.'],
-          ['Ključ ankete', 'Jedinstvena oznaka (npr. SRV-2026). Za novu godinu koristi SRV-2027.'],
-          ['Link ankete', 'Prvo sačuvaj konfiguraciju, pa kopiraj link i pošalji zaposlenima, kupcima i dobavljačima.'],
-          ['Poveži sa GRI 3', 'Kad stignu odgovori, klikni „Učitaj rezultate ankete”, pa „Poveži rezultate kao signal za GRI 3”.']
+          ['Ključ ankete', 'Jedinstveni identifikator (npr. SRV-2026).'],
+          ['Rezultati', 'Prosjek (1–5) i broj odgovora po temi.']
         ],
-        examples: [
-          'Označeno 10 tema (Energija, Otpad, BZR, Obuke, Korupcija, Lokalni dobavljači...), Ključ SRV-2026 → generišeš link → pošalješ na 20 adresa.'
-        ],
-        trap: 'Ako ne učitaš rezultate prije povezivanja, nema šta da se prebaci u GRI 3-1.'
+        trap: 'Zaključan period onemogućava javno podnošenje odgovora.'
       },
       tab6: {
-        target: 'help-tab6',
-        tabId: 'tab-gri2',
-        title: '6. GRI 2 Upravljanje & HR — šta ide u svako polje',
-        rule: 'Svako polje popunjava nadležni odjel (Uprava, HR, Finansije, Pravna). Ako neki podatak nemate, ne izmišljajte.',
-        periodNote: 'Ažurira se za cijeli izvještajni period (stanje na kraju godine ili godišnji zbir).',
+        target: 'help-tab6', tabId: 'tab-gri2',
+        title: '6. GRI 2 Upravljanje & HR',
+        rule: 'Unosi se dokumentovano stanje organizacije (2-1 do 2-30).',
+        periodNote: 'Za cijeli izvještajni period.',
         fields: [
-          ['Pravni naziv i sjedište (2-1)', 'Tačan naziv iz sudskog registra i adresa/država sjedišta.'],
-          ['Assurance politika (2-5)', 'Da li je izvještaj provjeravao eksterni revizor ili samo interna kontrola.'],
-          ['Lanac vrijednosti (2-6)', 'Ko su glavni dobavljači i kupci, kako funkcioniše nabavka.'],
-          ['Zaposleni / HR (2-7, 2-8, 2-30)', 'Ukupan broj radnika, ugovori, kolektivni ugovor (uskladi sa kadrovskom).'],
-          ['Uprava, naknade, politike, angažman', 'Struktura upravljanja (2-9), odnos naknada (2-21), strategija (2-22), angažman dionika (2-29). Ostale objave su u poljima ispod.']
+          ['2-1, 2-5, 2-6, 2-7, 2-9, 2-21, 2-22, 2-29', 'Glavni set objava u gornjem bloku.'],
+          ['Ostale objave', 'Dopunska polja u donjem bloku.']
         ],
-        examples: [
-          '2-1: „Eko Med d.o.o.”, „Sarajevo, BiH” | 2-7: „24 zaposlena (18 neodređeno, 6 određeno), nema kolektivnog ugovora”.'
-        ],
-        trap: 'Greška prava pri snimanju znači da tvoj nalog u RBAC nema dozvolu za taj odjel.'
+        trap: 'Prava upisa zavise od RBAC uloge i odjela.'
       },
       tab7: {
-        target: 'help-tab7',
-        tabId: 'tab-readiness',
-        title: '7. Readiness, 2-4 i Faktori — kontrola prije zaključavanja',
-        rule: 'Ovdje ne unosiš račune — provjeravaš šta fali i zamrzavaš faktore.',
-        periodNote: 'Radi se na kraju perioda kad su svi računi i teme uneseni.',
+        target: 'help-tab7', tabId: 'tab-readiness',
+        title: '7. Readiness, GRI 2-4 i zamrzavanje faktora',
+        rule: 'Provjera kompletnosti, snapshot faktora i kontrolisano ponovno iskazivanje.',
+        periodNote: 'Prije finalnog odobrenja i zaključavanja.',
         fields: [
-          ['Readiness lista', 'Pokazuje OK ili FALI za 5 ključnih stavki.'],
-          ['Zamrzni faktore', 'Čuva kopiju emisionih faktora da se naknadno ne mijenjaju.'],
-          ['GRI 2-4 Ponovno iskazivanje', 'Koristi SAMO ako ispravljaš već zaključan raniji period, uz obavezan razlog.']
+          ['Zamrzni faktore', 'Čuva snapshot emisionih faktora uz reporting_periods.'],
+          ['GRI 2-4', 'Otvara zaključani period uz obavezan razlog i audit_diff zapis.']
         ],
-        examples: [
-          'GRI 2-4 razlog: „Naknadno dostavljen konačni obračun struje za novembar/decembar 2026.”'
-        ],
-        trap: 'Ne otvaraj zaključan period bez pisane napomene za reviziju.'
+        trap: 'GRI 2-4 koristiti samo za stvarne korekcije ranijeg perioda.'
       },
       tab8: {
-        target: 'help-tab8',
-        tabId: 'tab-index',
-        title: '8. Content Index (svih 30 GRI 2 objava) & Izvještaj',
-        rule: 'Ovdje vidiš pregled pokrivenosti SVIH 30 objava GRI 2 (2-1 do 2-30), GRI 3 (3-1 do 3-3) i ključnih tematskih standarda. Status se automatski ažurira iz podataka koje si unio.',
-        periodNote: 'Statement of use je zvaničan tek kad je period zaključan i lista materijalnih tema odobrena.',
+        target: 'help-tab8', tabId: 'tab-index',
+        title: '8. Content Index & Izvještaj',
+        rule: 'Pregled pokrivenosti, Statement of use i generisanje Markdown nacrta.',
+        periodNote: 'Zvaničan Statement of use tek nakon zaključavanja i odobrenja.',
         fields: [
-          ['Content Index CSV', 'Izvoz kompletne tabele za revizora — šta je ispunjeno, a šta nedostaje.'],
-          ['Generiši nacrt', 'Pravi bogat Markdown izvještaj sa Statement of use, GRI 2 podacima, KPI-jevima, Scope 3 tabelom, materijalnim temama i GRI 3-3 planovima.']
+          ['CSV izvoz', 'Tabela za eksternu provjeru.'],
+          ['Nacrt izvještaja', 'Objedinjuje GRI 2, KPI, intenzitete, Scope 3, GRI 3-2 i GRI 3-3.']
         ],
-        examples: [
-          'Klikni „Generiši Markdown/HTML nacrt” pa kopiraj tekst u Word/Google Doc za finalno oblikovanje i dodavanje grafika.'
-        ],
-        trap: 'Ako piše „NACRT / NEPOTVRĐENO”, period još nije zaključan ili nije odobrena materijalnost.'
+        trap: 'Oznaka NACRT / NEPOTVRĐENO ostaje dok nisu ispunjeni uslovi.'
       },
       tab9: {
-        target: 'help-tab9',
-        tabId: 'tab-evidence',
-        title: '9. Dokazi & Workflow — arhiva računa i zaključavanje',
-        rule: 'Uploaduj PDF/slike računa i potvrda (do 8 MB) i prati status perioda.',
-        periodNote: 'Redoslijed: Dokazi → Obračuni → Odobrenje tema → Recenzija → Odobrenje → Zaključavanje.',
+        target: 'help-tab9', tabId: 'tab-evidence',
+        title: '9. Dokazi & Workflow',
+        rule: 'Upload dokaza na Drive (max 8 MB) i tranzicije statusa (draft → review → approved → locked).',
+        periodNote: 'Zaključavanje zahtijeva 100% readiness.',
         fields: [
-          ['Upload dokaza', 'Vraća EV-... ID koji možeš vezati u Tab 2, 3 ili 4.'],
-          ['Workflow dugmad', 'draft → review → approved → locked.']
+          ['Upload dokaza', 'Kreira EV-... zapis i link na Drive.'],
+          ['Workflow', 'Kontrola statusa perioda na serveru.']
         ],
-        examples: [
-          'GRI kod: „GRI 302/305”, Naziv: „Račun EP BiH mart 2026”, Fajl: racun_03_2026.pdf.'
-        ],
-        trap: 'Zaključavanje će biti blokirano ako bilo koja stavka na Readiness listi piše FALI.'
+        trap: 'Nakon zaključavanja izmjene su blokirane bez GRI 2-4.'
       }
     };
 
     function renderInlineChapterGuides() {
-      Object.entries(CHAPTER_GUIDES).forEach(([key, g]) => {
+      Object.values(CHAPTER_GUIDES).forEach(g => {
         const el = document.getElementById(g.target);
         if (!el) return;
         el.innerHTML = `
           <details class="chapter-help">
-            <summary>${escapeHtml(g.title)} — klikni za detaljno uputstvo i primjere (kao za početnika)</summary>
+            <summary>${escapeHtml(g.title)} — uputstvo i pravila</summary>
             <div class="chapter-help-body">
+              <div class="help-box"><h4>Pravilo</h4><div>${escapeHtml(g.rule)}</div></div>
+              <div class="help-box"><h4>Periodičnost</h4><div>${escapeHtml(g.periodNote)}</div></div>
               <div class="help-box">
-                <h4>1. Pravilo izbora (jedno ili više)</h4>
-                <div>${escapeHtml(g.rule)}</div>
-              </div>
-              <div class="help-box">
-                <h4>2. Mjesečno ili godišnje (kad se šta unosi)</h4>
-                <div>${escapeHtml(g.periodNote)}</div>
-              </div>
-              <div class="help-box">
-                <h4>3. Objašnjenje svakog polja</h4>
+                <h4>Polja</h4>
                 <div class="help-grid">
                   ${(g.fields || []).map(([k, v]) => `<div class="help-box" style="background:#f8fafc"><strong>${escapeHtml(k)}:</strong> ${escapeHtml(v)}</div>`).join('')}
                 </div>
               </div>
-              <div class="help-example">
-                <h4>4. Konkretni primjeri popunjavanja</h4>
-                <ul style="margin:0;padding-left:18px">${(g.examples || []).map(ex => `<li>${escapeHtml(ex)}</li>`).join('')}</ul>
-              </div>
-              <div class="help-trap">
-                <h4>5. Najčešća zamka i kako je izbjeći</h4>
-                <div>${escapeHtml(g.trap)}</div>
-              </div>
+              <div class="help-trap"><h4>Napomena za reviziju</h4><div>${escapeHtml(g.trap)}</div></div>
             </div>
           </details>
         `;
       });
     }
 
-    function fillGri3Example(mode) {
-      if (mode === 'actual') {
-        document.getElementById('impTitle').value = 'PRIMJER – Emisije CO₂ iz potrošnje električne energije i goriva';
-        document.getElementById('impGroup').value = 'Okoliš';
-        document.getElementById('impDir').value = 'Negativan';
-        document.getElementById('impType').value = 'Stvaran';
-        document.getElementById('impScope').value = '4';
-        document.getElementById('impReach').value = '4';
-        document.getElementById('impIrrem').value = '3';
-        document.getElementById('impLike').value = '5';
-        document.getElementById('impHr').value = 'false';
-        document.getElementById('impBasis').value = 'Firma troši električnu energiju i gorivo za rad pogona i vozila, što direktno stvara Scope 1 i Scope 2 emisije prema računima za 2026. godinu.';
-        setBanner('Popunjen primjer za STVARAN uticaj (provjeri Dokaz ID i klikni Sačuvaj uticaj).', 'info');
-      } else {
-        document.getElementById('impTitle').value = 'PRIMJER – Povrede na radu i nezgode u proizvodnji';
-        document.getElementById('impGroup').value = 'Ljudi / HR';
-        document.getElementById('impDir').value = 'Negativan';
-        document.getElementById('impType').value = 'Potencijalan';
-        document.getElementById('impScope').value = '5';
-        document.getElementById('impReach').value = '3';
-        document.getElementById('impIrrem').value = '4';
-        document.getElementById('impLike').value = '3';
-        document.getElementById('impHr').value = 'true';
-        document.getElementById('impBasis').value = 'Rad sa mašinama, opremom i transportom nosi rizik od povreda ako se ne poštuju procedure zaštite na radu.';
-        setBanner('Popunjen primjer za POTENCIJALAN uticaj (klikni Sačuvaj uticaj).', 'info');
-      }
-    }
-
     const GUIDE_SECTIONS = Object.entries(CHAPTER_GUIDES).map(([key, g]) => ({
-      id: key,
-      tabId: g.tabId,
-      title: g.title,
-      summary: g.rule + ' | ' + g.periodNote,
-      fields: g.fields,
-      examples: g.examples,
-      note: g.trap
+      id: key, tabId: g.tabId, title: g.title, summary: g.rule + ' | ' + g.periodNote, fields: g.fields, note: g.trap
     }));
     let activeGuideSection = 'all';
 
@@ -1004,7 +890,6 @@
       backdrop.classList.toggle('open', shouldOpen);
       if (shouldOpen) { renderGuideNav(); renderGuideDrawer(); }
     }
-
     function selectGuideSection(id) {
       activeGuideSection = id;
       renderGuideNav();
@@ -1015,7 +900,6 @@
         showTab(current.tabId, btn || null);
       }
     }
-
     function renderGuideNav() {
       const nav = document.getElementById('guideNav');
       nav.innerHTML = [
@@ -1023,14 +907,13 @@
         ...GUIDE_SECTIONS.map((s, i) => `<button type="button" class="guide-chip ${activeGuideSection === s.id ? 'active' : ''}" onclick="selectGuideSection('${s.id}')">Tab ${i + 1}</button>`)
       ].join('');
     }
-
     function renderGuideDrawer() {
       const q = (document.getElementById('guideSearch')?.value || '').trim().toLowerCase();
       const body = document.getElementById('guideBody');
       const filtered = GUIDE_SECTIONS.filter(s => {
         if (activeGuideSection !== 'all' && s.id !== activeGuideSection) return false;
         if (!q) return true;
-        return [s.title, s.summary, s.note || '', ...(s.fields || []).flat(), ...(s.examples || [])].join(' ').toLowerCase().includes(q);
+        return [s.title, s.summary, s.note || '', ...(s.fields || []).flat()].join(' ').toLowerCase().includes(q);
       });
       body.innerHTML = filtered.length ? filtered.map(s => `
         <section class="guide-section">
@@ -1040,8 +923,7 @@
           </div>
           <div class="meta" style="color:#475569;margin-bottom:8px">${escapeHtml(s.summary)}</div>
           ${(s.fields || []).map(([lbl, desc]) => `<div class="help-box" style="margin-bottom:6px"><strong>${escapeHtml(lbl)}:</strong> ${escapeHtml(desc)}</div>`).join('')}
-          ${(s.examples && s.examples.length) ? `<div class="help-example" style="margin-bottom:6px"><strong>Primjeri:</strong><ul style="margin:4px 0 0;padding-left:18px">${s.examples.map(e => `<li>${escapeHtml(e)}</li>`).join('')}</ul></div>` : ''}
-          ${s.note ? `<div class="help-trap"><strong>Zamka:</strong> ${escapeHtml(s.note)}</div>` : ''}
+          ${s.note ? `<div class="help-trap"><strong>Napomena:</strong> ${escapeHtml(s.note)}</div>` : ''}
         </section>
       `).join('') : '<div class="banner warn">Nema rezultata.</div>';
     }
@@ -1075,32 +957,32 @@
       if (method === 'spend') {
         unitEl.value = 'KM';
         qtyLbl.textContent = 'Količina (opciono)';
-        qtyHint.textContent = 'Kod spend metode obično ostaje 0';
+        qtyHint.textContent = 'Za spend metodu obično 0';
         unitHint.textContent = 'Valuta: KM (bez PDV-a)';
         kmLbl.textContent = 'Iznos bez PDV (KM)';
-        kmHint.textContent = 'OBAVEZNO: upiši iznos fakture u KM';
+        kmHint.textContent = 'Neto iznos fakture u KM';
         factorLbl.textContent = 'Faktor (kgCO₂e / KM)';
-        factorHint.textContent = 'Emisija po 1 KM (ili ostavi auto)';
+        factorHint.textContent = 'Emisija po 1 KM (ili auto)';
         factorInput.placeholder = 'auto (kgCO₂e/KM)';
       } else if (method === 'average-data') {
         unitEl.value = defaultUnit;
         qtyLbl.textContent = `Prosječna količina (${defaultUnit})`;
-        qtyHint.textContent = 'Procjena iz prosjeka sektora/uzorka';
+        qtyHint.textContent = 'Procjena iz prosjeka';
         unitHint.textContent = `Jedinica za ${cat}`;
         kmLbl.textContent = 'Referentni iznos / km (KM)';
-        kmHint.textContent = 'Ne miješati km i KM u istom unosu';
+        kmHint.textContent = 'Referentni podatak';
         factorLbl.textContent = `Faktor (kgCO₂e / ${defaultUnit})`;
         factorHint.textContent = 'Prosječni faktor po jedinici';
         factorInput.placeholder = `auto (kgCO₂e/${defaultUnit})`;
       } else {
         unitEl.value = defaultUnit;
         qtyLbl.textContent = `Količina (${defaultUnit})`;
-        qtyHint.textContent = 'Fizička aktivnost iz računa/evidencije';
+        qtyHint.textContent = 'Fizička aktivnost iz evidencije';
         unitHint.textContent = `Preporučeno za ${cat}`;
-        kmLbl.textContent = 'Iznos / km (samo referenca)';
-        kmHint.textContent = 'Za activity drži se kolone Količina i Jedinica';
+        kmLbl.textContent = 'Iznos / km (referenca)';
+        kmHint.textContent = 'Za activity primarna je količina';
         factorLbl.textContent = `Faktor (kgCO₂e / ${defaultUnit})`;
-        factorHint.textContent = 'Uvijek kgCO₂e po odabranoj jedinici';
+        factorHint.textContent = 'kgCO₂e po odabranoj jedinici';
         factorInput.placeholder = `auto (kgCO₂e/${defaultUnit})`;
       }
     }
@@ -1140,12 +1022,12 @@
 
     let STATE = {
       user: null, periodStatus: 'draft',
-      data: { organizations: [], reporting_periods: [], entities: [], activity_inputs: [], scope3_inputs: [], material_impacts: [], gri_disclosures: [], evidence: [], audit_diff: [] },
+      data: { organizations: [], reporting_periods: [], entities: [], activity_inputs: [], scope3_inputs: [], material_impacts: [], gri_disclosures: [], omissions_log: [], topic_metrics: [], topic_targets: [], evidence: [], audit_diff: [] },
       localMeta: { sector: 'general', scope3Factors: {}, materialApproval: null, frozenFactors: null, surveyResults: [], intensityInputs: { prodT: 0, landHa: 0, revKm: 0 }, queueScope12: [], queueScope3: [] }
     };
 
     function escapeHtml(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
-    function draftKey() { return 'gri_v311_draft_' + (document.getElementById('periodInput').value.trim() || 'PER-2026'); }
+    function draftKey() { return 'gri_v312_draft_' + (document.getElementById('periodInput').value.trim() || 'PER-2026'); }
     function saveDraftLocal(showMsg = false) {
       try { localStorage.setItem(draftKey(), JSON.stringify({ state: STATE, savedAt: new Date().toISOString() })); if (showMsg) setBanner('Lokalni draft sačuvan.', 'ok'); } catch (_) {}
     }
@@ -1156,6 +1038,7 @@
         const parsed = JSON.parse(raw);
         if (parsed && parsed.state) {
           STATE = Object.assign(STATE, parsed.state);
+          STATE.data = Object.assign({ organizations: [], reporting_periods: [], entities: [], activity_inputs: [], scope3_inputs: [], material_impacts: [], gri_disclosures: [], omissions_log: [], topic_metrics: [], topic_targets: [], evidence: [], audit_diff: [] }, STATE.data || {});
           STATE.localMeta = Object.assign({ sector: 'general', scope3Factors: {}, materialApproval: null, frozenFactors: null, surveyResults: [], intensityInputs: { prodT: 0, landHa: 0, revKm: 0 }, queueScope12: [], queueScope3: [] }, STATE.localMeta || {});
           const ii = STATE.localMeta.intensityInputs || {};
           if (ii.prodT) document.getElementById('actProdT').value = ii.prodT;
@@ -1198,7 +1081,7 @@
         const periodId = document.getElementById('periodInput').value.trim();
         const r = await authPost('load_state', { periodId });
         STATE.user = r.user; STATE.periodStatus = r.period_status || 'draft';
-        STATE.data = Object.assign({ organizations: [], reporting_periods: [], entities: [], activity_inputs: [], scope3_inputs: [], material_impacts: [], gri_disclosures: [], evidence: [], audit_diff: [] }, r.data || {});
+        STATE.data = Object.assign({ organizations: [], reporting_periods: [], entities: [], activity_inputs: [], scope3_inputs: [], material_impacts: [], gri_disclosures: [], omissions_log: [], topic_metrics: [], topic_targets: [], evidence: [], audit_diff: [] }, r.data || {});
         STATE.localMeta.materialApproval = r.material_approval ? { actor: r.material_approval.approved_by, date: r.material_approval.approved_at } : null;
         STATE.localMeta.frozenFactors = r.frozen_factors || null;
         document.getElementById('frozenFactorsView').textContent = r.frozen_factors ? JSON.stringify(r.frozen_factors, null, 2) : 'Nije zamrznuto.';
@@ -1474,7 +1357,8 @@
         period_id: document.getElementById('periodInput').value.trim(), site: document.getElementById('s3Site').value.trim(), scope3_cat: cat,
         method: document.getElementById('s3Method').value, qty: document.getElementById('s3Qty').value, unit: document.getElementById('s3Unit').value,
         amount_km_no_vat: document.getElementById('s3Km').value, custom_factor_kgco2e: factorVal ? Number(factorVal) : null,
-        factor_source: `${factorSrcFull}${factorVal ? ' (' + factorVal + ')' : ''}`, is_estimate: document.getElementById('s3Est').value === 'true',
+        factor_source: baseSrc, factor_year: fYear, factor_region: fReg, gwp_basis: fGwp,
+        is_estimate: document.getElementById('s3Est').value === 'true',
         omission_reason: document.getElementById('s3Omit').value, evidence_id: document.getElementById('s3Ev').value.trim(), notes: document.getElementById('s3Notes').value.trim()
       };
     }
@@ -1512,15 +1396,17 @@
     function renderScope3() {
       const s3 = STATE.data.scope3_inputs || [], ind = document.getElementById('industrySelect').value;
       document.getElementById('s3IndustryWarn').innerHTML = (['food', 'manufacturing', 'agriculture'].includes(ind) && s3.length === 0) ? '<div class="banner warn">Upozorenje: za odabrani sektor Scope 3 kategorije imaju 0 unosa.</div>' : '';
-      document.getElementById('tblScope3').innerHTML = s3.map(r => `<tr><td>${escapeHtml(r.s3_id||'')}</td><td>${escapeHtml(r.site || '')}</td><td>${escapeHtml(r.scope3_cat||'')}</td><td>${escapeHtml(r.method || '')}</td><td>${escapeHtml(r.qty ?? '')} ${escapeHtml(r.unit||'')}</td><td>${escapeHtml(r.amount_km_no_vat ?? '')}</td><td>${escapeHtml(r.factor_source||'DEFRA/GHG')}</td><td>${r.is_estimate ? 'Procijenjeno' : 'Izmjereno'}</td><td>${escapeHtml(r.omission_reason||'—')}</td><td>${escapeHtml(r.calc_tco2e_s3 ?? '')}</td></tr>`).join('');
+      document.getElementById('tblScope3').innerHTML = s3.map(r => {
+        const meta = [r.factor_source, r.factor_year, r.factor_region, r.gwp_basis ? 'GWP:' + r.gwp_basis : ''].filter(Boolean).join(' | ');
+        return `<tr><td>${escapeHtml(r.s3_id||'')}</td><td>${escapeHtml(r.site || '')}</td><td>${escapeHtml(r.scope3_cat||'')}</td><td>${escapeHtml(r.method || '')}</td><td>${escapeHtml(r.qty ?? '')} ${escapeHtml(r.unit||'')}</td><td>${escapeHtml(r.amount_km_no_vat ?? '')}</td><td>${escapeHtml(meta||'—')}</td><td>${r.is_estimate ? 'Procijenjeno' : 'Izmjereno'}</td><td>${escapeHtml(r.omission_reason||'—')}</td><td>${escapeHtml(r.calc_tco2e_s3 ?? '')}</td></tr>`;
+      }).join('');
     }
     function exportScope3Csv() {
-      const rows = STATE.data.scope3_inputs || [], cols = ['s3_id','period_id','site','scope3_cat','method','qty','unit','amount_km_no_vat','factor_source','omission_reason','calc_tco2e_s3'];
+      const rows = STATE.data.scope3_inputs || [], cols = ['s3_id','period_id','site','scope3_cat','method','qty','unit','amount_km_no_vat','factor_source','factor_year','factor_region','gwp_basis','omission_reason','calc_tco2e_s3'];
       downloadCsv('scope3_inputs.csv', [cols.join(','), ...rows.map(r => cols.map(c => JSON.stringify(r[c] ?? '')).join(','))].join('\n'));
     }
 
     async function saveImpact() {
-      if (document.getElementById('impTitle').value.startsWith('PRIMJER')) { setBanner('Ovo je primjer. Prepravite ga podacima firme i uklonite riječ PRIMJER.', 'warn'); return; }
       const type = document.getElementById('impType').value, basis = document.getElementById('impBasis').value.trim(), ev = document.getElementById('impEv').value.trim();
       if (type === 'Stvaran' && (!basis || !ev)) { setBanner('Validacija: za „Stvaran” uticaj su obavezni obrazloženje i Dokaz ID.', 'err'); return; }
       const payload = { period_id: document.getElementById('periodInput').value.trim(), title: document.getElementById('impTitle').value.trim(), topic_group: document.getElementById('impGroup').value.trim(), direction: document.getElementById('impDir').value, impact_type: type, scope: Number(document.getElementById('impScope').value || 0), reach: Number(document.getElementById('impReach').value || 0), irremediability: Number(document.getElementById('impIrrem').value || 0), likelihood: Number(document.getElementById('impLike').value || 0), threshold: Number(document.getElementById('impThresh').value || 9), human_rights_bool: document.getElementById('impHr').value === 'true', evidence_id: ev, actual_basis_note: basis, override_reason: document.getElementById('impOverride').value.trim() };
@@ -1601,7 +1487,7 @@
     function renderSurveyTopics(selectedSet = null) {
       const box = document.getElementById('srvTopicsLibrary'); if (!box) return;
       const prevSelected = selectedSet || new Set(getSelectedSurveyTopics());
-      box.innerHTML = getAllSurveyGroups().map(g => `<div class="card" style="padding:12px"><strong style="display:block;margin-bottom:8px;color:#0f172a">${escapeHtml(g.group)}</strong><div style="display:grid;gap:6px">${g.topics.map(t => `<label style="flex-direction:row;align-items:center;gap:6px;font-weight:500;cursor:pointer"><input type="checkbox" class="srv-topic" value="${escapeHtml(t)}" ${(prevSelected.size?prevSelected.has(t):true)?'checked':''} onchange="updateSurveyCount()" style="width:auto"/><span>${escapeHtml(t)}</span></label>`).join('')}</div></div>`).join('');
+      box.innerHTML = getAllSurveyGroups().map(g => `<div class="card" style="padding:12px"><strong style="display:block;margin-bottom:8px;color:#0f172a">${escapeHtml(g.group)}</strong><div style="display:grid;gap:6px">${g.topics.map(t => `<label style="flex-direction:row;align-items:center;gap:6px;font-weight:500;cursor:pointer"><input type="checkbox" class="srv-topic" value="${escapeHtml(t)}" ${(prevSelected.size?prevSelected.has(t):false)?'checked':''} onchange="updateSurveyCount()" style="width:auto"/><span>${escapeHtml(t)}</span></label>`).join('')}</div></div>`).join('');
       updateSurveyCount();
     }
     function toggleAllSurveyTopics(checked) { document.querySelectorAll('.srv-topic').forEach(c => { c.checked = checked; }); updateSurveyCount(); }
@@ -1663,7 +1549,7 @@
 
     function renderReadiness() {
       const d = STATE.data || {};
-      const checks = [['Entiteti (GRI 2-2)', (d.entities || []).length > 0],['Računi / aktivnosti (GRI 102/103)', (d.activity_inputs || []).length > 0],['GRI 3 matrica uticaja', (d.material_impacts || []).length > 0],['Dokazi u registru', (d.evidence || []).length > 0],['Odobrena lista materijalnih tema', Boolean(STATE.localMeta.materialApproval)]];
+      const checks = [['Entiteti (GRI 2-2)', (d.entities || []).length > 0],['Računi / aktivnosti (GRI 302/305)', (d.activity_inputs || []).length > 0],['GRI 3 matrica uticaja', (d.material_impacts || []).length > 0],['Dokazi u registru', (d.evidence || []).length > 0],['Odobrena lista materijalnih tema', Boolean(STATE.localMeta.materialApproval)]];
       document.getElementById('kpiReady').textContent = Math.round((checks.filter(c => c[1]).length / checks.length) * 100) + '%';
       document.getElementById('readinessList').innerHTML = checks.map(([lbl, ok]) => `<li><span class="badge ${ok?'ok':'err'}">${ok ? 'OK' : 'FALI'}</span> ${escapeHtml(lbl)}</li>`).join('');
       return checks;
@@ -1679,7 +1565,7 @@
       try { await authPost('reopen_restatement_2_4', { periodId: document.getElementById('periodInput').value.trim(), reason }); STATE.periodStatus = 'draft'; renderContentIndexAndSou(); setBanner('Period otvoren po GRI 2-4.', 'ok'); } catch (e) { setBanner(e.message, 'err'); }
     }
 
-    const G2_MORE = {3:'Period, učestalost izvještavanja, datum objave i kontakt e-mail',4:'Šta je ispravljeno u odnosu na ranije izvještaje i zašto (ili: nema ispravki)',8:'Koliko radnika nisu zaposleni (agencija, kooperanti) i šta rade',10:'Kako se bira i imenuje najviše upravljačko tijelo',11:'Da li je predsjednik tog tijela ujedno i izvršni direktor',12:'Kako uprava nadzire uticaje na ljude, okoliš i ekonomiju',13:'Ko je zadužen za te uticaje i koliko često izvještava upravu',14:'Ko pregleda i odobrava ovaj izvještaj',15:'Kako se sprječava i prijavljuje sukob interesa',16:'Kako kritična pitanja dolaze do uprave i koliko ih je bilo',17:'Kako uprava stiče znanje o održivosti',18:'Kako se ocjenjuje rad uprave u vezi s uticajima',19:'Politika naknada za upravu i rukovodioce',20:'Ko i kako određuje naknade',23:'Obaveze iz politika, uključujući ljudska prava',24:'Kako se te obaveze provode u praksi',25:'Kako se ispravljaju negativni uticaji i rješavaju pritužbe',26:'Kako se može zatražiti savjet ili prijaviti zabrinutost',27:'Značajna kršenja zakona, kazne i njihov broj u periodu',28:'Članstva u udruženjima i komorama',30:'Procenat zaposlenih pokrivenih kolektivnim ugovorom'};
+    const G2_MORE = {3:'Period, učestalost izvještavanja, datum objave i kontakt e-mail',4:'Šta je ispravljeno u odnosu na ranije izvještaje i zašto',8:'Radnici koji nisu zaposleni (agencija, kooperanti)',10:'Imenovanje i izbor najvišeg upravljačkog tijela',11:'Predsjednik najvišeg upravljačkog tijela',12:'Nadzor upravljanja uticajima',13:'Delegiranje odgovornosti',14:'Pregled i odobravanje izvještaja',15:'Sukob interesa',16:'Komunikacija kritičnih zabrinutosti',17:'Kolektivno znanje uprave',18:'Evaluacija učinka uprave',19:'Politike naknada',20:'Proces određivanja naknada',23:'Obaveze iz politika',24:'Ugrađivanje obaveza iz politika',25:'Procesi za ublažavanje negativnih uticaja',26:'Mehanizmi za savjet i prijavu zabrinutosti',27:'Usklađenost sa zakonima i propisima',28:'Članstva u udruženjima',30:'Kolektivni ugovori'};
     function renderGri2More() {
       const box = document.getElementById('g2More');
       box.innerHTML = Object.entries(G2_MORE).map(([n, hint]) => {
@@ -1720,8 +1606,8 @@
           || (up === 'GRI 2-2' && hasEnt)
           || (up === 'GRI 2-5' && Boolean(document.getElementById('g2Assurance')?.value.trim()))
           || (up === 'GRI 3-2' && hasMat && Boolean(STATE.localMeta.materialApproval))
-          || (up === 'GRI 103' && (codes.has('GRI 302') || hasAct))
-          || (up === 'GRI 102' && (codes.has('GRI 305') || hasAct));
+          || (up === 'GRI 302' && hasAct)
+          || (up === 'GRI 305' && hasAct);
         return `<tr><td>${escapeHtml(code)}</td><td>${escapeHtml(title)}</td><td><span class="badge ${hit?'ok':'warn'}">${hit ? 'Ispunjeno' : 'Nedostaje'}</span></td><td>${hit ? 'Evidentirano' : 'Potreban unos / opravdanje'}</td></tr>`;
       }).join('');
       const period = document.getElementById('periodInput').value.trim(), orgName = document.getElementById('g2Name').value.trim() || 'Organizacija';
@@ -1741,7 +1627,7 @@
           return `- **${o.topic || d.field_key}** (${o.status || 'U toku'}): Cilj: ${o.target || '—'} | Odgovorni: ${o.owner || '—'} | Politike: ${o.policies || '—'} | Akcije: ${o.actions || '—'} | KPI: ${o.effectiveness || '—'}`;
         }).join('\n') || '- Nije još popunjeno';
       const s3Lines = (STATE.data.scope3_inputs || [])
-        .map(r => `- ${r.scope3_cat} (${r.method}): ${r.calc_tco2e_s3 ?? 0} tCO₂e | Izvor: ${r.factor_source || '—'}`)
+        .map(r => `- ${r.scope3_cat} (${r.method}): ${r.calc_tco2e_s3 ?? 0} tCO₂e | Izvor: ${[r.factor_source, r.factor_year, r.factor_region, r.gwp_basis].filter(Boolean).join(' / ') || '—'}`)
         .join('\n') || '- Nema Scope 3 unosa';
       document.getElementById('reportPreview').textContent =
 `# GRI Izvještaj — ${period} (Sektor: ${sector})
@@ -1810,7 +1696,7 @@ ${g33}`;
     });
 
     document.getElementById('periodInput').addEventListener('change', () => {
-      STATE.data = { organizations: [], reporting_periods: [], entities: [], activity_inputs: [], scope3_inputs: [], material_impacts: [], gri_disclosures: [], evidence: [], audit_diff: [] };
+      STATE.data = { organizations: [], reporting_periods: [], entities: [], activity_inputs: [], scope3_inputs: [], material_impacts: [], gri_disclosures: [], omissions_log: [], topic_metrics: [], topic_targets: [], evidence: [], audit_diff: [] };
       STATE.periodStatus = 'draft';
       STATE.localMeta = { sector: 'general', scope3Factors: {}, materialApproval: null, frozenFactors: null, surveyResults: [], intensityInputs: { prodT: 0, landHa: 0, revKm: 0 }, queueScope12: [], queueScope3: [] };
       ['actProdT','actLandHa','actRevKm'].forEach(id => document.getElementById(id).value = '');
