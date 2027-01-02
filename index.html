@@ -79,7 +79,7 @@
     .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 40; }
     .drawer-backdrop.open { display: block; }
     .guide-drawer {
-      position: fixed; top: 0; left: 0; bottom: 0; width: min(620px, 95vw);
+      position: fixed; top: 0; left: 0; bottom: 0; width: min(640px, 95vw);
       background: #ffffff; border-right: 1px solid var(--border); z-index: 50;
       transform: translateX(-100%); transition: transform 0.22s ease;
       display: flex; flex-direction: column; box-shadow: 12px 0 32px rgba(15, 23, 42, 0.22);
@@ -106,7 +106,7 @@
       <div class="meta" id="sessionInfo">Nije prijavljen | Draft: lokalno aktivan</div>
     </div>
     <div class="row no-print">
-      <input id="periodInput" value="PER-2026" style="width:115px" title="Period ID" />
+      <input id="periodInput" value="PER-2026" style="width:115px" title="Period ID (npr. PER-2026)" />
       <select id="industrySelect" style="width:155px" title="Sektor / Industrija">
         <option value="general">Opšte</option>
         <option value="agriculture">Poljoprivreda</option>
@@ -131,7 +131,7 @@
     <div class="guide-head">
       <div>
         <h2>Veliki vodič za radni sto (GRI v3.12)</h2>
-        <div class="meta">Objašnjenje polja, izbora, perioda i revizijskih pravila</div>
+        <div class="meta">Jednostavno objašnjenje svakog polja, izbora, roka i revizorske zamke</div>
       </div>
       <button class="secondary sm" onclick="toggleGuideDrawer(false)">✕ Zatvori</button>
     </div>
@@ -759,105 +759,126 @@
       tab1: {
         target: 'help-tab1', tabId: 'tab-entities',
         title: '1. Entiteti — registar i konsolidacija (GRI 2-2)',
-        rule: 'Za svaki pravni subjekt ili lokaciju bira se jedna metoda konsolidacije i udio (%).',
-        periodNote: 'Ažurira se za izvještajni period (ne unosi se mjesečno).',
+        rule: 'Ovdje upisuješ svaku firmu, pogon, podružnicu ili gazdinstvo koje ulazi u izvještaj. Ako firma ima samo jednu lokaciju, dovoljan je jedan entitet (npr. ENT-MAT).',
+        periodNote: 'Popunjava se jednom za izvještajni period (ne unosi se svaki mjesec).',
         fields: [
-          ['Šifra entiteta', 'Jedinstvena oznaka (npr. ENT-MAT) usklađena sa poljem Entitet u Scope 1/2/3.'],
-          ['Udio (%)', 'Procenat vlasništva/udjela (0–100).'],
-          ['Metoda konsolidacije', 'Puna konsolidacija, Proporcionalna ili Metoda udjela.'],
-          ['Vidljivost', 'Javni entitet ili Privatni (private_only).']
+          ['Šifra entiteta', 'Kratka oznaka bez razmaka (npr. ENT-MAT, POGON-1). Mora biti ista kao u polju „Entitet“ u tabovima 2 i 3.'],
+          ['Naziv', 'Zvanični naziv pravnog lica ili organizacione jedinice iz registra.'],
+          ['Lokacija', 'Grad, opština ili adresa gdje se jedinica nalazi.'],
+          ['Udio (%)', 'Koliko % vlasništva ili kontrole imate (0–100).'],
+          ['Metoda konsolidacije', 'Puna konsolidacija (100% uključeno), Proporcionalna (po udjelu %) ili Metoda udjela (za pridružena društva).'],
+          ['Vidljivost', 'Javni entitet ide u javni izvještaj; Privatni (private_only) ostaje za internu kontrolu.']
         ],
-        trap: 'Neslaganje šifre entiteta u računima i registru ostavlja stavke van konsolidovanog pregleda.'
+        example: 'ENT-MAT | Hamo d.o.o. | Sarajevo | 100% | Puna konsolidacija | Javni entitet.',
+        trap: 'Ako u računu piše ENT-1, a u entitetima ENT-MAT, taj račun neće ući u zbir po entitetu.'
       },
       tab2: {
         target: 'help-tab2', tabId: 'tab-scope12',
         title: '2. Scope 1/2 — računi, brojila, voda i otpad',
-        rule: 'Svaki račun unosi se u zasebnoj kategoriji sa tačnim datumskim rasponom (period_from – period_to).',
-        periodNote: 'Mjesečni računi se unose po mjesecu radi popunjavanja matrice Jan–Dec; godišnji zbir samo ako nema mjesečnih.',
+        rule: 'Svaki račun ili evidenciju unosiš posebno (struja, gorivo, voda, otpad, poljoprivreda) sa tačnim datumom od–do. Prvo klikneš „OK — Dodaj u listu“, a kad skupiš sve stavke, klikneš „Sačuvaj sve i obračunaj“.',
+        periodNote: 'Najbolje je unositi MJESEČNE račune (npr. 2026-01-01 do 2026-01-31) da se popuni matrica Jan–Dec. Godišnji zbir unosiš samo ako nemaš mjesečne.',
         fields: [
-          ['Brojilo (meter_id)', 'Oznaka mjernog mjesta ili voznog parka.'],
-          ['VT / NT / Količina', 'Za struju unesi VT i NT ako su razdvojeni; inače ukupnu količinu.'],
-          ['Dokaz ID', 'Povezuje račun sa Drive dokazom (EV-...).'],
-          ['Akontacija (OK / EST)', 'Označava procjenu do konačnog obračuna.']
+          ['Entitet', 'Šifra entiteta iz Taba 1 (npr. ENT-MAT).'],
+          ['Brojilo (meter_id)', 'Oznaka brojila, peći, cisterne ili vozila (npr. MAIN, KOMBI-1).'],
+          ['Kategorija', 'Vrsta potrošnje: struja, grijanje, gorivo, poljoprivredni ulazi, voda ili otpad.'],
+          ['Period od / do', 'Tačan raspon datuma sa računa ili putnog naloga.'],
+          ['VT / NT / Količina', 'Za dvotarifnu struju upiši VT i NT; za ostalo upiši ukupnu količinu u polje Količina.'],
+          ['Iznos bez PDV (KM)', 'Neto iznos sa računa (bez PDV-a) kao finansijska kontrola.'],
+          ['Dokaz ID', 'Klikni „+ Upload dokaz“ da zakačiš PDF/sliku računa (sistem sam upiše EV-... ID).'],
+          ['Akontacija', 'Ne (OK) = konačan račun; Da (EST) = procjena/akontacija dok ne stigne pravi račun.']
         ],
-        trap: 'Duplikat istog perioda, brojila i kategorije se blokira osim ako se eksplicitno koristi korekcija.'
+        example: 'ENT-MAT | STR-1 | elektricna_energija | 2026-01-01..2026-01-31 | VT 800, NT 400 | 210.50 KM | EV-001 | Ne (OK).',
+        trap: 'Sistem blokira duplikat (isti entitet + brojilo + kategorija + period). Ako ispravljaš grešku, koristi „Zamijeni duplikat / Korekcija“.'
       },
       tab3: {
         target: 'help-tab3', tabId: 'tab-scope3',
         title: '3. Scope 3 — kategorije, metode i metapodaci faktora',
-        rule: 'Izaberi kategoriju (S3_01–S3_15) i metodu (activity, spend, average-data) bez dupliranja Scope 1/2.',
-        periodNote: 'Unosi se za period uz izvor, godinu, region i GWP bazu faktora.',
+        rule: 'Ovdje idu indirektne emisije van vaših brojila (nabavka robe, transport, otpad kod trećih lica, putovanja, dolazak radnika). Izaberi kategoriju (S3_01–S3_15) i metodu koja odgovara podacima koje imaš.',
+        periodNote: 'Unosi se za cijeli izvještajni period (ili zbirno po ugovoru/dobavljaču). Obavezno upiši izvor, godinu, region i GWP bazu faktora.',
         fields: [
-          ['Faktor', 'Opcionalni prilagođeni faktor (kgCO₂e/jed); ako je prazno, koristi se katalog/podrazumijevano.'],
-          ['Izostavljanje', 'Obavezan razlog i napomena kada se kategorija ne iskazuje.']
+          ['Metoda izračuna', 'activity = fizička količina (t, L, km); spend = novčani iznos (KM); average-data = prosječna procjena.'],
+          ['Količina / Jedinica / KM', 'Kod spend metode glavni je iznos u KM; kod activity metode glavna je količina i jedinica.'],
+          ['Faktor (kgCO₂e/jed)', 'Ostavi prazno za automatski faktor ili upiši provjereni faktor iz odabrane baze.'],
+          ['Izvor / Godina / Region / GWP', 'Revizorski trag odakle je faktor (npr. DEFRA | 2026 | EU/Global | GWP:AR5).'],
+          ['Izostavljanje', 'Ako kategorija ne postoji ili se ne računa, izaberi razlog i upiši kratko objašnjenje u Napomenu.']
         ],
-        trap: 'Ne miješati sopstvenu potrošnju (Scope 1/2) u Scope 3.'
+        example: 'S3_06 | spend | 1450 KM | DEFRA/GHG | 2026 | EU/Global | AR5 | Izmjereno.',
+        trap: 'Nikad ne upisuj sopstvenu struju ili gorivo iz Taba 2 u Scope 3 — to je duplo brojanje.'
       },
       tab4: {
         target: 'help-tab4', tabId: 'tab-gri3',
         title: '4. GRI 3 Materijalnost (3-1/3-2) i GRI 3-3',
-        rule: 'Za „Stvaran” uticaj obavezni su obrazloženje i Dokaz ID. Za materijalne teme (DA) popunjava se GRI 3-3.',
-        periodNote: 'Ažurira se za period i odobrava prije zaključavanja.',
+        rule: 'Prvo u matrici unesi uticaje firme na ljude i okolinu (ocjene 1–5). Za „Stvaran“ uticaj su obavezni obrazloženje i Dokaz ID. Zatim u donjem dijelu (GRI 3-3) za svaku temu sa „Materijalno: DA“ upiši politiku, cilj, odgovornog, akcije i KPI.',
+        periodNote: 'Ažurira se jednom za period i mora biti odobreno („Odobri listu materijalnih tema“) prije zaključavanja.',
         fields: [
-          ['Prag i override', 'Rezultat ≥ praga označava materijalnost; izuzetak zahtijeva override_reason.'],
-          ['GRI 3-3', 'Odgovorni, cilj, status, politike, akcije i KPI.']
+          ['Obim, Doseg, Nepopravljivost, Vjerovatnoća', 'Svako polje ocjenjuješ od 1 do 5; skor računa značajnost u odnosu na prag.'],
+          ['Prag i Override razlog', 'Ako je uticaj ispod praga, a ipak ga želiš u listi, upiši jasan razlog zašto.'],
+          ['GRI 3-3 polja', 'Odgovorni (ko vodi), Cilj i rok, Status, Politike, Akcije i Praćenje efikasnosti (KPI).']
         ],
-        trap: 'Zaključavanje i odobrenje liste materijalnih tema zahtijevaju odgovarajuću RBAC ulogu.'
+        example: 'Emisije iz voznog parka | Stvaran | Negativan | Skor 27 | DA | EV-002 → GRI 3-3: BZR | -10% do 2027 | U toku.',
+        trap: 'Dok ne klikneš „Odobri listu materijalnih tema“, Readiness neće biti 100% i zaključavanje perioda će biti blokirano.'
       },
       tab5: {
         target: 'help-tab5', tabId: 'tab-survey',
         title: '5. Anketa dionika',
-        rule: 'Odaberi teme, sačuvaj konfiguraciju, podijeli link i poveži rezultate sa GRI 3-1.',
-        periodNote: 'Jednom po ciklusu procjene materijalnosti.',
+        rule: 'Štikliraj teme koje želiš pitati kupce, dobavljače, radnike ili zajednicu, generiši link i pošalji im. Kad stignu odgovori, učitaj ih i poveži kao signal za GRI 3-1.',
+        periodNote: 'Radi se jednom po ciklusu procjene materijalnosti (obično godišnje ili svake 2 godine).',
         fields: [
-          ['Ključ ankete', 'Jedinstveni identifikator (npr. SRV-2026).'],
-          ['Rezultati', 'Prosjek (1–5) i broj odgovora po temi.']
+          ['Ključ ankete', 'Oznaka ankete (npr. SRV-2026) da znaš čiji su odgovori.'],
+          ['Checkbox teme', 'Možeš koristiti filtere (Industrija, HR, Finansije) ili dodati svoju temu.'],
+          ['Poveži rezultate', 'Upisuje prosjek i broj odgovora kao dokaz konsultovanja dionika.']
         ],
-        trap: 'Zaključan period onemogućava javno podnošenje odgovora.'
+        example: 'SRV-2026 | Izabrano 8 tema → Generiši link → Učitaj rezultate → Poveži sa GRI 3-1.',
+        trap: 'Ako je period već zaključan na serveru, javna anketa možda neće moći upisati nove odgovore.'
       },
       tab6: {
         target: 'help-tab6', tabId: 'tab-gri2',
         title: '6. GRI 2 Upravljanje & HR',
-        rule: 'Unosi se dokumentovano stanje organizacije (2-1 do 2-30).',
+        rule: 'Ovdje upisuješ osnovne podatke o firmi, upravljanju, radnicima, platama, politikama i odnosima sa dionicima (GRI 2-1 do 2-30).',
         periodNote: 'Za cijeli izvještajni period.',
         fields: [
-          ['2-1, 2-5, 2-6, 2-7, 2-9, 2-21, 2-22, 2-29', 'Glavni set objava u gornjem bloku.'],
-          ['Ostale objave', 'Dopunska polja u donjem bloku.']
+          ['Glavni GRI 2 set', 'Pravni naziv, sjedište, assurance, lanac vrijednosti, zaposleni, uprava, naknade, strategija, dionici.'],
+          ['Ostale GRI 2 objave', 'Dopunska polja ispod — ako nešto ne postoji u firmi, napiši kratko obrazloženje.']
         ],
-        trap: 'Prava upisa zavise od RBAC uloge i odjela.'
+        example: '2-1: Hamo d.o.o., Sarajevo | 2-7: 18 zaposlenih | 2-29: Godišnji sastanci sa dobavljačima.',
+        trap: 'Neka polja zahtijevaju odgovarajuću ulogu (UPRAVA / HR / FIN / ADMIN) pri upisu na server.'
       },
       tab7: {
         target: 'help-tab7', tabId: 'tab-readiness',
         title: '7. Readiness, GRI 2-4 i zamrzavanje faktora',
-        rule: 'Provjera kompletnosti, snapshot faktora i kontrolisano ponovno iskazivanje.',
-        periodNote: 'Prije finalnog odobrenja i zaključavanja.',
+        rule: 'Kontrolna tabla prije zatvaranja izvještaja: provjeri šta fali, zamrzni emisione faktore da se ne mijenjaju naknadno, a GRI 2-4 koristi samo ako naknadno ispravljaš već zaključan period.',
+        periodNote: 'Izvršava se na kraju perioda, prije finalnog odobrenja i zaključavanja.',
         fields: [
-          ['Zamrzni faktore', 'Čuva snapshot emisionih faktora uz reporting_periods.'],
-          ['GRI 2-4', 'Otvara zaključani period uz obavezan razlog i audit_diff zapis.']
+          ['Zamrzni faktore', 'Pravi snimak (snapshot) faktora za taj period tako da revizor uvijek zna po čemu je računato.'],
+          ['GRI 2-4 Ponovno iskazivanje', 'Otvara zaključani period uz obavezan pisani razlog zašto se raniji broj mijenja.']
         ],
-        trap: 'GRI 2-4 koristiti samo za stvarne korekcije ranijeg perioda.'
+        example: 'Provjera 5/5 OK → Zamrzni faktore → Prelazak na Tab 8 i Tab 9.',
+        trap: 'GRI 2-4 nemoj koristiti za „sitne kozmetičke izmjene“ — svako otvaranje ostaje u revizijskom tragu.'
       },
       tab8: {
         target: 'help-tab8', tabId: 'tab-index',
         title: '8. Content Index & Izvještaj',
-        rule: 'Pregled pokrivenosti, Statement of use i generisanje Markdown nacrta.',
-        periodNote: 'Zvaničan Statement of use tek nakon zaključavanja i odobrenja.',
+        rule: 'Ovdje vidiš koje GRI objave su pokrivene, izvoziš Content Index CSV i generišeš Markdown nacrt izvještaja + Statement of use.',
+        periodNote: 'Statement of use ima oznaku NACRT / NEPOTVRĐENO sve dok lista tema nije odobrena i period zaključan.',
         fields: [
-          ['CSV izvoz', 'Tabela za eksternu provjeru.'],
-          ['Nacrt izvještaja', 'Objedinjuje GRI 2, KPI, intenzitete, Scope 3, GRI 3-2 i GRI 3-3.']
+          ['Izvezi Content Index CSV', 'Tabela spremna za Excel/revizora.'],
+          ['Generiši Markdown/HTML nacrt', 'Spaja GRI 2, KPI, intenzitete, Scope 3, GRI 3-2 i GRI 3-3 u jedan tekst.'],
+          ['Preuzmi Statement of use', 'Čuva zvaničnu izjavu o pozivanju na GRI standarde.']
         ],
-        trap: 'Oznaka NACRT / NEPOTVRĐENO ostaje dok nisu ispunjeni uslovi.'
+        example: 'Klik „Generiši Markdown/HTML nacrt“ → provjera brojeva → izvoz CSV/TXT.',
+        trap: 'Ako u tabeli piše „Nedostaje“, provjeri da li je podatak zaista upisan u odgovarajućem tabu.'
       },
       tab9: {
         target: 'help-tab9', tabId: 'tab-evidence',
         title: '9. Dokazi & Workflow',
-        rule: 'Upload dokaza na Drive (max 8 MB) i tranzicije statusa (draft → review → approved → locked).',
-        periodNote: 'Zaključavanje zahtijeva 100% readiness.',
+        rule: 'Centralni registar svih dokaza (računi, potvrde, odluke, slike) na Google Drive-u i tok odobravanja: draft → review → approved → locked.',
+        periodNote: 'Zaključavanje je završni korak — radi se tek kad su svi podaci i dokazi provjereni.',
         fields: [
-          ['Upload dokaza', 'Kreira EV-... zapis i link na Drive.'],
-          ['Workflow', 'Kontrola statusa perioda na serveru.']
+          ['Uploaduj dokaz', 'Prima fajlove do 8 MB, dobija EV-... ID i link na Drive.'],
+          ['Workflow dugmad', 'Recenzija → Odobri period → Zaključaj period (uz provjeru Readiness-a).']
         ],
-        trap: 'Nakon zaključavanja izmjene su blokirane bez GRI 2-4.'
+        example: 'Upload fakture (EV-005) → Pošalji na recenziju → Odobri period → Zaključaj period.',
+        trap: 'Kad zaključaš period, više nema običnih izmjena bez GRI 2-4.'
       }
     };
 
@@ -867,17 +888,18 @@
         if (!el) return;
         el.innerHTML = `
           <details class="chapter-help">
-            <summary>${escapeHtml(g.title)} — uputstvo i pravila</summary>
+            <summary>${escapeHtml(g.title)} — detaljno uputstvo (klikni da otvoriš)</summary>
             <div class="chapter-help-body">
-              <div class="help-box"><h4>Pravilo</h4><div>${escapeHtml(g.rule)}</div></div>
-              <div class="help-box"><h4>Periodičnost</h4><div>${escapeHtml(g.periodNote)}</div></div>
+              <div class="help-box"><h4>Šta se ovdje radi (jednostavno)</h4><div>${escapeHtml(g.rule)}</div></div>
+              <div class="help-box"><h4>Koliko često se popunjava</h4><div>${escapeHtml(g.periodNote)}</div></div>
               <div class="help-box">
-                <h4>Polja</h4>
+                <h4>Objašnjenje svakog polja</h4>
                 <div class="help-grid">
                   ${(g.fields || []).map(([k, v]) => `<div class="help-box" style="background:#f8fafc"><strong>${escapeHtml(k)}:</strong> ${escapeHtml(v)}</div>`).join('')}
                 </div>
               </div>
-              <div class="help-trap"><h4>Napomena za reviziju</h4><div>${escapeHtml(g.trap)}</div></div>
+              ${g.example ? `<div class="help-example"><h4>Kako izgleda ispravan unos</h4><div>${escapeHtml(g.example)}</div></div>` : ''}
+              <div class="help-trap"><h4>Na šta revizor odmah gleda (zamka)</h4><div>${escapeHtml(g.trap)}</div></div>
             </div>
           </details>
         `;
@@ -885,7 +907,7 @@
     }
 
     const GUIDE_SECTIONS = Object.entries(CHAPTER_GUIDES).map(([key, g]) => ({
-      id: key, tabId: g.tabId, title: g.title, summary: g.rule + ' | ' + g.periodNote, fields: g.fields, note: g.trap
+      id: key, tabId: g.tabId, title: g.title, summary: g.rule + ' | ' + g.periodNote, fields: g.fields, example: g.example, note: g.trap
     }));
     let activeGuideSection = 'all';
 
@@ -920,7 +942,7 @@
       const filtered = GUIDE_SECTIONS.filter(s => {
         if (activeGuideSection !== 'all' && s.id !== activeGuideSection) return false;
         if (!q) return true;
-        return [s.title, s.summary, s.note || '', ...(s.fields || []).flat()].join(' ').toLowerCase().includes(q);
+        return [s.title, s.summary, s.example || '', s.note || '', ...(s.fields || []).flat()].join(' ').toLowerCase().includes(q);
       });
       body.innerHTML = filtered.length ? filtered.map(s => `
         <section class="guide-section">
@@ -930,6 +952,7 @@
           </div>
           <div class="meta" style="color:#475569;margin-bottom:8px">${escapeHtml(s.summary)}</div>
           ${(s.fields || []).map(([lbl, desc]) => `<div class="help-box" style="margin-bottom:6px"><strong>${escapeHtml(lbl)}:</strong> ${escapeHtml(desc)}</div>`).join('')}
+          ${s.example ? `<div class="help-example" style="margin-bottom:6px"><strong>Primjer unosa:</strong> ${escapeHtml(s.example)}</div>` : ''}
           ${s.note ? `<div class="help-trap"><strong>Napomena:</strong> ${escapeHtml(s.note)}</div>` : ''}
         </section>
       `).join('') : '<div class="banner warn">Nema rezultata.</div>';
