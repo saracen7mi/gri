@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GRI 2026 Platforma — Revizijski radni sto v3.11</title>
+  <title>GRI 2026 Platforma — Revizijski radni sto v3.12</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -104,7 +104,7 @@
 <body>
   <header>
     <div>
-      <h1>GRI 2026 Platforma — Revizijski radni sto v3.11</h1>
+      <h1>GRI 2026 Platforma — Revizijski radni sto v3.12</h1>
       <div class="meta" id="sessionInfo">Nije prijavljen | Draft: lokalno aktivan</div>
     </div>
     <div class="row no-print">
@@ -564,15 +564,19 @@
         <label>Sjedište / zemlje (2-1) <input id="g2Hq" placeholder="npr. Sarajevo, Bosna i Hercegovina" /></label>
         <label>Assurance politika (2-5) <input id="g2Assurance" placeholder="npr. Interna kontrola; eksterno nije rađeno" /></label>
         <label>Lanac vrijednosti (2-6) <input id="g2Chain" placeholder="npr. Lokalni dobavljači sirovina i ambalaže" /></label>
-        <label>Zaposleni / kolektivni ugovori (2-7, 2-8, 2-30) <input id="g2Hr" placeholder="npr. 25 zaposlenih, ugovori na neodređeno" /></label>
-        <label>Uprava, odbori i ESG nadzor (2-9..2-18) <input id="g2Gov" placeholder="npr. Direktor prati ESG kvartalno" /></label>
-        <label>Naknade — RBAC (2-19..2-21) <input id="g2Rem" placeholder="npr. Politika plata po sistematizaciji" /></label>
-        <label>Strategija, politike, pritužbe (2-22..2-28) <input id="g2Pol" placeholder="npr. Etički kodeks i e-mail za prijave" /></label>
+        <label>Zaposleni (2-7) <input id="g2Hr" placeholder="npr. 25 zaposlenih, ugovori na neodređeno" /></label>
+        <label>Struktura upravljanja i odbori (2-9) <input id="g2Gov" placeholder="npr. Direktor prati ESG kvartalno" /></label>
+        <label>Odnos ukupnih godišnjih naknada (2-21) <input id="g2Rem" placeholder="najviša naknada ÷ medijalna naknada ostalih, npr. 3,2" /></label>
+        <label>Izjava o strategiji održivog razvoja (2-22) <input id="g2Pol" placeholder="npr. Etički kodeks i e-mail za prijave" /></label>
         <label>Angažman dionika (2-29) <input id="g2Eng" placeholder="npr. Godišnja anketa kupaca i radnika" /></label>
       </div>
       <div class="row" style="margin-top:10px">
         <button class="primary" onclick="saveGri2Bundle()">Sačuvaj GRI 2 set</button>
       </div>
+      <h4 style="margin-top:18px">Ostale GRI 2 objave</h4>
+      <div class="banner info">Upišite samo stvarne podatke. Ako nečega nema, napišite to i objasnite zašto.</div>
+      <div id="g2More" class="grid" style="margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))"></div>
+      <div class="row" style="margin-top:10px"><button class="primary" onclick="saveGri2More()">Sačuvaj ostale objave</button></div>
     </section>
 
     <!-- 7. READINESS, 2-4, FROZEN FACTORS -->
@@ -862,7 +866,7 @@
           ['Assurance politika (2-5)', 'Da li je izvještaj provjeravao eksterni revizor ili samo interna kontrola.'],
           ['Lanac vrijednosti (2-6)', 'Ko su glavni dobavljači i kupci, kako funkcioniše nabavka.'],
           ['Zaposleni / HR (2-7, 2-8, 2-30)', 'Ukupan broj radnika, ugovori, kolektivni ugovor (uskladi sa kadrovskom).'],
-          ['Uprava, naknade, politike, angažman', 'Ko nadzire ESG, politika plata, etički kodeks, način komunikacije sa dionicima.']
+          ['Uprava, naknade, politike, angažman', 'Struktura upravljanja (2-9), odnos naknada (2-21), strategija (2-22), angažman dionika (2-29). Ostale objave su u poljima ispod.']
         ],
         examples: [
           '2-1: „Eko Med d.o.o.”, „Sarajevo, BiH” | 2-7: „24 zaposlena (18 neodređeno, 6 određeno), nema kolektivnog ugovora”.'
@@ -955,7 +959,7 @@
 
     function fillGri3Example(mode) {
       if (mode === 'actual') {
-        document.getElementById('impTitle').value = 'Emisije CO₂ iz potrošnje električne energije i goriva';
+        document.getElementById('impTitle').value = 'PRIMJER – Emisije CO₂ iz potrošnje električne energije i goriva';
         document.getElementById('impGroup').value = 'Okoliš';
         document.getElementById('impDir').value = 'Negativan';
         document.getElementById('impType').value = 'Stvaran';
@@ -964,11 +968,11 @@
         document.getElementById('impIrrem').value = '3';
         document.getElementById('impLike').value = '5';
         document.getElementById('impHr').value = 'false';
-        if (!document.getElementById('impEv').value.trim()) document.getElementById('impEv').value = 'EV-RACUNI-2026';
+        
         document.getElementById('impBasis').value = 'Firma troši električnu energiju i gorivo za rad pogona i vozila, što direktno stvara Scope 1 i Scope 2 emisije prema računima za 2026. godinu.';
         setBanner('Popunjen primjer za STVARAN uticaj (provjeri Dokaz ID i klikni Sačuvaj uticaj).', 'info');
       } else {
-        document.getElementById('impTitle').value = 'Povrede na radu i nezgode u proizvodnji';
+        document.getElementById('impTitle').value = 'PRIMJER – Povrede na radu i nezgode u proizvodnji';
         document.getElementById('impGroup').value = 'Ljudi / HR';
         document.getElementById('impDir').value = 'Negativan';
         document.getElementById('impType').value = 'Potencijalan';
@@ -1292,7 +1296,7 @@
     function renderAll() {
       renderInlineChapterGuides();
       renderSession(); renderEntities(); renderActivityQueue(); renderActivityAndMatrix();
-      renderScope3Queue(); renderScope3(); renderImpacts(); renderGri33(); renderEvidence(); renderReadiness(); renderContentIndexAndSou(); updateKpis();
+      populateGri2Fields(); renderGri2More(); renderScope3Queue(); renderScope3(); renderImpacts(); renderGri33(); renderEvidence(); renderReadiness(); renderContentIndexAndSou(); updateKpis();
       const savedSector = findDisclosure('sector_profile')?.value_text || STATE.localMeta.sector || 'general';
       document.getElementById('industrySelect').value = SEKTORI[savedSector] ? savedSector : 'general';
       applySectorProfile(false);
@@ -1517,6 +1521,7 @@
     }
 
     async function saveImpact() {
+      if (document.getElementById('impTitle').value.startsWith('PRIMJER')) { setBanner('Ovo je primjer. Prepravite ga podacima firme i uklonite riječ PRIMJER.', 'warn'); return; }
       const type = document.getElementById('impType').value, basis = document.getElementById('impBasis').value.trim(), ev = document.getElementById('impEv').value.trim();
       if (type === 'Stvaran' && (!basis || !ev)) { setBanner('Validacija: za „Stvaran” uticaj su obavezni obrazloženje i Dokaz ID.', 'err'); return; }
       const payload = { period_id: document.getElementById('periodInput').value.trim(), title: document.getElementById('impTitle').value.trim(), topic_group: document.getElementById('impGroup').value.trim(), direction: document.getElementById('impDir').value, impact_type: type, scope: Number(document.getElementById('impScope').value || 0), reach: Number(document.getElementById('impReach').value || 0), irremediability: Number(document.getElementById('impIrrem').value || 0), likelihood: Number(document.getElementById('impLike').value || 0), threshold: Number(document.getElementById('impThresh').value || 9), human_rights_bool: document.getElementById('impHr').value === 'true', evidence_id: ev, actual_basis_note: basis, override_reason: document.getElementById('impOverride').value.trim() };
@@ -1630,7 +1635,7 @@
       const qs = `org=${encodeURIComponent(orgId)}&period=${encodeURIComponent(periodId)}&key=${encodeURIComponent(key)}&title=${encodeURIComponent(title)}&t=${encodeURIComponent(encodeTopicsParam(topics))}`;
       const localUrl = `https://saracen7mi.github.io/anketa/?${qs}`;
       try {
-        const r = await authPost('save_survey_config', { payload: { period_id: periodId, survey_key: key, company_name: title, year: new Date().getFullYear(), sections: [{ title: 'Materijalne teme', topics }] } });
+        const r = await authPost('save_survey_config', { payload: { period_id: periodId, survey_key: key, company_name: title, year: periodYear(), sections: [{ title: 'Materijalne teme', topics }] } });
         const finalUrl = r.survey_url ? `${r.survey_url}${r.survey_url.includes('?') ? '&' : '?'}title=${encodeURIComponent(title)}&t=${encodeURIComponent(encodeTopicsParam(topics))}` : localUrl;
         renderActiveSurveyBox(finalUrl, key, title, topics.length, false); setBanner('Anketa sačuvana i link generisan: ' + key, 'ok');
       } catch (e) { renderActiveSurveyBox(localUrl, key, title, topics.length, true); setBanner('Link generisan lokalno (backend: ' + e.message + ')', 'warn'); }
@@ -1654,7 +1659,7 @@
       const period_id = document.getElementById('periodInput').value.trim();
       const org = { legal_name_2_1: document.getElementById('g2Name').value.trim(), hq_2_1: document.getElementById('g2Hq').value.trim(), assurance_policy_2_5: document.getElementById('g2Assurance').value.trim() };
       const items = [['GRI 2-6','UPRAVA','value_chain',document.getElementById('g2Chain').value],['GRI 2-7','HR','employees_hr',document.getElementById('g2Hr').value],['GRI 2-9','UPRAVA','governance_oversight',document.getElementById('g2Gov').value],['GRI 2-21','FIN','remuneration_rbac',document.getElementById('g2Rem').value],['GRI 2-22','UPRAVA','policies_grievance',document.getElementById('g2Pol').value],['GRI 2-29','UPRAVA','stakeholder_engagement',document.getElementById('g2Eng').value]];
-      try { await authPost('save_org_period', { org, period: { period_id, year: new Date().getFullYear() } }); for (const [gri_code, dept, field_key, value_text] of items) { if (String(value_text || '').trim()) await authPost('save_disclosure', { payload: { period_id, gri_code, dept, field_key, value_text, reason: 'GRI 2 set' } }); } setBanner('GRI 2 set sačuvan.', 'ok'); await loadState(); } catch (e) { saveDraftLocal(false); setBanner('Sačuvano u draftu: ' + e.message, 'warn'); }
+      try { await authPost('save_org_period', { org, period: { period_id, year: periodYear() } }); for (const [gri_code, dept, field_key, value_text] of items) { if (String(value_text || '').trim()) await authPost('save_disclosure', { payload: { period_id, gri_code, dept, field_key, value_text, reason: 'GRI 2 set' } }); } setBanner('GRI 2 set sačuvan.', 'ok'); await loadState(); } catch (e) { saveDraftLocal(false); setBanner('Sačuvano u draftu: ' + e.message, 'warn'); }
     }
 
     function renderReadiness() {
@@ -1675,8 +1680,36 @@
       try { await authPost('reopen_restatement_2_4', { periodId: document.getElementById('periodInput').value.trim(), reason }); STATE.periodStatus = 'draft'; renderContentIndexAndSou(); setBanner('Period otvoren po GRI 2-4.', 'ok'); } catch (e) { setBanner(e.message, 'err'); }
     }
 
+    const G2_MORE = {3:'Period, učestalost izvještavanja, datum objave i kontakt e-mail',4:'Šta je ispravljeno u odnosu na ranije izvještaje i zašto (ili: nema ispravki)',8:'Koliko radnika nisu zaposleni (agencija, kooperanti) i šta rade',10:'Kako se bira i imenuje najviše upravljačko tijelo',11:'Da li je predsjednik tog tijela ujedno i izvršni direktor',12:'Kako uprava nadzire uticaje na ljude, okoliš i ekonomiju',13:'Ko je zadužen za te uticaje i koliko često izvještava upravu',14:'Ko pregleda i odobrava ovaj izvještaj',15:'Kako se sprječava i prijavljuje sukob interesa',16:'Kako kritična pitanja dolaze do uprave i koliko ih je bilo',17:'Kako uprava stiče znanje o održivosti',18:'Kako se ocjenjuje rad uprave u vezi s uticajima',19:'Politika naknada za upravu i rukovodioce',20:'Ko i kako određuje naknade',23:'Obaveze iz politika, uključujući ljudska prava',24:'Kako se te obaveze provode u praksi',25:'Kako se ispravljaju negativni uticaji i rješavaju pritužbe',26:'Kako se može zatražiti savjet ili prijaviti zabrinutost',27:'Značajna kršenja zakona, kazne i njihov broj u periodu',28:'Članstva u udruženjima i komorama',30:'Procenat zaposlenih pokrivenih kolektivnim ugovorom'};
+    function renderGri2More() {
+      const box = document.getElementById('g2More');
+      box.innerHTML = Object.entries(G2_MORE).map(([n, hint]) => {
+        const title = (CONTENT_INDEX_BASE.find(c => c[0] === 'GRI 2-' + n) || [])[1] || '';
+        return `<label>GRI 2-${n} ${escapeHtml(title)}<textarea data-g2="${n}" placeholder="${escapeHtml(hint)}">${escapeHtml(findDisclosure('g2x_' + n)?.value_text || '')}</textarea></label>`;
+      }).join('');
+    }
+    async function saveGri2More() {
+      const period_id = document.getElementById('periodInput').value.trim();
+      const list = STATE.data.gri_disclosures || (STATE.data.gri_disclosures = []);
+      const changed = [];
+      document.querySelectorAll('[data-g2]').forEach(t => {
+        const field_key = 'g2x_' + t.dataset.g2, value_text = t.value.trim(), old = findDisclosure(field_key);
+        if (!value_text && !old) return;
+        const p = { period_id, gri_code: 'GRI 2-' + t.dataset.g2, dept: 'UPRAVA', field_key, value_text, reason: 'GRI 2 objava' };
+        if (old) Object.assign(old, p, { value_num: '' }); else list.push(p);
+        changed.push(p);
+      });
+      saveDraftLocal(false);
+      try {
+        for (const payload of changed) await authPost('save_disclosure', { payload });
+        setBanner('GRI 2 objave sačuvane.', 'ok');
+      } catch (e) { setBanner('Sačuvano samo lokalno: ' + e.message, 'warn'); }
+      renderContentIndexAndSou();
+    }
+    function periodYear() { const m = document.getElementById('periodInput').value.match(/\d{4}/); return m ? Number(m[0]) : new Date().getFullYear(); }
+
     function renderContentIndexAndSou() {
-      const codes = new Set((STATE.data.gri_disclosures || []).map(x => String(x.gri_code || '').toUpperCase()));
+      const codes = new Set((STATE.data.gri_disclosures || []).filter(x => x.field_key !== 'sector_profile' && !/^(farm|food|mfg|ohs|hr|privacy)_/.test(x.field_key || '') && String(x.value_text || x.value_num || '').trim() !== '').map(x => String(x.gri_code || '').toUpperCase()));
       const hasOrg = Boolean(document.getElementById('g2Name')?.value.trim());
       const hasEnt = (STATE.data.entities || []).length > 0;
       const hasAct = (STATE.data.activity_inputs || []).length > 0;
@@ -1693,7 +1726,8 @@
         return `<tr><td>${escapeHtml(code)}</td><td>${escapeHtml(title)}</td><td><span class="badge ${hit ? 'ok' : 'warn'}">${hit ? 'Ispunjeno' : 'Nedostaje'}</span></td><td>${hit ? 'Evidentirano' : 'Potreban unos / opravdanje'}</td></tr>`;
       }).join('');
       const period = document.getElementById('periodInput').value.trim(), orgName = document.getElementById('g2Name').value.trim() || 'Organizacija';
-      document.getElementById('souPreview').textContent = (STATE.periodStatus === 'locked' && Boolean(STATE.localMeta.materialApproval)) ? `Statement of use (GRI 1): ${orgName} je izvještavala u skladu sa GRI standardima za period ${period}.` : `NACRT / NEPOTVRĐENO: ${orgName} — Period ${period} nije zaključan niti server-odobren.`;
+      const ready = STATE.periodStatus === 'locked' && Boolean(STATE.localMeta.materialApproval);
+      document.getElementById('souPreview').textContent = (ready ? '' : 'NACRT / NEPOTVRĐENO\n') + `${orgName} je izvijestila o informacijama navedenim u GRI indeksu sadržaja za period 1.1.${periodYear()}. – 31.12.${periodYear()}. uz pozivanje na GRI standarde.\nGRI 1: Osnove 2021.`;
     }
     function exportContentIndexCsv() { const rows = [...document.querySelectorAll('#tblContentIndex tr')].map(tr => [...tr.children].map(td => JSON.stringify(td.textContent.trim())).join(',')); downloadCsv('gri_content_index.csv', ['GRI_kod,Naziv,Status,Napomena', ...rows].join('\n')); }
     function buildReportDraft() {
@@ -1721,11 +1755,13 @@ ${document.getElementById('souPreview').textContent}
 - Sjedište (2-1): ${document.getElementById('g2Hq').value || '—'}
 - Assurance politika (2-5): ${document.getElementById('g2Assurance').value || '—'}
 - Lanac vrijednosti (2-6): ${document.getElementById('g2Chain').value || '—'}
-- Zaposleni i HR (2-7/2-8/2-30): ${document.getElementById('g2Hr').value || '—'}
-- Upravljanje (2-9..2-18): ${document.getElementById('g2Gov').value || '—'}
-- Naknade (2-19..2-21): ${document.getElementById('g2Rem').value || '—'}
-- Politike i pritužbe (2-22..2-28): ${document.getElementById('g2Pol').value || '—'}
+- Zaposleni (2-7): ${document.getElementById('g2Hr').value || '—'}
+- Struktura upravljanja (2-9): ${document.getElementById('g2Gov').value || '—'}
+- Odnos naknada (2-21): ${document.getElementById('g2Rem').value || '—'}
+- Strategija (2-22): ${document.getElementById('g2Pol').value || '—'}
 - Angažman dionika (2-29): ${document.getElementById('g2Eng').value || '—'}
+
+${Object.keys(G2_MORE).map(n => [n, findDisclosure('g2x_' + n)?.value_text]).filter(x => x[1]).map(([n, v]) => `- GRI 2-${n}: ${v}`).join('\n')}
 
 ## KPI (Energija i emisije)
 - Energija: ${document.getElementById('kpiKwh').textContent}
@@ -1779,7 +1815,7 @@ ${g33}`;
       STATE.periodStatus = 'draft';
       STATE.localMeta = { sector: 'general', scope3Factors: {}, materialApproval: null, frozenFactors: null, surveyResults: [], intensityInputs: { prodT: 0, landHa: 0, revKm: 0 }, queueScope12: [], queueScope3: [] };
       ['actProdT','actLandHa','actRevKm'].forEach(id => document.getElementById(id).value = '');
-      document.querySelectorAll('#tab-gri2 input').forEach(i => i.value = '');
+      document.querySelectorAll('#tab-gri2 input, #tab-gri2 textarea').forEach(i => i.value = '');
       loadDraftLocal();
       renderAll();
       if (getSession()) loadState();
